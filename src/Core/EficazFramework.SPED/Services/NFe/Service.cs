@@ -534,18 +534,19 @@ public sealed class NFeService : SoapServiceBase
         XmlDocument inutXml = new();
         inutXml.LoadXml(ValidaXmlAntesDoEnvio(new Schemas.NFe.InutilizacaoNFe()
         {
+            versao = "4.00",
             InformacoesInutilizacao = new()
             {
                 Ambiente = ambiente,
                 cUF =  uf,   
-                ano = DateTime.Now.Year,
+                ano = DateTime.Now.Year % 100, // Tano: 2 dígitos
                 CNPJ = cnpj,
                 Modelo = modelo,
-                serie = serie.ToString("000"),
+                serie = serie.ToString(System.Globalization.CultureInfo.InvariantCulture), // TSerie: sem zeros à esquerda
                 NumeroNFInicial = numeracao[0],
                 NumeroNFFinal = numeracao[1],
                 Justificativa = justificativa,
-                Id = $"ID{(int)uf}{DateTime.Now.Year}{cnpj}{(int)modelo}{serie:000}{numeracao[0]:000000000}{numeracao[1]:000000000}"
+                Id = $"ID{(int)uf}{DateTime.Now.Year % 100:00}{cnpj}{(int)modelo}{serie:000}{numeracao[0]:000000000}{numeracao[1]:000000000}"
 
             }
         }.Serialize().RemoveW3CNamespaces(), v => v.ForInutilizacao()));

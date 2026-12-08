@@ -43,6 +43,34 @@ public class EventosServiceTests
         yield return new TestCaseData(CodigoEvento.NaoRealizada, (Func<DetalheEvento>)(() => new DetalheEventoNaoMapeado { Versao = VersaoServicoEvento.Versao_1_00, Descricao = "Operacao nao Realizada", Justificativa = "Mercadoria nao recebida pelo destinatario" })).SetName("NaoRealizada");
     }
 
+    [Test]
+    public void InutilizacaoMontadaPeloServico_ValidaNoXsd()
+    {
+        var uf = OrgaoIBGE.MG;
+        var ano = DateTime.Now.Year % 100;
+        var xml = new InutilizacaoNFe
+        {
+            versao = "4.00",
+            InformacoesInutilizacao = new()
+            {
+                Ambiente = Ambiente.Homologacao,
+                cUF = uf,
+                ano = ano,
+                CNPJ = "06080250001265",
+                Modelo = ModeloDocumento.NFe,
+                serie = 99.ToString(),
+                NumeroNFInicial = 75,
+                NumeroNFFinal = 77,
+                Justificativa = "falha na sequencia de numeracao.",
+                Id = $"ID{(int)uf}{ano:00}06080250001265{(int)ModeloDocumento.NFe}099000000075000000077"
+            }
+        }.Serialize();
+        var v = XmlValidator.Create().ForInutilizacao().AllowUnsigned();
+        var r = v.Validate(v.Normalize(xml));
+        foreach (var e in r.Take(8)) TestContext.Out.WriteLine("  " + e);
+        r.IsValid.Should().BeTrue();
+    }
+
     [TestCaseSource(nameof(Casos))]
     public void EventoMontadoPeloServico_ValidaNoXsd(CodigoEvento tp, Func<DetalheEvento> detalhe)
     {

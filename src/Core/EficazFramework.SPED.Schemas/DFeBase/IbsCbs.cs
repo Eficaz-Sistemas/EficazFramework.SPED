@@ -244,10 +244,12 @@ public class ImpostoSeletivo : IbsCbsBase
     public bool ShouldSerializeadRemIS_XML() => adRemIS.HasValue;
 
     public decimal? pISEspec { get => _pISEspec; set { _pISEspec = value; OnPropertyChanged(); } }
+    public bool ShouldSerializepISEspec() => _pISEspec.HasValue;
 
     public string? uTrib { get => _uTrib; set { _uTrib = value; OnPropertyChanged(); } }
 
     public decimal? qTrib { get => _qTrib; set { _qTrib = value; OnPropertyChanged(); } }
+    public bool ShouldSerializeqTrib() => _qTrib.HasValue;
 
     public decimal vIS { get => _vIS; set { _vIS = value; OnPropertyChanged(); } }
 }
@@ -420,42 +422,61 @@ public class TMonofasia : IbsCbsBase
     public TMonofasia_gCBSMonoAdValorem gCBSMonoAdValorem { get; set; }
 
     public decimal? qBCMono { get => _qBCMono; set { _qBCMono = value; OnPropertyChanged(); } }
+    public bool ShouldSerializeqBCMono() => _qBCMono.HasValue;
 
     public decimal? adRemIBS { get => _adRemIBS; set { _adRemIBS = value; OnPropertyChanged(); } }
+    public bool ShouldSerializeadRemIBS() => _adRemIBS.HasValue;
 
     public decimal? adRemCBS { get => _adRemCBS; set { _adRemCBS = value; OnPropertyChanged(); } }
+    public bool ShouldSerializeadRemCBS() => _adRemCBS.HasValue;
 
     public decimal? vIBSMono { get => _vIBSMono; set { _vIBSMono = value; OnPropertyChanged(); } }
+    public bool ShouldSerializevIBSMono() => _vIBSMono.HasValue;
 
     public decimal? vCBSMono { get => _vCBSMono; set { _vCBSMono = value; OnPropertyChanged(); } }
+    public bool ShouldSerializevCBSMono() => _vCBSMono.HasValue;
 
     public decimal? qBCMonoReten { get => _qBCMonoReten; set { _qBCMonoReten = value; OnPropertyChanged(); } }
+    public bool ShouldSerializeqBCMonoReten() => _qBCMonoReten.HasValue;
 
     public decimal? adRemIBSReten { get => _adRemIBSReten; set { _adRemIBSReten = value; OnPropertyChanged(); } }
+    public bool ShouldSerializeadRemIBSReten() => _adRemIBSReten.HasValue;
 
     public decimal? vIBSMonoReten { get => _vIBSMonoReten; set { _vIBSMonoReten = value; OnPropertyChanged(); } }
+    public bool ShouldSerializevIBSMonoReten() => _vIBSMonoReten.HasValue;
 
     public decimal? adRemCBSReten { get => _adRemCBSReten; set { _adRemCBSReten = value; OnPropertyChanged(); } }
+    public bool ShouldSerializeadRemCBSReten() => _adRemCBSReten.HasValue;
 
     public decimal? vCBSMonoReten { get => _vCBSMonoReten; set { _vCBSMonoReten = value; OnPropertyChanged(); } }
+    public bool ShouldSerializevCBSMonoReten() => _vCBSMonoReten.HasValue;
 
     public decimal? qBCMonoRet { get => _qBCMonoRet; set { _qBCMonoRet = value; OnPropertyChanged(); } }
+    public bool ShouldSerializeqBCMonoRet() => _qBCMonoRet.HasValue;
 
     public decimal? adRemIBSRet { get => _adRemIBSRet; set { _adRemIBSRet = value; OnPropertyChanged(); } }
+    public bool ShouldSerializeadRemIBSRet() => _adRemIBSRet.HasValue;
 
     public decimal? vIBSMonoRet { get => _vIBSMonoRet; set { _vIBSMonoRet = value; OnPropertyChanged(); } }
+    public bool ShouldSerializevIBSMonoRet() => _vIBSMonoRet.HasValue;
 
     public decimal? adRemCBSRet { get => _adRemCBSRet; set { _adRemCBSRet = value; OnPropertyChanged(); } }
+    public bool ShouldSerializeadRemCBSRet() => _adRemCBSRet.HasValue;
 
     public decimal? vCBSMonoRet { get => _vCBSMonoRet; set { _vCBSMonoRet = value; OnPropertyChanged(); } }
+    public bool ShouldSerializevCBSMonoRet() => _vCBSMonoRet.HasValue;
 
     public decimal? pDifIBS { get => _pDifIBS; set { _pDifIBS = value; OnPropertyChanged(); } }
+    public bool ShouldSerializepDifIBS() => _pDifIBS.HasValue;
 
     public decimal? vIBSMonoDif { get => _vIBSMonoDif; set { _vIBSMonoDif = value; OnPropertyChanged(); } }
+    public bool ShouldSerializevIBSMonoDif() => _vIBSMonoDif.HasValue;
 
     public decimal? pDifCBS { get => _pDifCBS; set { _pDifCBS = value; OnPropertyChanged(); } }
+    public bool ShouldSerializepDifCBS() => _pDifCBS.HasValue;
 
     public decimal? vCBSMonoDif { get => _vCBSMonoDif; set { _vCBSMonoDif = value; OnPropertyChanged(); } }
+    public bool ShouldSerializevCBSMonoDif() => _vCBSMonoDif.HasValue;
 
     public decimal vTotIBSMonoItem { get => _vTotIBSMonoItem; set { _vTotIBSMonoItem = value; OnPropertyChanged(); } }
 
@@ -697,4 +718,6 @@ public class CreditoPresIbsZfm : IbsCbsBase
     public TipoCreditoPresIbsZfm tpCredPresIBSZFM { get => _tpCredPresIBSZFM; set { _tpCredPresIBSZFM = value; OnPropertyChanged(); } }
 
     public decimal? vCredPresIBSZFM { get => _vCredPresIBSZFM; set { _vCredPresIBSZFM = value; OnPropertyChanged(); } }
+    public bool ShouldSerializevCredPresIBSZFM() => _vCredPresIBSZFM.HasValue;
+
 }

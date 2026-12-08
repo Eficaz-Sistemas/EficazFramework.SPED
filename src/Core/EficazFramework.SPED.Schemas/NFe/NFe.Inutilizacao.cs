@@ -35,7 +35,7 @@ public partial class ProcessoInutilizacaoNFe : INotifyPropertyChanged, IXmlSpedD
     }
 
     /// <remarks/>
-    [XmlAttribute("token")]
+    [XmlAttribute("versao")]
     public string versao
     {
         get => versaoField;
@@ -341,7 +341,7 @@ public partial class InutilizacaoNFe : INotifyPropertyChanged
     }
 
     /// <remarks/>
-    [XmlAttribute("token")]
+    [XmlAttribute("versao")]
     public string versao
     {
         get => versaoField;
@@ -401,7 +401,7 @@ public partial class InutilizacaoRetorno
     [XmlElement(Namespace = "http://www.w3.org/2000/09/xmldsig#", Order = 1)]
     public SignatureType Signature { get; set; }
 
-    [XmlAttribute("token")]
+    [XmlAttribute("versao")]
     public string versao { get; set; }
 
 

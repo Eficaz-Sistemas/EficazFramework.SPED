@@ -23,8 +23,9 @@ public class RecepcaoEvento4Tests : BaseNFeTests
     public async Task CancelamentoTest(string chave)
     {
         var client = CreateClient();
-        var result = await client.EnvioEventoAsync(Configuration["SSL:NFE:CertificateCnpjCpf"], chave, Schemas.NFe.CodigoEvento.Cancelamento, Schemas.NFe.Ambiente.Homologacao, "teste");
+        var result = await client.EnvioEventoAsync(Configuration["SSL:NFE:CertificateCnpjCpf"], chave, Schemas.NFe.CodigoEvento.Cancelamento, Schemas.NFe.Ambiente.Homologacao, "Teste de cancelamento em homologacao", "131240000000001");
         result.Should().NotBeNull();
+        // nProt e justificativa (15 a 255 caracteres) são exigidos pelo schema: o serviço valida o XML antes de chamar o WebService.
         // o documento não existe em homologação, mas ao menos asseguramos conformidade ao schema do XML formado,
         // além de verificar que a tag cOrgao em fato utilizou o código da UF do emitente do documento fiscal.
         // 999 (rejeição genérica) ou 128 (lote de evento processado) são respostas possíveis.

@@ -683,6 +683,8 @@ public partial class TotalISSQN : INotifyPropertyChanged
         }
     }
 
+    public bool ShouldSerializevServ() => vServ.HasValue;
+
     public double? vBC
     {
         get => vBCField;
@@ -695,6 +697,8 @@ public partial class TotalISSQN : INotifyPropertyChanged
             }
         }
     }
+
+    public bool ShouldSerializevBC() => vBC.HasValue;
 
     public double? vISS
     {
@@ -709,6 +713,8 @@ public partial class TotalISSQN : INotifyPropertyChanged
         }
     }
 
+    public bool ShouldSerializevISS() => vISS.HasValue;
+
     public double? vPIS
     {
         get => vPISField;
@@ -722,6 +728,8 @@ public partial class TotalISSQN : INotifyPropertyChanged
         }
     }
 
+    public bool ShouldSerializevPIS() => vPIS.HasValue;
+
     public double? vCOFINS
     {
         get => vCOFINSField;
@@ -734,6 +742,8 @@ public partial class TotalISSQN : INotifyPropertyChanged
             }
         }
     }
+
+    public bool ShouldSerializevCOFINS() => vCOFINS.HasValue;
 
     [XmlIgnore]
     public DateTime? dCompet { get; set; }
@@ -813,6 +823,7 @@ public partial class TotalISSQN : INotifyPropertyChanged
     public event PropertyChangedEventHandler PropertyChanged;
 
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
 }
 
 public partial class TotalRetencaoTributos : INotifyPropertyChanged

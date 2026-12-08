@@ -176,9 +176,12 @@ public partial class DetalhamentoItemMedicamento_Rastro : INotifyPropertyChanged
         }
     }
 
+    public bool ShouldSerializevPMC() => vPMC.HasValue;
+
     public event PropertyChangedEventHandler PropertyChanged;
 
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
 }
 
 public partial class DetalhamentoItemMedicamento : INotifyPropertyChanged
@@ -354,7 +357,10 @@ public partial class DetalhamentoItemMedicamento : INotifyPropertyChanged
         }
     }
 
+    public bool ShouldSerializevPMC() => vPMC.HasValue;
+
     public event PropertyChangedEventHandler PropertyChanged;
 
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+
 }

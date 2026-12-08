@@ -33,6 +33,8 @@ public partial class DetalhamentoISSQN : INotifyPropertyChanged
         }
     }
 
+    public bool ShouldSerializevBC() => vBCField.HasValue;
+
     public double? vAliq
     {
         get => vAliqField;
@@ -46,6 +48,8 @@ public partial class DetalhamentoISSQN : INotifyPropertyChanged
         }
     }
 
+    public bool ShouldSerializevAliq() => vAliqField.HasValue;
+
     public double? vISSQN
     {
         get => vISSQNField;
@@ -58,6 +62,8 @@ public partial class DetalhamentoISSQN : INotifyPropertyChanged
             }
         }
     }
+
+    public bool ShouldSerializevISSQN() => vISSQNField.HasValue;
 
     public string cMunFG
     {
