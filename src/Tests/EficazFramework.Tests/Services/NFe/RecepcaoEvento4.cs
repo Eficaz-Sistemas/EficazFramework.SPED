@@ -27,7 +27,8 @@ public class RecepcaoEvento4Tests : BaseNFeTests
         result.Should().NotBeNull();
         // o documento não existe em homologação, mas ao menos asseguramos conformidade ao schema do XML formado,
         // além de verificar que a tag cOrgao em fato utilizou o código da UF do emitente do documento fiscal.
-        result.RespostaCodigo.Should().Be("999"); 
+        // 999 (rejeição genérica) ou 128 (lote de evento processado, com a rejeição individual no evento) são respostas possíveis.
+        result.RespostaCodigo.Should().BeOneOf("999", "128");
     }
 
 
