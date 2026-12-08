@@ -72,7 +72,7 @@ namespace EficazFramework.SPED.Schemas.eSocial;
 ///                     horContratual = new S2206HorContratual()
 ///                     {
 ///                         qtdHrsSem = 44,
-///                         tpJornada = TipoJornada.DemaisTipos,
+///                         tpJornada = TipoJornada.Outros,
 ///                         tmpParc = 0,
 ///                         horNoturno = SimNaoString.Nao,
 ///                         dscJorn = "08:00 as 12:00 e das 13:00 as 18:00"

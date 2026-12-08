@@ -53,6 +53,16 @@ public enum IndicadorGuia
     DAE = 1
 }
 
+/// <summary>
+/// Indicativo de CPF novo sem CPFs vinculados na base da RFB
+/// </summary>
+public enum IndicadorCpfDesvinculado
+{
+    [System.Xml.Serialization.XmlEnum("9")]
+    [System.ComponentModel.Description("CPF novo não possui CPFs vinculados na base da RFB")]
+    NovoCpfSemCpfsVinculados = 9
+}
+
 
 public enum PersonalidadeJuridica
 {
@@ -818,14 +828,35 @@ public enum TipoJornada
     [System.ComponentModel.Description("5 - Jornada com horário diário fixo e folga fixa (exceto no domingo)")]
     HorarioFixoFolgaFixa_ExDom = 5,
     [System.Xml.Serialization.XmlEnum("6")]
-    [System.ComponentModel.Description("6 - Jornada com horário diário fixo e folga fixa (em outro dia da semana)")]
+    [System.ComponentModel.Description("6 - Jornada com horário diário fixo e folga fixa (em outro dia da semana), com folga adicional periódica no domingo")]
     HorarioFixoFolgaFixa_OutroDia = 6,
     [System.Xml.Serialization.XmlEnum("7")]
     [System.ComponentModel.Description("7 - Turno ininterrupto de revezamento")]
     TurnoIniterruptoRevezamento = 7,
     [System.Xml.Serialization.XmlEnum("9")]
     [System.ComponentModel.Description("9 - Demais tipos de jornada")]
-    Outros = 9
+    Outros = 9,
+    [System.Xml.Serialization.XmlEnum("13")]
+    [System.ComponentModel.Description("13 - Jornada com um DSR sempre no domingo e o outro em dia fixo da semana")]
+    UmDsrDomingoOutroFixo = 13,
+    [System.Xml.Serialization.XmlEnum("14")]
+    [System.ComponentModel.Description("14 - Jornada com um DSR sempre no domingo e o outro em dia variável")]
+    UmDsrDomingoOutroVariavel = 14,
+    [System.Xml.Serialization.XmlEnum("15")]
+    [System.ComponentModel.Description("15 - Jornada com dois DSR em dias variáveis, com coincidência periódica com o domingo")]
+    DoisDsrVariaveisCoincidenciaDomingo = 15,
+    [System.Xml.Serialization.XmlEnum("16")]
+    [System.ComponentModel.Description("16 - Jornada com dois DSR em dias fixos da semana, distintos do domingo, acrescidos de folga extra periódica no domingo")]
+    DoisDsrFixosFolgaExtraDomingo = 16,
+    [System.Xml.Serialization.XmlEnum("17")]
+    [System.ComponentModel.Description("17 - Jornada com dois DSR em dias variáveis, nunca coincidentes com o domingo")]
+    DoisDsrVariaveisSemDomingo = 17,
+    [System.Xml.Serialization.XmlEnum("18")]
+    [System.ComponentModel.Description("18 - Jornada com dois DSR em dias fixos da semana, nunca coincidentes com o domingo")]
+    DoisDsrFixosSemDomingo = 18,
+    [System.Xml.Serialization.XmlEnum("19")]
+    [System.ComponentModel.Description("19 - Regime compensatório diferente do 5x2, previsto em convenção coletiva, acordo coletivo ou portaria, com média mínima de duas folgas semanais")]
+    CompensatorioDiferente5x2 = 19
 }
 
 public enum TempoParcial

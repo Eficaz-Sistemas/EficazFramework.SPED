@@ -23,11 +23,24 @@ public class RecepcaoEvento4Tests : BaseNFeTests
     public async Task CancelamentoTest(string chave)
     {
         var client = CreateClient();
-        var result = await client.EnvioEventoAsync(Configuration["SSL:NFE:CertificateCnpjCpf"], chave, Schemas.NFe.CodigoEvento.Cancelamento, Schemas.NFe.Ambiente.Homologacao, "teste");
+        var result = await client.EnvioEventoAsync(Configuration["SSL:NFE:CertificateCnpjCpf"], chave, Schemas.NFe.CodigoEvento.Cancelamento, Schemas.NFe.Ambiente.Homologacao, "Teste de cancelamento em homologacao", "131240000000001");
         result.Should().NotBeNull();
+        // nProt e justificativa (15 a 255 caracteres) são exigidos pelo schema: o serviço valida o XML antes de chamar o WebService.
         // o documento não existe em homologação, mas ao menos asseguramos conformidade ao schema do XML formado,
         // além de verificar que a tag cOrgao em fato utilizou o código da UF do emitente do documento fiscal.
-        result.RespostaCodigo.Should().Be("999"); 
+        // 999 (rejeição genérica) ou 128 (lote de evento processado) são respostas possíveis.
+        result.RespostaCodigo.Should().BeOneOf("999", "128");
+
+        // em 128 o resultado real está no evento: o schema foi aceito e o documento inexistente deve ser rejeitado
+        // (135/136/155 = evento registrado/vinculado/cancelamento fora de prazo registrado, não esperados aqui).
+        if (result.RespostaCodigo == "128")
+        {
+            result.ResultadoEventos.Should().HaveCount(1);
+            var evento = result.ResultadoEventos[0].InformacaoEventoRetorno;
+            evento.EventoCodigo.Should().Be(Schemas.NFe.CodigoEvento.Cancelamento);
+            evento.ChaveNFe.Should().Be(chave);
+            new[] { "135", "136", "155" }.Should().NotContain(evento.RespostaCodigo, $"{evento.RespostaCodigo} - {evento.RespostaDescricao}");
+        }
     }
 
 
