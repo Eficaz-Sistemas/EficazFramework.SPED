@@ -216,13 +216,13 @@
 						<Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
 					</Transforms>
 					<DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
-					<DigestValue>FAKEHASHVALUE==</DigestValue>
+					<DigestValue>RkFLRUhBU0hWQUxVRQ==</DigestValue>
 				</Reference>
 			</SignedInfo>
-			<SignatureValue>FAKESIGNATUREVALUE==</SignatureValue>
+			<SignatureValue>RkFLRVNJR05BVFVSRVZBTFVF</SignatureValue>
 			<KeyInfo>
 				<X509Data>
-					<X509Certificate>FAKECERTIFICATEVALUE==</X509Certificate>
+					<X509Certificate>RkFLRUNFUlRJRklDQVRFVkFMVUU=</X509Certificate>
 				</X509Data>
 			</KeyInfo>
 		</Signature>
@@ -234,7 +234,7 @@
 			<chNFe>99999999999999999999999999999999999999999999</chNFe>
 			<dhRecbto>2025-03-03T17:01:15-03:00</dhRecbto>
 			<nProt>999999999999999</nProt>
-			<digVal>FAKEHASHVALUE==</digVal>
+			<digVal>RkFLRUhBU0hWQUxVRQ==</digVal>
 			<cStat>100</cStat>
 			<xMotivo>Autorizado o uso da NF-e</xMotivo>
 		</infProt>
