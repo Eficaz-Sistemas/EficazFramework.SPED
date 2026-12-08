@@ -50,7 +50,7 @@ public sealed class XmlValidator
     public XmlValidator ForEvento()
     {
         _schemas = XmlSchemaCatalog.Get("evento", NFeSchemaPackages.EventoEnvelope,
-            ["envEvento_v1.00.xsd", "retEnvEvento_v1.00.xsd", "procEventoNFe_v1.00.xsd"]);
+            ["envEvento_v1.00.xsd", "retEnvEvento_v1.00.xsd", "procEventoNFe_v1.00.xsd"], EventoWrapperXsd);
         _validateEventDetails = true;
         return this;
     }
@@ -358,6 +358,13 @@ public sealed class XmlValidator
           <xs:element name="nfeProc" type="TNfeProc"/>
           <xs:element name="enviNFe" type="TEnviNFe"/>
           <xs:element name="retEnviNFe" type="TRetEnviNFe"/>
+        </xs:schema>
+        """;
+
+    private const string EventoWrapperXsd = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.portalfiscal.inf.br/nfe"
+                   targetNamespace="http://www.portalfiscal.inf.br/nfe" elementFormDefault="qualified">
+          <xs:element name="evento" type="TEvento"/>
         </xs:schema>
         """;
 

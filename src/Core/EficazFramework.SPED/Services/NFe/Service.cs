@@ -231,16 +231,21 @@ public sealed class NFeService : SoapServiceBase
     /// <param name="chave">Informar chave da NF-e</param>
     /// <param name="tpEvento">Cancelamento, Ciência, Confirmação, Recusa, etc.</param>
     /// <param name="justificativa">Utilize este parâmetro para eventos de Cancelamento, Operação Não Realizada, etc</param>
+    /// <param name="protocolo">Número do protocolo de autorização (nProt); obrigatório no Cancelamento</param>
     public async Task<Schemas.NFe.RetornoEnvioEvento> EnvioEventoAsync(
         string cnpjCpf,
         string chave,
         Schemas.NFe.CodigoEvento tpEvento,
         Schemas.NFe.Ambiente ambiente = Schemas.NFe.Ambiente.Producao,
-        string justificativa = null)
+        string justificativa = null,
+        string protocolo = null)
     {
         //! validações iniciais:
         if (chave?.Length != 44)
             throw new ArgumentException("A chave informada não é válida");
+
+        if (tpEvento == Schemas.NFe.CodigoEvento.Cancelamento && string.IsNullOrWhiteSpace(protocolo))
+            throw new ArgumentException("O protocolo de autorização (nProt) é obrigatório para o cancelamento.", nameof(protocolo));
 
         if (!ValidaCertificado())
             throw new ArgumentNullException("Certificado", "Nenhum certificado digital foi fornecido para a requisição.");
@@ -274,6 +279,7 @@ public sealed class NFeService : SoapServiceBase
                     Schemas.NFe.CodigoEvento.Cancelamento => new Schemas.NFe.ev110111
                     {
                         Versao = Schemas.NFe.VersaoServicoEvento.Versao_1_00,
+                        Protocolo = protocolo,
                         Justificativa = justificativa
                     },
                     Schemas.NFe.CodigoEvento.Ciencia => new Schemas.NFe.DetalheEventoNaoMapeado
@@ -314,9 +320,10 @@ public sealed class NFeService : SoapServiceBase
 
 
 
-        Console.WriteLine(evento.Serialize());
+        //! valida no XSD antes de assinar e chamar o WebService
+        var eventoTexto = ValidaXmlAntesDoEnvio(evento.Serialize().RemoveW3CNamespaces(), v => v.ForEvento());
         XmlDocument eventoXml = new();
-        eventoXml.LoadXml(evento.Serialize().RemoveW3CNamespaces());
+        eventoXml.LoadXml(eventoTexto);
         Certificado.SignXml(eventoXml, "evento", "infEvento", false, false);
 
         Schemas.NFe.PedidoEnvioEvento dados = new()
@@ -383,9 +390,10 @@ public sealed class NFeService : SoapServiceBase
 
 
 
-        Console.WriteLine(evt.Serialize());
+        //! valida no XSD antes de assinar e chamar o WebService
+        var eventoTexto = ValidaXmlAntesDoEnvio(evt.Serialize().RemoveW3CNamespaces(), v => v.ForEvento());
         XmlDocument eventoXml = new();
-        eventoXml.LoadXml(evt.Serialize().RemoveW3CNamespaces());
+        eventoXml.LoadXml(eventoTexto);
         Certificado.SignXml(eventoXml, "evento", "infEvento", false, false);
 
         Schemas.NFe.PedidoEnvioEvento dados = new()
@@ -399,6 +407,18 @@ public sealed class NFeService : SoapServiceBase
 
         request.nfeDadosMsg = dadosXml.DocumentElement;
         return await ExecuteAsync<SoapClients.RecepcaoEvento4SoapClient, Schemas.NFe.RetornoEnvioEvento>(request, uf.ToString(), modelo.ToString(), ambiente.ToString()); ;
+    }
+
+
+    private static string ValidaXmlAntesDoEnvio(string xml, Func<Validators.XmlValidator, Validators.XmlValidator> perfil)
+    {
+        // ainda sem Signature: a assinatura é aplicada logo após a validação
+        var validator = perfil(Validators.XmlValidator.Create()).AllowUnsigned();
+        xml = validator.Normalize(xml);
+        var resultado = validator.Validate(xml);
+        if (!resultado.IsValid)
+            throw new System.Xml.Schema.XmlSchemaValidationException($"XML fora do schema oficial; nada foi enviado ao WebService:{Environment.NewLine}{resultado}");
+        return xml;
     }
 
 
@@ -432,7 +452,7 @@ public sealed class NFeService : SoapServiceBase
 
         //! Assinatura
         XmlDocument inutXml = new();
-        inutXml.LoadXml(new Schemas.NFe.InutilizacaoNFe()
+        inutXml.LoadXml(ValidaXmlAntesDoEnvio(new Schemas.NFe.InutilizacaoNFe()
         {
             InformacoesInutilizacao = new()
             {
@@ -448,7 +468,7 @@ public sealed class NFeService : SoapServiceBase
                 Id = $"ID{(int)uf}{DateTime.Now.Year}{cnpj}{(int)modelo}{serie:000}{numeracao[0]:000000000}{numeracao[1]:000000000}"
 
             }
-        }.Serialize().RemoveW3CNamespaces());
+        }.Serialize().RemoveW3CNamespaces(), v => v.ForInutilizacao()));
         Certificado.SignXml(inutXml, "inutNFe", "infInut", false, false);
 
 
