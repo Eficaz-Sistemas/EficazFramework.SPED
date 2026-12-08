@@ -3,6 +3,8 @@ namespace EficazFramework.SPED.Schemas.eSocial;
 
 public class S2206Test : BaseESocialTest<S2206>
 {
+    private TipoJornada _tpJornada = TipoJornada.Outros;
+
     [Test]
     [TestCase(Versao.v_S_01_02_00)]
     [TestCase(Versao.v_S_01_03_00)]
@@ -15,6 +17,35 @@ public class S2206Test : BaseESocialTest<S2206>
             Versao.v_S_01_03_00 => Resources.Schemas.eSocial.S2006_v_S_01_03_01,
             _ => Resources.Schemas.eSocial.S2006_v_S_01_02_01
         };
+        await TestaEvento();
+    }
+
+    [Test]
+    [TestCase(2)]
+    [TestCase(3)]
+    [TestCase(4)]
+    [TestCase(5)]
+    [TestCase(6)]
+    [TestCase(7)]
+    [TestCase(9)]
+    [TestCase(13)]
+    [TestCase(14)]
+    [TestCase(15)]
+    [TestCase(16)]
+    [TestCase(17)]
+    [TestCase(18)]
+    [TestCase(19)]
+    public async Task ValidaTpJornada(int codigo)
+    {
+        _versao = Versao.v_S_01_03_00;
+        ValidationSchemaNamespace = "http://www.esocial.gov.br/schema/evt/evtAltContratual/v_S_01_03_00";
+        ValidationSchema = Resources.Schemas.eSocial.S2006_v_S_01_03_01;
+        _tpJornada = (TipoJornada)codigo;
+
+        S2206 evento = new();
+        PreencheCampos(evento);
+        evento.Write().Should().Contain($"<tpJornada>{codigo}</tpJornada>");
+
         await TestaEvento();
     }
 
@@ -128,7 +159,7 @@ public class S2206Test : BaseESocialTest<S2206>
                         horContratual = new S2206HorContratual()
                         {
                             qtdHrsSem = 44,
-                            tpJornada = TipoJornada.Outros,
+                            tpJornada = _tpJornada,
                             tmpParc = 0,
                             horNoturno = SimNaoString.Nao,
                             dscJorn = "08:00 as 12:00 e das 13:00 as 18:00"

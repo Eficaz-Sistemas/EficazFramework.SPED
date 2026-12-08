@@ -2681,7 +2681,7 @@ public partial class S2200ContratoHorContratual : ESocialBindableObject
 {
     private decimal qtdHrsSemField;
     private bool qtdHrsSemFieldSpecified;
-    private TipoJornada tpJornadaField = TipoJornada.HorarioFixoFolgaFixa_Dom;
+    private TipoJornada tpJornadaField;
     private string dscTpJornField;
     private short tmpParcField;
     private SimNaoString horNoturnoField = SimNaoString.Nao;
