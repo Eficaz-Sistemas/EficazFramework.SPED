@@ -1058,8 +1058,11 @@ public partial class InformacoesNFe : INotifyPropertyChanged
         }
     }
 
+    /// <summary>
+    /// Pessoas autorizadas a acessar o XML da NF-e (grupo <c>autXML</c>, até 10 ocorrências). Lista vazia não gera o grupo.
+    /// </summary>
     [XmlElement("autXML")]
-    public List<InformacoesNFe_autXML> autXML { get; set; } = [];
+    public List<AutorizadoDownloadXml> AutorizadosDownloadXml { get; set; } = [];
 
     [XmlElement("det")]
     public List<Item> Items

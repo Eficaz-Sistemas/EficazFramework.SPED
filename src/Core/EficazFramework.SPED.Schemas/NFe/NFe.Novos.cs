@@ -90,16 +90,6 @@ public partial class IdentificacaoNFe_gPagAntecipado
 }
 
 [Serializable]
-public partial class InformacoesNFe_autXML
-{
-    [XmlElement("CNPJ")]
-    public string CNPJ { get; set; }
-
-    [XmlElement("CPF")]
-    public string CPF { get; set; }
-}
-
-[Serializable]
 public partial class InformacoesNFe_infIntermed
 {
     [XmlElement("CNPJ")]
