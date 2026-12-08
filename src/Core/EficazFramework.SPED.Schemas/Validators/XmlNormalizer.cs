@@ -105,6 +105,12 @@ internal static partial class XmlNormalizer
         if (string.IsNullOrEmpty(texto))
             return;
 
+        if (EnumeracaoNumerica(st, texto) is { } valorEnum)
+        {
+            el.Value = valorEnum;
+            return;
+        }
+
         var casas = CasasDecimais(st);
         if (casas is { } c && DecimalRegex().IsMatch(texto.Trim()) &&
             decimal.TryParse(texto.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var valor))
@@ -115,6 +121,23 @@ internal static partial class XmlNormalizer
 
         if (texto.IndexOfAny(['\r', '\n', '\t']) >= 0 && st.Datatype?.TypeCode == XmlTypeCode.String)
             el.Value = EspacosRegex().Replace(texto, " ").Trim();
+    }
+
+    // tipo com enumeração de números (ex.: pICMSInter = 4.00|7.00|12.00): casa o valor numericamente
+    private static string? EnumeracaoNumerica(XmlSchemaSimpleType st, string texto)
+    {
+        for (var x = st; x is not null; x = x.BaseXmlSchemaType as XmlSchemaSimpleType)
+        {
+            if (x.Content is not XmlSchemaSimpleTypeRestriction r)
+                continue;
+            var valores = r.Facets.OfType<XmlSchemaEnumerationFacet>().Select(f => f.Value!).ToList();
+            if (valores.Count == 0)
+                continue;
+            if (valores.Contains(texto.Trim()) || !decimal.TryParse(texto.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var v))
+                return null;
+            return valores.FirstOrDefault(s => decimal.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var e) && e == v);
+        }
+        return null;
     }
 
     // escala (mín., máx.) quando o tipo é um decimal declarado por padrão (TDec_*), senão null
@@ -132,7 +155,10 @@ internal static partial class XmlNormalizer
                 if (fracoes.Count > 0)
                     break;
             }
-            return fracoes.Count == 0 ? null : (fracoes.Min(f => f.Min), fracoes.Max(f => f.Max));
+            if (fracoes.Count == 0)
+                return null;
+            var principal = fracoes.OrderByDescending(f => f.Max).ThenByDescending(f => f.Min).First();
+            return principal;
         });
 
     private static TipoComplexo ObterTipo(XmlSchemaComplexType ct)
