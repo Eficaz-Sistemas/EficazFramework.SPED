@@ -18,6 +18,20 @@ public class S1299Test : BaseESocialTest<S1299>
     }
 
     [Test]
+    public async Task Read_v_S_01_03_00()
+    {
+        var evento = await Evento.ReadAsync(Resources.Samples.eSocial.S1299_v_S_01_03_00);
+        evento.Should().BeOfType<S1299>();
+
+        var lido = (S1299)evento;
+        lido.evtFechaEvPer.ideEmpregador.nrInsc.Should().Be("34785515");
+        lido.evtFechaEvPer.infoFech.evtRemun.Should().Be(SimNaoString.Sim);
+        lido.evtFechaEvPer.infoFech.evtComProd.Should().Be(SimNaoString.Nao);
+        lido.evtFechaEvPer.infoFech.indExcApur1250.Should().Be(SimNaoString.Sim);
+        lido.evtFechaEvPer.infoFech.transDCTFWeb.Should().Be(SimNaoString.Sim);
+    }
+
+    [Test]
     public async Task ImportaXmlLegado()
     {
         string xmlLegado = $@"<eSocial xmlns=""http://www.esocial.gov.br/schema/evt/evtFechaEvPer/v_S_01_01_00"">
@@ -113,6 +127,7 @@ public class S1299Test : BaseESocialTest<S1299>
                 evtComProd = SimNaoString.Nao,
                 evtContratAvNP = SimNaoString.Nao,
                 evtInfoComplPer = SimNaoString.Nao,
+                indExcApur1250 = SimNaoString.Sim,
                 transDCTFWeb = SimNaoString.Sim,
                 naoValid = SimNaoString.Sim
             }
@@ -143,6 +158,7 @@ public class S1299Test : BaseESocialTest<S1299>
         infoFechXml.evtComProd.Should().Be(infoFechPopulada.evtComProd);
         infoFechXml.evtContratAvNP.Should().Be(infoFechPopulada.evtContratAvNP);
         infoFechXml.evtInfoComplPer.Should().Be(infoFechPopulada.evtInfoComplPer);
+        infoFechXml.indExcApur1250.Should().Be(infoFechPopulada.indExcApur1250);
         infoFechXml.transDCTFWeb.Should().Be(infoFechPopulada.transDCTFWeb);
         infoFechXml.naoValid.Should().Be(infoFechPopulada.naoValid);
     }

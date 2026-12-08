@@ -880,6 +880,7 @@ public partial class S2299InfoRRA : ESocialBindableObject
         }
     }
 
+    [XmlElement("despProcJud")]
     public DetalhamentoDespJud despesas
     {
         get => despesasField;

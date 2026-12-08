@@ -186,3 +186,151 @@ public class S2230Test : BaseESocialTest<S2230>
 
 
 }
+
+
+public class S2230CasosTest : BaseESocialTest<S2230>
+{
+    public enum Caso
+    {
+        Ferias,
+        InicioSemFim,
+        SoTermino,
+        Retificacao,
+        MesmoMotivoSim,
+        MesmoMotivoNao
+    }
+
+    private Caso _caso;
+
+    [Test]
+    [TestCase(Caso.Ferias)]
+    [TestCase(Caso.InicioSemFim)]
+    [TestCase(Caso.SoTermino)]
+    [TestCase(Caso.Retificacao)]
+    [TestCase(Caso.MesmoMotivoSim)]
+    [TestCase(Caso.MesmoMotivoNao)]
+    public async Task Valida(Caso caso)
+    {
+        _caso = caso;
+        _versao = Versao.v_S_01_03_00;
+        ValidationSchemaNamespace = $"http://www.esocial.gov.br/schema/evt/evtAfastTemp/{_versao}";
+        ValidationSchema = Resources.Schemas.eSocial.S2230_v_S_01_03_01;
+        await TestaEvento();
+    }
+
+    public override void PreencheCampos(S2230 evento)
+    {
+        evento.Versao = _versao;
+
+        var info = new S2230InfoAfastamento();
+        var retificacao = false;
+        switch (_caso)
+        {
+            case Caso.Ferias:
+                info.iniAfastamento = new S2230IniAfastamento
+                {
+                    dtIniAfast = new DateTime(2026, 1, 5),
+                    codMotAfast = "15",
+                    perAquis = new S2230PerAquis
+                    {
+                        dtInicio = new DateTime(2024, 12, 1),
+                        dtFim = new DateTime(2025, 11, 30)
+                    }
+                };
+                info.fimAfastamento = new S2230FimAfastamento { dtTermAfast = new DateTime(2026, 1, 24) };
+                break;
+
+            case Caso.InicioSemFim:
+                info.iniAfastamento = new S2230IniAfastamento
+                {
+                    dtIniAfast = new DateTime(2026, 3, 2),
+                    codMotAfast = "01",
+                    observacao = "Acidente de trabalho"
+                };
+                break;
+
+            case Caso.SoTermino:
+                info.fimAfastamento = new S2230FimAfastamento { dtTermAfast = new DateTime(2026, 3, 20) };
+                break;
+
+            case Caso.Retificacao:
+                retificacao = true;
+                info.iniAfastamento = new S2230IniAfastamento
+                {
+                    dtIniAfast = new DateTime(2026, 3, 2),
+                    codMotAfast = "01"
+                };
+                break;
+
+            case Caso.MesmoMotivoSim:
+            case Caso.MesmoMotivoNao:
+                info.iniAfastamento = new S2230IniAfastamento
+                {
+                    dtIniAfast = new DateTime(2026, 4, 1),
+                    codMotAfast = "03",
+                    infoMesmoMtv = _caso == Caso.MesmoMotivoSim ? SimNaoString.Sim : SimNaoString.Nao,
+                    infoMesmoMtvSpecified = true
+                };
+                break;
+        }
+
+        evento.evtAfastTemp = new S2230EvtAfastTemp
+        {
+            ideEvento = new IdeEventoNaoPeriodico
+            {
+                indRetif = retificacao ? IndicadorRetificacao.Retificacao : IndicadorRetificacao.Original,
+                nrRecibo = retificacao ? "1.1.1234567890123456789" : null,
+                tpAmb = Ambiente.ProducaoRestrita_DadosReais,
+                procEmi = EmissorEvento.AppEmpregador,
+                verProc = "1.0"
+            },
+            ideEmpregador = new Empregador
+            {
+                tpInsc = PersonalidadeJuridica.CNPJ,
+                nrInsc = "00000000"
+            },
+            ideVinculo = new S2230IdeVinculo
+            {
+                cpfTrab = "12345678901",
+                matricula = "123456"
+            },
+            infoAfastamento = info
+        };
+    }
+
+    public override void ValidaInstanciasLeituraEscrita(S2230 instanciaPopulada, S2230 instanciaXml)
+    {
+        var pop = instanciaPopulada.evtAfastTemp;
+        var xml = instanciaXml.evtAfastTemp;
+
+        xml.ideEvento.indRetif.Should().Be(pop.ideEvento.indRetif);
+        xml.ideEvento.nrRecibo.Should().Be(pop.ideEvento.nrRecibo);
+        xml.ideVinculo.cpfTrab.Should().Be(pop.ideVinculo.cpfTrab);
+
+        if (pop.infoAfastamento.iniAfastamento == null)
+        {
+            xml.infoAfastamento.iniAfastamento.Should().BeNull();
+        }
+        else
+        {
+            xml.infoAfastamento.iniAfastamento.dtIniAfast.Should().BeSameDateAs(pop.infoAfastamento.iniAfastamento.dtIniAfast);
+            xml.infoAfastamento.iniAfastamento.codMotAfast.Should().Be(pop.infoAfastamento.iniAfastamento.codMotAfast);
+            xml.infoAfastamento.iniAfastamento.infoMesmoMtvSpecified.Should().Be(pop.infoAfastamento.iniAfastamento.infoMesmoMtvSpecified);
+            if (pop.infoAfastamento.iniAfastamento.infoMesmoMtvSpecified)
+                xml.infoAfastamento.iniAfastamento.infoMesmoMtv.Should().Be(pop.infoAfastamento.iniAfastamento.infoMesmoMtv);
+            if (pop.infoAfastamento.iniAfastamento.perAquis is null)
+                xml.infoAfastamento.iniAfastamento.perAquis.Should().BeNull();
+            else
+            {
+                xml.infoAfastamento.iniAfastamento.perAquis.Should().NotBeNull();
+                xml.infoAfastamento.iniAfastamento.perAquis.dtInicio.Should().Be(pop.infoAfastamento.iniAfastamento.perAquis.dtInicio);
+                xml.infoAfastamento.iniAfastamento.perAquis.dtFim.Should().Be(pop.infoAfastamento.iniAfastamento.perAquis.dtFim);
+            }
+        }
+
+        if (pop.infoAfastamento.fimAfastamento == null)
+            xml.infoAfastamento.fimAfastamento.Should().BeNull();
+        else
+            xml.infoAfastamento.fimAfastamento.dtTermAfast.Should().BeSameDateAs(pop.infoAfastamento.fimAfastamento.dtTermAfast);
+    }
+}

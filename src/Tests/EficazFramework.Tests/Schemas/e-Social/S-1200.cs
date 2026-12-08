@@ -20,6 +20,20 @@ public class S1200Test : BaseESocialTest<S1200>
         await TestaEvento();
     }
 
+    [Test]
+    public async Task Read_v_S_01_03_00()
+    {
+        var evento = await Evento.ReadAsync(Resources.Samples.eSocial.S1200_v_S_01_03_00);
+        evento.Should().BeOfType<S1200>();
+
+        var lido = (S1200)evento;
+        lido.evtRemun.ideTrabalhador.CpfTrab.Should().Be("15273627877");
+        lido.evtRemun.dmDev.Should().HaveCount(1);
+        lido.evtRemun.dmDev[0].IdeDmDev.Should().Be("022025MENSAL14022025155159");
+        lido.evtRemun.dmDev[0].CodCateg.Should().Be("722");
+        lido.evtRemun.dmDev[0].NotAFT.Should().Be("123456789");
+    }
+
 
     // BaseESocialTest overrides
     public override void PreencheCampos(S1200 evento)
@@ -101,6 +115,7 @@ public class S1200Test : BaseESocialTest<S1200>
                     IdeDmDev = "022025RRA0000000000001",
                     CodCateg = "101",
                     IndRRA = "S",
+                    NotAFT = _versao == Versao.v_S_01_03_00 ? "A1B2C3D4E" : null,
                     InfoRRA = new()
                     {
                         tpProcRRA = TipoProcesso.Judicial,
@@ -264,6 +279,7 @@ public class S1200Test : BaseESocialTest<S1200>
         var dmdevRRAPopulada = instanciaPopulada.evtRemun.dmDev[1];
 
         dmdevRRA.IndRRA.Should().Be(dmdevRRAPopulada.IndRRA);
+        dmdevRRA.NotAFT.Should().Be(dmdevRRAPopulada.NotAFT);
         dmdevRRA.InfoRRA.Should().NotBeNull();
         dmdevRRA.InfoRRA.tpProcRRA.Should().Be(dmdevRRAPopulada.InfoRRA.tpProcRRA);
         dmdevRRA.InfoRRA.nrProcRRA.Should().Be(dmdevRRAPopulada.InfoRRA.nrProcRRA);
