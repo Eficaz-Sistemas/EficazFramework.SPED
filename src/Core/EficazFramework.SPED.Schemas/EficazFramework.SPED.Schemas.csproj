@@ -40,6 +40,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <!-- XSDs oficiais embutidos; nome logico estavel: XSD/NFe/<pacote>/<arquivo>.xsd -->
+    <EmbeddedResource Include="XSD\**\*.xsd" LogicalName="XSD/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\EficazFramework.SPED.Abstractions\EficazFramework.SPED.Abstractions.csproj" />
   </ItemGroup>
 </Project>

@@ -105,7 +105,7 @@ public partial class RetornoAutorizacaoNFe
     public OrgaoIBGE UF { get; set; }
 
     [XmlElement("infRec")]
-    public OrgaoIBGE ReciboLote { get; set; }
+    public InformacoesReciboLote ReciboLote { get; set; }
 
     [XmlElement("protNFe")]
     public ProtocoloRecebimento ProtocoloRecebimento { get; set; }
@@ -184,4 +184,17 @@ public class InformacaoReciboLote
     [XmlElement("tMed")]
     public decimal TempoMedioResposta { get; set; }
 
+}
+
+
+/// <summary>Grupo infRec do retorno de autorização (modo assíncrono): número do recibo e tempo médio de resposta.</summary>
+[Serializable]
+[XmlType(AnonymousType = true, Namespace = "http://www.portalfiscal.inf.br/nfe")]
+public partial class InformacoesReciboLote
+{
+    [XmlElement("nRec")]
+    public string NumeroRecibo { get; set; }
+
+    [XmlElement("tMed")]
+    public string TempoMedio { get; set; }
 }
