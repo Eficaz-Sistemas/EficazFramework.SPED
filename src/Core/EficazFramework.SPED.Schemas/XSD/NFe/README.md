@@ -22,4 +22,4 @@ Todos são embutidos na DLL (`EmbeddedResource`, nome lógico `XSD/NFe/<pacote>/
 Não incluídos: arquivos `.bak`, `tmp0000.xsd` (não referenciado) e XMLs de exemplo dos ZIPs.
 
 Atualização: substituir a pasta do pacote por uma nova versão (ex.: `PL_010j_v1.00`) e ajustar
-`EficazFramework.SPED.Validators.NFeSchemas` para apontar para ela.
+`EficazFramework.SPED.Validators.NFeSchemaPackages` para apontar para ela.
