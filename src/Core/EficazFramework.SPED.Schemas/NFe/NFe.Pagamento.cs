@@ -31,6 +31,18 @@ public partial class Pagamento : INotifyPropertyChanged
         }
     }
 
+    [XmlIgnore]
+    public decimal? vTroco { get; set; }
+
+    [XmlElement("vTroco")]
+    public string vTroco_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vTroco, 2, 2);
+        set => vTroco = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevTroco_XML() => vTroco.HasValue;
+
     public event PropertyChangedEventHandler PropertyChanged;
 
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
@@ -40,8 +52,11 @@ public partial class DetalhamentoPagamento : INotifyPropertyChanged
 {
     private FormaDePagamento? indPagField; // = FormaDePagamento.Vista
     private FormaPagamento tPagField = FormaPagamento.SemPagto;
+
     private double? vPagField;
+
     private double? vTrocoField;
+
     private DetalhamentoPagamentoCartao card;
 
     public FormaDePagamento? indPag
@@ -72,6 +87,9 @@ public partial class DetalhamentoPagamento : INotifyPropertyChanged
         }
     }
 
+    [XmlElement("xPag")]
+    public string xPag { get; set; }
+
     public double? vPag
     {
         get => vPagField;
@@ -86,6 +104,24 @@ public partial class DetalhamentoPagamento : INotifyPropertyChanged
     }
 
     public bool ShouldSerializevPag() => vPagField.HasValue;
+
+    [XmlIgnore]
+    public DateTime? dPag { get; set; }
+
+    [XmlElement("dPag")]
+    public string dPag_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Date(dPag);
+        set => dPag = EficazFramework.SPED.Schemas.DfeFormat.ParseDate(value);
+    }
+
+    public bool ShouldSerializedPag_XML() => dPag.HasValue;
+
+    [XmlElement("CNPJPag")]
+    public string CNPJPag { get; set; }
+
+    [XmlElement("UFPag")]
+    public string UFPag { get; set; }
 
     [XmlElement("card")]
     public DetalhamentoPagamentoCartao DetalhamentoCartao
@@ -126,8 +162,11 @@ public partial class DetalhamentoPagamento : INotifyPropertyChanged
 public partial class DetalhamentoPagamentoCartao : INotifyPropertyChanged
 {
     private TipoIntegracaoPgCartao tpIntegraField = TipoIntegracaoPgCartao.TEF_eCommerce;
+
     private string cnpjField;
+
     private BandeiraCartaoCredito tBandField = BandeiraCartaoCredito.Outros;
+
     private string cAutField;
 
     public TipoIntegracaoPgCartao tpIntegra
@@ -181,6 +220,12 @@ public partial class DetalhamentoPagamentoCartao : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("CNPJReceb")]
+    public string CNPJReceb { get; set; }
+
+    [XmlElement("idTermPag")]
+    public string idTermPag { get; set; }
 
     public event PropertyChangedEventHandler PropertyChanged;
 

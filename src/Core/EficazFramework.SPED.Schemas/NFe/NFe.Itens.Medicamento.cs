@@ -6,10 +6,15 @@ namespace EficazFramework.SPED.Schemas.NFe;
 public partial class DetalhamentoItemMedicamento_Rastro : INotifyPropertyChanged
 {
     private string nLoteField;
+
     private string qLoteField;
+
     private DateTime? dFabField;
+
     private string dValField;
+
     private string cProdAnvisaField;
+
     private double? vPMCField;
 
     public string nLote
@@ -104,7 +109,6 @@ public partial class DetalhamentoItemMedicamento_Rastro : INotifyPropertyChanged
         }
     }
 
-
     /// <summary>
     /// Formato AAAA-MM-DD
     /// </summary>
@@ -142,6 +146,9 @@ public partial class DetalhamentoItemMedicamento_Rastro : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("cAgreg")]
+    public string cAgreg { get; set; }
 
     public string cProdANVISA
     {
@@ -177,10 +184,15 @@ public partial class DetalhamentoItemMedicamento_Rastro : INotifyPropertyChanged
 public partial class DetalhamentoItemMedicamento : INotifyPropertyChanged
 {
     private string nLoteField;
+
     private string qLoteField;
+
     private DateTime? dFabField;
+
     private string dValField;
+
     private string cProdAnvisaField;
+
     private double? vPMCField;
 
     public string nLote
@@ -275,7 +287,6 @@ public partial class DetalhamentoItemMedicamento : INotifyPropertyChanged
         }
     }
 
-
     /// <summary>
     /// Formato AAAA-MM-DD
     /// </summary>
@@ -326,6 +337,9 @@ public partial class DetalhamentoItemMedicamento : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("xMotivoIsencao")]
+    public string xMotivoIsencao { get; set; }
 
     public double? vPMC
     {

@@ -89,13 +89,21 @@ public partial class ProtocoloRecebimento : INotifyPropertyChanged
 public partial class InformacoesProtocolo : INotifyPropertyChanged
 {
     private Ambiente tpAmbField;
+
     private string verAplicField;
+
     private string chNFeField;
+
     private DateTime dhRecbtoField;
+
     private string nProtField;
+
     private byte[] digValField;
+
     private string cStatField;
+
     private string xMotivoField;
+
     private string idField;
 
     [XmlElement("tpAmb")]
@@ -238,6 +246,12 @@ public partial class InformacoesProtocolo : INotifyPropertyChanged
         }
     }
 
+    [XmlElement("cMsg")]
+    public string cMsg { get; set; }
+
+    [XmlElement("xMsg")]
+    public string xMsg { get; set; }
+
     [XmlAttribute(DataType = "ID")]
     public string Id
     {
@@ -259,5 +273,6 @@ public partial class InformacoesProtocolo : INotifyPropertyChanged
     }
 
     public event PropertyChangedEventHandler PropertyChanged;
+
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 }

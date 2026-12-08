@@ -931,21 +931,37 @@ public partial class InformacoesNFe : INotifyPropertyChanged
     }
 
     private IdentificacaoNFe ideField;
+
     private Emitente emitField;
+
     private Fisco avulsaField;
+
     private Destinatario destField;
+
     private Local retiradaField;
+
     private Local entregaField;
+
     private List<Item> detField;
+
     private Totais totalField;
+
     private InformacoesTransporte transpField;
+
     private Cobranca cobrField;
+
     private Pagamento pagField;
+
     private InformacoesAdicionais infAdicField;
+
     private Exportacao exportaField;
+
     private Compra compraField;
+
     private Cana canaField;
+
     private string versaoField;
+
     private string idField;
 
     [XmlElement("ide")]
@@ -1032,6 +1048,9 @@ public partial class InformacoesNFe : INotifyPropertyChanged
         }
     }
 
+    [XmlElement("autXML")]
+    public List<InformacoesNFe_autXML> autXML { get; set; } = [];
+
     [XmlElement("det")]
     public List<Item> Items
     {
@@ -1102,6 +1121,12 @@ public partial class InformacoesNFe : INotifyPropertyChanged
         }
     }
 
+    [XmlElement("infIntermed")]
+    public InformacoesNFe_infIntermed infIntermed { get; set; }
+
+    [XmlElement("gPgtoVinc")]
+    public TPgtoVinc gPgtoVinc { get; set; }
+
     [XmlElement("infAdic")]
     public InformacoesAdicionais InformacoesAdicionais
     {
@@ -1157,6 +1182,18 @@ public partial class InformacoesNFe : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("infRespTec")]
+    public TInfRespTec infRespTec { get; set; }
+
+    [XmlElement("infSolicNFF")]
+    public InformacoesNFe_infSolicNFF infSolicNFF { get; set; }
+
+    [XmlElement("agropecuario")]
+    public InformacoesNFe_agropecuario agropecuario { get; set; }
+
+    [XmlElement("infPAA")]
+    public InformacoesNFe_infPAA infPAA { get; set; }
 
     [XmlAttribute(AttributeName = "versao")]
     public string Versao

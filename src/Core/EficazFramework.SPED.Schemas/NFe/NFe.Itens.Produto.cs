@@ -12,29 +12,53 @@ public partial class Produto : INotifyPropertyChanged
     }
 
     private string cProdField;
+
     private string cEANField;
+
     private string xProdField;
+
     private string nCMField;
+
     private string eXTIPIField;
+
     private string cFOPField;
+
     private string uComField;
+
     private double? qComField;
+
     private double? vUnComField;
+
     private double? vProdField;
+
     private string cEANTribField;
+
     private string uTribField;
+
     private double? qTribField;
+
     private double? vUnTribField;
+
     private double? vFreteField;
+
     private double? vSegField;
+
     private double? vDescField;
+
     private double? vOutroField;
+
     private IndicadorTotal indTotField;
+
     private string _nFCIField;
+
     private List<DeclaracaoImportacao> diField = new List<DeclaracaoImportacao>();
+
     private string xPedField;
+
     private int? nItemPedField;
+
     private List<object> itemsField;
+
     private string _cest;
 
     [XmlElement("cProd")]
@@ -72,6 +96,9 @@ public partial class Produto : INotifyPropertyChanged
         }
     }
 
+    [XmlElement("cBarra")]
+    public string cBarra { get; set; }
+
     [XmlElement("xProd")]
     public string Descricao
     {
@@ -99,6 +126,9 @@ public partial class Produto : INotifyPropertyChanged
         }
     }
 
+    [XmlElement("NVE")]
+    public List<string> NVE { get; set; } = [];
+
     public string CEST
     {
         get => _cest;
@@ -112,6 +142,21 @@ public partial class Produto : INotifyPropertyChanged
         }
     }
 
+    [XmlElement("indEscala")]
+    public string indEscala { get; set; }
+
+    [XmlElement("CNPJFab")]
+    public string CNPJFab { get; set; }
+
+    [XmlElement("cBenef")]
+    public string cBenef { get; set; }
+
+    [XmlElement("gCred")]
+    public List<Produto_gCred> gCred { get; set; } = [];
+
+    [XmlElement("tpCredPresIBSZFM")]
+    public string tpCredPresIBSZFM { get; set; }
+
     public string EXTIPI
     {
         get => eXTIPIField;
@@ -124,6 +169,9 @@ public partial class Produto : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("nDPI")]
+    public string nDPI { get; set; }
 
     public string CFOP
     {
@@ -249,6 +297,30 @@ public partial class Produto : INotifyPropertyChanged
 
     public bool ShouldSerializeValorTotalBruto_XML() => vProdField.HasValue;
 
+    [XmlIgnore]
+    public decimal? vUnComLiq { get; set; }
+
+    [XmlElement("vUnComLiq")]
+    public string vUnComLiq_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vUnComLiq, 1, 10);
+        set => vUnComLiq = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevUnComLiq_XML() => vUnComLiq.HasValue;
+
+    [XmlIgnore]
+    public decimal? vProdLiq { get; set; }
+
+    [XmlElement("vProdLiq")]
+    public string vProdLiq_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vProdLiq, 2, 2);
+        set => vProdLiq = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevProdLiq_XML() => vProdLiq.HasValue;
+
     /// <summary>
     /// Global Trade Item Number: Código do Produto, antigo código EAN ou código de barras.
     /// Preencher com código GTIN-8, GTIN-12, GTIN-13 ou GTIN-14 da unidade tributável do produto.
@@ -270,6 +342,9 @@ public partial class Produto : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("cBarraTrib")]
+    public string cBarraTrib { get; set; }
 
     [XmlElement("uTrib")]
     public string UnidadeTributavel
@@ -395,27 +470,11 @@ public partial class Produto : INotifyPropertyChanged
         }
     }
 
-    [XmlElement("nFCI")]
-    public string NumeroFCI
-    {
-        get => _nFCIField;
-        set
-        {
-            if (cProdField is null || cProdField.Equals(value) != true)
-            {
-                _nFCIField = value;
-                OnPropertyChanged(nameof(NumeroFCI));
-            }
-        }
-    }
+    [XmlElement("indBemMovelUsado")]
+    public string indBemMovelUsado { get; set; }
 
-    public bool PossuiFCI
-    {
-        get
-        {
-            return !(string.IsNullOrEmpty(NumeroFCI) | string.IsNullOrWhiteSpace(NumeroFCI));
-        }
-    }
+    [XmlElement("cAtivSN")]
+    public string cAtivSN { get; set; }
 
     [XmlElement("DI")]
     public List<DeclaracaoImportacao> Importacoes
@@ -428,6 +487,17 @@ public partial class Produto : INotifyPropertyChanged
                 diField = value;
                 OnPropertyChanged(nameof(Importacoes));
             }
+        }
+    }
+
+    [XmlElement("detExport")]
+    public List<Produto_detExport> detExport { get; set; } = [];
+
+    public bool PossuiFCI
+    {
+        get
+        {
+            return !(string.IsNullOrEmpty(NumeroFCI) | string.IsNullOrWhiteSpace(NumeroFCI));
         }
     }
 
@@ -461,6 +531,20 @@ public partial class Produto : INotifyPropertyChanged
 
     public bool ShouldSerializePedidoCompraItem() => nItemPedField.HasValue;
 
+    [XmlElement("nFCI")]
+    public string NumeroFCI
+    {
+        get => _nFCIField;
+        set
+        {
+            if (cProdField is null || cProdField.Equals(value) != true)
+            {
+                _nFCIField = value;
+                OnPropertyChanged(nameof(NumeroFCI));
+            }
+        }
+    }
+
     [XmlElement("arma", typeof(DetalhamentoItemArma))]
     [XmlElement("comb", typeof(DetalhamentoItemCombustivel))]
     [XmlElement("med", typeof(DetalhamentoItemMedicamento))]
@@ -478,6 +562,18 @@ public partial class Produto : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("infProdNFF")]
+    public Produto_infProdNFF infProdNFF { get; set; }
+
+    [XmlElement("infProdEmb")]
+    public Produto_infProdEmb infProdEmb { get; set; }
+
+    [XmlElement("nRECOPI")]
+    public string nRECOPI { get; set; }
+
+    [XmlElement("identProd")]
+    public Produto_identProd identProd { get; set; }
 
     [XmlIgnore()]
     public List<DetalhamentoItemArma> DetalhamentoArmamento
@@ -590,4 +686,6 @@ public partial class Produto : INotifyPropertyChanged
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
+
+
 }

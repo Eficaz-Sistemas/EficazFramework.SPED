@@ -61,16 +61,21 @@ public partial class DetalhamentoPIS : INotifyPropertyChanged
 /// </summary>
 public partial class DetalhamentoPIS_Tributacao : INotifyPropertyChanged
 {
-
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     private CST_PIS cSTField;
+
     private double? vBCField;
+
     private double? pPISField;
+
     private double? vPISField;
+
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia *//* TODO ERROR: Skipped RegionDirectiveTrivia */
     private double? qBCProdField;
+
     private double? vAliqProdField;
+
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
 
 
@@ -120,21 +125,6 @@ public partial class DetalhamentoPIS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializepPIS() => pPIS.HasValue;
 
-    public double? vPIS
-    {
-        get => vPISField;
-        set
-        {
-            if (vPISField is null || vPISField.Equals(value) != true)
-            {
-                vPISField = value;
-                OnPropertyChanged(nameof(vPIS));
-            }
-        }
-    }
-
-    public bool ShouldSerializevPIS() => vPIS.HasValue;
-
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     public double? qBCProd
@@ -167,6 +157,21 @@ public partial class DetalhamentoPIS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializevAliqProd() => vAliqProd.HasValue;
 
+    public double? vPIS
+    {
+        get => vPISField;
+        set
+        {
+            if (vPISField is null || vPISField.Equals(value) != true)
+            {
+                vPISField = value;
+                OnPropertyChanged(nameof(vPIS));
+            }
+        }
+    }
+
+    public bool ShouldSerializevPIS() => vPIS.HasValue;
+
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
 
@@ -181,11 +186,12 @@ public partial class DetalhamentoPIS_Tributacao : INotifyPropertyChanged
     public event PropertyChangedEventHandler PropertyChanged;
 
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
+
+
 }
 
 public partial class DetalhamentoPISST : INotifyPropertyChanged
 {
-
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     public DetalhamentoPISST() : base()
     {
@@ -196,11 +202,17 @@ public partial class DetalhamentoPISST : INotifyPropertyChanged
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     private List<double> itemsField;
+
     private List<DetalhamentoPISST_ModoCalculo> itemsElementNameField;
+
     private double? vPISField;
+
     private double? _pPIS;
+
     private double? _qBCProd;
+
     private double? _vAliqProd;
+
     private double? _vBC;
 
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
@@ -264,6 +276,22 @@ public partial class DetalhamentoPISST : INotifyPropertyChanged
 
     public bool ShouldSerializeAliquota() => Aliquota.HasValue;
 
+    [XmlElement("vBC")]
+    public double? BaseDeCalculo
+    {
+        get => _vBC;
+        set
+        {
+            if (itemsElementNameField is null || itemsElementNameField.Equals(value) != true)
+            {
+                _vBC = value;
+                OnPropertyChanged(nameof(BaseDeCalculo));
+            }
+        }
+    }
+
+    public bool ShouldSerializeBaseDeCalculo() => BaseDeCalculo.HasValue;
+
     [XmlElement("qBCProd")]
     public double? QuantidadeVendida
     {
@@ -302,22 +330,6 @@ public partial class DetalhamentoPISST : INotifyPropertyChanged
 
     public bool ShouldSerializeAliquotaMoeda() => AliquotaMoeda.HasValue;
 
-    [XmlElement("vBC")]
-    public double? BaseDeCalculo
-    {
-        get => _vBC;
-        set
-        {
-            if (itemsElementNameField is null || itemsElementNameField.Equals(value) != true)
-            {
-                _vBC = value;
-                OnPropertyChanged(nameof(BaseDeCalculo));
-            }
-        }
-    }
-
-    public bool ShouldSerializeBaseDeCalculo() => BaseDeCalculo.HasValue;
-
     [XmlElement("vPIS")]
     public double? ValorPISST
     {
@@ -334,6 +346,9 @@ public partial class DetalhamentoPISST : INotifyPropertyChanged
 
     public bool ShouldSerializeValorPISST() => ValorPISST.HasValue;
 
+    [XmlElement("indSomaPISST")]
+    public string indSomaPISST { get; set; }
+
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     public event PropertyChangedEventHandler PropertyChanged;
@@ -343,4 +358,5 @@ public partial class DetalhamentoPISST : INotifyPropertyChanged
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
+
 }

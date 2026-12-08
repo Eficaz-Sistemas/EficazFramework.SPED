@@ -310,12 +310,16 @@ public partial class ReferenceType : INotifyPropertyChanged
 public partial class TransformType : INotifyPropertyChanged
 {
     private List<string> xPathField;
+
     private TTransformURI algorithmField;
 
     public TransformType() : base()
     {
         xPathField = new List<string>();
     }
+
+    [XmlElement("Transform")]
+    public List<TransformType> Transform { get; set; } = [];
 
     [XmlElement("XPath")]
     public List<string> XPath

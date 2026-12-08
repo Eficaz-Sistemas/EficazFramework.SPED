@@ -169,6 +169,7 @@ public partial class InformacoesAdicionaisObsFisco : INotifyPropertyChanged
 public partial class InformacoesAdicionaisProcRef : INotifyPropertyChanged
 {
     private string nProcField;
+
     private IndicadorProcessoReferenciado indProcField;
 
     public string nProc
@@ -196,6 +197,9 @@ public partial class InformacoesAdicionaisProcRef : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("tpAto")]
+    public string tpAto { get; set; }
 
     public event PropertyChangedEventHandler PropertyChanged;
 

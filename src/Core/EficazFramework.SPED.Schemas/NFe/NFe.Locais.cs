@@ -7,13 +7,21 @@ namespace EficazFramework.SPED.Schemas.NFe;
 public partial class Local : INotifyPropertyChanged
 {
     private string itemField;
+
     private PersonalidadeJuridica itemElementNameField;
+
     private string xLgrField;
+
     private string nroField;
+
     private string xCplField;
+
     private string xBairroField;
+
     private string cMunField;
+
     private string xMunField;
+
     private Estado ufField;
 
     [XmlElement("CNPJ", typeof(string))]
@@ -31,6 +39,9 @@ public partial class Local : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("xNome")]
+    public string xNome { get; set; }
 
     [XmlIgnore()]
     public PersonalidadeJuridica PersonalidadeJuridica
@@ -143,6 +154,24 @@ public partial class Local : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("CEP")]
+    public string CEP { get; set; }
+
+    [XmlElement("cPais")]
+    public string cPais { get; set; }
+
+    [XmlElement("xPais")]
+    public string xPais { get; set; }
+
+    [XmlElement("fone")]
+    public string fone { get; set; }
+
+    [XmlElement("email")]
+    public string email { get; set; }
+
+    [XmlElement("IE")]
+    public string IE { get; set; }
 
     public event PropertyChangedEventHandler PropertyChanged;
 

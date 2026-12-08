@@ -6,11 +6,17 @@ namespace EficazFramework.SPED.Schemas.NFe;
 public partial class DetalhamentoItemCombustivel : INotifyPropertyChanged
 {
     private string cProdANPField;
+
     private string descANPField;
+
     private string cODIFField;
+
     private string qTempField;
+
     private Estado uFConsField;
+
     private DetalhamentoItemCombustivelCIDE cIDEField;
+
     private DetalhamentoItemCombustivelEncerrante encerranteField;
 
     public DetalhamentoItemCombustivel() : base()
@@ -45,6 +51,54 @@ public partial class DetalhamentoItemCombustivel : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlIgnore]
+    public decimal? pGLP { get; set; }
+
+    [XmlElement("pGLP")]
+    public string pGLP_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(pGLP, 2, 4);
+        set => pGLP = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializepGLP_XML() => pGLP.HasValue;
+
+    [XmlIgnore]
+    public decimal? pGNn { get; set; }
+
+    [XmlElement("pGNn")]
+    public string pGNn_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(pGNn, 2, 4);
+        set => pGNn = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializepGNn_XML() => pGNn.HasValue;
+
+    [XmlIgnore]
+    public decimal? pGNi { get; set; }
+
+    [XmlElement("pGNi")]
+    public string pGNi_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(pGNi, 2, 4);
+        set => pGNi = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializepGNi_XML() => pGNi.HasValue;
+
+    [XmlIgnore]
+    public decimal? vPart { get; set; }
+
+    [XmlElement("vPart")]
+    public string vPart_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vPart, 2, 2);
+        set => vPart = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevPart_XML() => vPart.HasValue;
 
     [XmlElement("CODIF")]
     public string CODIF
@@ -115,6 +169,21 @@ public partial class DetalhamentoItemCombustivel : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlIgnore]
+    public decimal? pBio { get; set; }
+
+    [XmlElement("pBio")]
+    public string pBio_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(pBio, 1, 4);
+        set => pBio = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializepBio_XML() => pBio.HasValue;
+
+    [XmlElement("origComb")]
+    public List<DetalhamentoItemCombustivel_origComb> origComb { get; set; } = [];
 
     public event PropertyChangedEventHandler PropertyChanged;
 

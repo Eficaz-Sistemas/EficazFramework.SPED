@@ -12,14 +12,23 @@ public partial class Emitente : INotifyPropertyChanged
     }
 
     private string itemField;
+
     private PersonalidadeJuridica itemElementNameField;
+
     private string xNomeField;
+
     private string xFantField;
+
     private Endereco enderEmitField;
+
     private string ieField;
+
     private string iESTField;
+
     private string imField;
+
     private string cNAEField;
+
     private RegimeTributario cRTField;
 
     private byte[] _logo;
@@ -181,6 +190,18 @@ public partial class Emitente : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("tpRegimeIBSCBS")]
+    public string tpRegimeIBSCBS { get; set; }
+
+    [XmlElement("ISUFEmit")]
+    public string ISUFEmit { get; set; }
+
+    [XmlElement("gIdentificacaoAdicional")]
+    public TIdentificacaoAdicional gIdentificacaoAdicional { get; set; }
+
+    [XmlElement("gContranotaPR")]
+    public Emitente_gContranotaPR gContranotaPR { get; set; }
 
     public event PropertyChangedEventHandler PropertyChanged;
 

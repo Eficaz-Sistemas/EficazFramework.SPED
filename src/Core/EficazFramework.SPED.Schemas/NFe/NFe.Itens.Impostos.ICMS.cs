@@ -5,11 +5,10 @@ namespace EficazFramework.SPED.Schemas.NFe;
 
 public partial class DetalhamentoICMS : INotifyPropertyChanged
 {
-
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     private DetalhamentoICMS_Tributacao itemField;
-    private Tributacao_ICMS_Identifier itemElementNameField;
 
+    private Tributacao_ICMS_Identifier itemElementNameField;
 
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
@@ -113,6 +112,9 @@ public partial class DetalhamentoICMS : INotifyPropertyChanged
         }
     }
 
+    [XmlElement("ICMSPrevistoPagtoAntecip")]
+    public DetalhamentoICMS_ICMSPrevistoPagtoAntecip ICMSPrevistoPagtoAntecip { get; set; }
+
     public string CST_Formatado
     {
         get
@@ -166,6 +168,7 @@ public partial class DetalhamentoICMS : INotifyPropertyChanged
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
+
 }
 
 /// <summary>
@@ -173,65 +176,108 @@ public partial class DetalhamentoICMS : INotifyPropertyChanged
 /// </summary>
 public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
 {
-
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     private OrigemMercadoria origField;
+
     private CST_ICMS cSTField = CST_ICMS.CST_NA;
+
     private CSOSN_ICMS cSOSNField = CSOSN_ICMS.CSTNA;
+
     private double? vBCField;
+
     private double? pICMSField;
+
     private double? vICMSField;
 
-
     private DetalhamentoICMS_CST00_ModBC modBCField00;
+
     private DetalhamentoICMS_CST10_ModBC modBCField10;
+
     private DetalhamentoICMS_CST10_ModBCST modBCSTField10;
+
     private DetalhamentoICMS_CST20_ModBC modBCField20;
+
     private DetalhamentoICMS_CST30_ModBCST modBCSTField30;
+
     private DetalhamentoICMS_CST51_ModBC? modBCField51;
+
     private double? vBCSTRetField;
+
     private double? pSTField;
+
     private double? vICMSSTRetField;
+
     private DetalhamentoICMS_CST70_ModBC modBCField70;
+
     private DetalhamentoICMS_CST70_ModBCST modBCSTField70;
+
     private DetalhamentoICMS_CST90_ModBC modBCField90;
+
     private DetalhamentoICMS_CST90_ModBCST modBCSTField90;
+
     private double? pMVASTField;
+
     private double? pRedBCSTField;
+
     private double? vBCSTField;
+
     private double? pICMSSTField;
+
     private double? vICMSSTField;
+
     // ##FCP
     private double? vBCFCPSTField;
+
     private double? pFCPSTField;
+
     private double? vFCPSTField;
 
     private double? pRedBCField;
+
     private DetalhamentoICMS_CST40_MotivoDesoneracao motDesICMSField;
+
     private double? pvICMSDeson;
+
     private double? pCredSNField;
+
     private double? vCredICMSSNField;
+
     private DetalhamentoICMSSN_CSOSN201_ModBCST modBCSTField201;
+
     private DetalhamentoICMSSN_CSOSN202_ModBCST modBCSTField202;
+
     private DetalhamentoICMSSN_CSOSN900_ModBC modBCField900;
+
     private DetalhamentoICMSSN_CSOSN900_ModBCST modBCSTField900;
+
     private DetalhamentoICMS_Part_ModBC modBCFieldPart;
+
     private DetalhamentoICMS_Part_ModBCST modBCSTFieldPart;
+
     private Estado uFSTField;
+
     private double? pBCOpField;
+
     private double? vBCSTDestField;
+
     private double? vICMSSTDestField;
+
     private double? vBCEfetField;
+
     private double? pICMSEfetField;
+
     private double? vICMSEfetField;
+
     private int? modBCField;
+
     private int? modBCSTField;
 
     // NT 2023.001 ICMS Monofásico para Combustíveis
     private double? qBCMonoRet_OpcField;
-    private double? adRemICMSRetField;
-    private double? vICMSMonoRetField;
 
+    private double? adRemICMSRetField;
+
+    private double? vICMSMonoRetField;
 
     [XmlElement("orig")]
     public OrigemMercadoria Origem
@@ -261,6 +307,42 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
     }
 
     public bool ShouldSerializeCST() => CST != CST_ICMS.CST_NA;
+
+    [XmlIgnore]
+    public decimal? qBCMono { get; set; }
+
+    [XmlElement("qBCMono")]
+    public string qBCMono_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(qBCMono, 1, 4);
+        set => qBCMono = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializeqBCMono_XML() => qBCMono.HasValue;
+
+    [XmlIgnore]
+    public decimal? adRemICMS { get; set; }
+
+    [XmlElement("adRemICMS")]
+    public string adRemICMS_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(adRemICMS, 2, 4);
+        set => adRemICMS = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializeadRemICMS_XML() => adRemICMS.HasValue;
+
+    [XmlIgnore]
+    public decimal? vICMSMonoOp { get; set; }
+
+    [XmlElement("vICMSMonoOp")]
+    public string vICMSMonoOp_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vICMSMonoOp, 2, 2);
+        set => vICMSMonoOp = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevICMSMonoOp_XML() => vICMSMonoOp.HasValue;
 
     public CSOSN_ICMS CSOSN
     {
@@ -441,6 +523,54 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializevICMS_XML() => vICMSField.HasValue & CST != CST_ICMS.CST_30 & CST != CST_ICMS.CST_60 & (CSOSN == CSOSN_ICMS.CSTNA | CSOSN == CSOSN_ICMS.CST900);
 
+    [XmlIgnore]
+    public decimal? pFCP { get; set; }
+
+    [XmlElement("pFCP")]
+    public string pFCP_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(pFCP, 2, 4);
+        set => pFCP = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializepFCP_XML() => pFCP.HasValue;
+
+    [XmlIgnore]
+    public decimal? vFCP { get; set; }
+
+    [XmlElement("vFCP")]
+    public string vFCP_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vFCP, 2, 2);
+        set => vFCP = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevFCP_XML() => vFCP.HasValue;
+
+    [XmlIgnore]
+    public decimal? vICMSMono { get; set; }
+
+    [XmlElement("vICMSMono")]
+    public string vICMSMono_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vICMSMono, 2, 2);
+        set => vICMSMono = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevICMSMono_XML() => vICMSMono.HasValue;
+
+    [XmlIgnore]
+    public decimal? vBCFCP { get; set; }
+
+    [XmlElement("vBCFCP")]
+    public string vBCFCP_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vBCFCP, 2, 2);
+        set => vBCFCP = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevBCFCP_XML() => vBCFCP.HasValue;
+
     [XmlIgnore()]
     public DetalhamentoICMS_CST00_ModBC modBC00
     {
@@ -605,7 +735,6 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializevBCSTRet_XML() => vBCSTRet.HasValue & (CST == CST_ICMS.CST_60 | CSOSN == CSOSN_ICMS.CST500);
 
-
     [XmlIgnore()]
     public double? pST
     {
@@ -671,7 +800,17 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializepST_XML() => pST.HasValue & (CST == CST_ICMS.CST_60 | CSOSN == CSOSN_ICMS.CST500);
 
+    [XmlIgnore]
+    public decimal? vICMSSubstituto { get; set; }
 
+    [XmlElement("vICMSSubstituto")]
+    public string vICMSSubstituto_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vICMSSubstituto, 2, 2);
+        set => vICMSSubstituto = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevICMSSubstituto_XML() => vICMSSubstituto.HasValue;
 
     [XmlIgnore()]
     public double? vICMSSTRet
@@ -737,6 +876,42 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
     }
 
     public bool ShouldSerializevICMSSTRet_XML() => vICMSSTRet.HasValue & (CST == CST_ICMS.CST_60 | CSOSN == CSOSN_ICMS.CST500);
+
+    [XmlIgnore]
+    public decimal? vBCFCPSTRet { get; set; }
+
+    [XmlElement("vBCFCPSTRet")]
+    public string vBCFCPSTRet_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vBCFCPSTRet, 2, 2);
+        set => vBCFCPSTRet = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevBCFCPSTRet_XML() => vBCFCPSTRet.HasValue;
+
+    [XmlIgnore]
+    public decimal? pFCPSTRet { get; set; }
+
+    [XmlElement("pFCPSTRet")]
+    public string pFCPSTRet_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(pFCPSTRet, 2, 4);
+        set => pFCPSTRet = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializepFCPSTRet_XML() => pFCPSTRet.HasValue;
+
+    [XmlIgnore]
+    public decimal? vFCPSTRet { get; set; }
+
+    [XmlElement("vFCPSTRet")]
+    public string vFCPSTRet_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vFCPSTRet, 2, 2);
+        set => vFCPSTRet = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevFCPSTRet_XML() => vFCPSTRet.HasValue;
 
     [XmlIgnore()]
     public DetalhamentoICMS_CST70_ModBC modBC70
@@ -1120,6 +1295,72 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializevFCPST_XML() => vFCPST.HasValue == true & (CST == CST_ICMS.CST_10 | CST == CST_ICMS.CST_30 | CST == CST_ICMS.CST_70 | CST == CST_ICMS.CST_90 | CSOSN == CSOSN_ICMS.CST201 | CSOSN == CSOSN_ICMS.CST202 | CSOSN == CSOSN_ICMS.CST203 | CSOSN == CSOSN_ICMS.CST900);
 
+    [XmlIgnore]
+    public decimal? vICMSSTDeson { get; set; }
+
+    [XmlElement("vICMSSTDeson")]
+    public string vICMSSTDeson_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vICMSSTDeson, 2, 2);
+        set => vICMSSTDeson = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevICMSSTDeson_XML() => vICMSSTDeson.HasValue;
+
+    [XmlElement("motDesICMSST")]
+    public string motDesICMSST { get; set; }
+
+    [XmlIgnore]
+    public decimal? qBCMonoReten { get; set; }
+
+    [XmlElement("qBCMonoReten")]
+    public string qBCMonoReten_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(qBCMonoReten, 1, 4);
+        set => qBCMonoReten = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializeqBCMonoReten_XML() => qBCMonoReten.HasValue;
+
+    [XmlIgnore]
+    public decimal? adRemICMSReten { get; set; }
+
+    [XmlElement("adRemICMSReten")]
+    public string adRemICMSReten_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(adRemICMSReten, 2, 4);
+        set => adRemICMSReten = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializeadRemICMSReten_XML() => adRemICMSReten.HasValue;
+
+    [XmlIgnore]
+    public decimal? vICMSMonoReten { get; set; }
+
+    [XmlElement("vICMSMonoReten")]
+    public string vICMSMonoReten_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vICMSMonoReten, 2, 2);
+        set => vICMSMonoReten = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevICMSMonoReten_XML() => vICMSMonoReten.HasValue;
+
+    [XmlIgnore]
+    public decimal? pRedAdRem { get; set; }
+
+    [XmlElement("pRedAdRem")]
+    public string pRedAdRem_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(pRedAdRem, 2, 2);
+        set => pRedAdRem = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializepRedAdRem_XML() => pRedAdRem.HasValue;
+
+    [XmlElement("motRedAdRem")]
+    public string motRedAdRem { get; set; }
+
     public double? pRedBC
     {
         get => pRedBCField;
@@ -1149,6 +1390,120 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
     }
 
     public bool ShouldSerializemotDesICMS() => CST == CST_ICMS.CST_40 | CST == CST_ICMS.CST_41 | CST == CST_ICMS.CST_50;
+
+    [XmlElement("indDeduzDeson")]
+    public string indDeduzDeson { get; set; }
+
+    [XmlElement("cBenefRBC")]
+    public string cBenefRBC { get; set; }
+
+    [XmlIgnore]
+    public decimal? vICMSOp { get; set; }
+
+    [XmlElement("vICMSOp")]
+    public string vICMSOp_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vICMSOp, 2, 2);
+        set => vICMSOp = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevICMSOp_XML() => vICMSOp.HasValue;
+
+    [XmlIgnore]
+    public decimal? pDif { get; set; }
+
+    [XmlElement("pDif")]
+    public string pDif_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(pDif, 2, 4);
+        set => pDif = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializepDif_XML() => pDif.HasValue;
+
+    [XmlIgnore]
+    public decimal? vICMSDif { get; set; }
+
+    [XmlElement("vICMSDif")]
+    public string vICMSDif_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vICMSDif, 2, 2);
+        set => vICMSDif = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevICMSDif_XML() => vICMSDif.HasValue;
+
+    [XmlIgnore]
+    public decimal? pFCPDif { get; set; }
+
+    [XmlElement("pFCPDif")]
+    public string pFCPDif_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(pFCPDif, 2, 4);
+        set => pFCPDif = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializepFCPDif_XML() => pFCPDif.HasValue;
+
+    [XmlIgnore]
+    public decimal? vFCPDif { get; set; }
+
+    [XmlElement("vFCPDif")]
+    public string vFCPDif_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vFCPDif, 2, 2);
+        set => vFCPDif = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevFCPDif_XML() => vFCPDif.HasValue;
+
+    [XmlIgnore]
+    public decimal? vFCPEfet { get; set; }
+
+    [XmlElement("vFCPEfet")]
+    public string vFCPEfet_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vFCPEfet, 2, 2);
+        set => vFCPEfet = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevFCPEfet_XML() => vFCPEfet.HasValue;
+
+    [XmlIgnore]
+    public decimal? vICMSMonoDif { get; set; }
+
+    [XmlElement("vICMSMonoDif")]
+    public string vICMSMonoDif_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vICMSMonoDif, 2, 2);
+        set => vICMSMonoDif = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevICMSMonoDif_XML() => vICMSMonoDif.HasValue;
+
+    [XmlIgnore]
+    public decimal? qBCMonoDif { get; set; }
+
+    [XmlElement("qBCMonoDif")]
+    public string qBCMonoDif_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(qBCMonoDif, 1, 4);
+        set => qBCMonoDif = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializeqBCMonoDif_XML() => qBCMonoDif.HasValue;
+
+    [XmlIgnore]
+    public decimal? adRemICMSDif { get; set; }
+
+    [XmlElement("adRemICMSDif")]
+    public string adRemICMSDif_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(adRemICMSDif, 2, 4);
+        set => adRemICMSDif = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializeadRemICMSDif_XML() => adRemICMSDif.HasValue;
 
     public double? vICMSDeson
     {
@@ -1488,6 +1843,18 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializevICMSSTDest_XML() => vICMSSTDest.HasValue == true;
 
+    [XmlIgnore]
+    public decimal? pRedBCEfet { get; set; }
+
+    [XmlElement("pRedBCEfet")]
+    public string pRedBCEfet_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(pRedBCEfet, 2, 4);
+        set => pRedBCEfet = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializepRedBCEfet_XML() => pRedBCEfet.HasValue;
+
     [XmlElement("vBCEfet")]
     public double? vBCEfet
     {
@@ -1533,7 +1900,6 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
     }
 
     public bool ShouldSerializevICMSEfet() => vICMSEfetField.HasValue;
-
 
     /// <summary>
     /// Propriedade genérica apenas para compatibilidade com Parser XML.
@@ -1607,7 +1973,6 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializemodBCST() => modBCSTField.HasValue;
 
-
     // NT 2023.001 ICMS Monofásico para Combustíveis
     public double? qBCMonoRet
     {
@@ -1621,8 +1986,8 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             }
         }
     }
-    public bool ShouldSerializeqBCMonoRet() => qBCMonoRet_OpcField.HasValue;
 
+    public bool ShouldSerializeqBCMonoRet() => qBCMonoRet_OpcField.HasValue;
 
     public double? adRemICMSRet
     {
@@ -1636,8 +2001,8 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             }
         }
     }
-    public bool ShouldSerializeadRemICMSRet() => adRemICMSRetField.HasValue;
 
+    public bool ShouldSerializeadRemICMSRet() => adRemICMSRetField.HasValue;
 
     public double? vICMSMonoRet
     {
@@ -1651,14 +2016,12 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             }
         }
     }
+
     public bool ShouldSerializevICMSMonoRet() => vICMSMonoRetField.HasValue;
-
-
 
     public event PropertyChangedEventHandler PropertyChanged;
 
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-
 }
 
 /// <summary>
@@ -1667,14 +2030,20 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
 public partial class DetalhamentoICMS_UF_Destinataria : INotifyPropertyChanged
 {
     private double? vBCUFDestField;
-    private double? pFCPUFDestField;
-    private double? pICMSUFDestField;
-    private double? pICMSInterField;
-    private double? pICMSInterPartField;
-    private double? vFCPUFDestField;
-    private double? vICMSUFDestField;
-    private double? vICMSUFRemField;
 
+    private double? pFCPUFDestField;
+
+    private double? pICMSUFDestField;
+
+    private double? pICMSInterField;
+
+    private double? pICMSInterPartField;
+
+    private double? vFCPUFDestField;
+
+    private double? vICMSUFDestField;
+
+    private double? vICMSUFRemField;
 
     [XmlElement("vBCUFDest")]
     public double? BaseCalculoUFDestino
@@ -1691,6 +2060,18 @@ public partial class DetalhamentoICMS_UF_Destinataria : INotifyPropertyChanged
     }
 
     public bool ShouldSerializeBaseCalculoUFDestino() => BaseCalculoUFDestino.HasValue;
+
+    [XmlIgnore]
+    public decimal? vBCFCPUFDest { get; set; }
+
+    [XmlElement("vBCFCPUFDest")]
+    public string vBCFCPUFDest_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vBCFCPUFDest, 2, 2);
+        set => vBCFCPUFDest = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevBCFCPUFDest_XML() => vBCFCPUFDest.HasValue;
 
     [XmlElement("pFCPUFDest")]
     public double? PercentualICMS_FCP

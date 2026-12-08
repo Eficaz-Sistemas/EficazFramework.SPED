@@ -7,14 +7,23 @@ namespace EficazFramework.SPED.Schemas.NFe;
 public partial class DeclaracaoImportacao : INotifyPropertyChanged
 {
     private string nDIField;
+
     private DateTime? dDIField;
+
     private string xLocDesembField;
+
     private Estado uFDesembField;
+
     private DateTime? dDesembField;
+
     private TipoViaTransporteDI ctpViaTransp = TipoViaTransporteDI.EntradaSaidaFicticia;
+
     private double? cAFRMMField;
+
     private TipoIntermedioDI ctpIntermedio = TipoIntermedioDI.ContaPropria;
+
     private string cExportadorField;
+
     private List<ProdutoDeclaracaoImportacao> adiField;
 
     public DeclaracaoImportacao() : base()
@@ -135,6 +144,15 @@ public partial class DeclaracaoImportacao : INotifyPropertyChanged
         }
     }
 
+    [XmlElement("CNPJ")]
+    public string CNPJ { get; set; }
+
+    [XmlElement("CPF")]
+    public string CPF { get; set; }
+
+    [XmlElement("UFTerceiro")]
+    public string UFTerceiro { get; set; }
+
     public string cExportador
     {
         get => cExportadorField;
@@ -170,8 +188,11 @@ public partial class DeclaracaoImportacao : INotifyPropertyChanged
 public partial class ProdutoDeclaracaoImportacao : INotifyPropertyChanged
 {
     private string nAdicaoField;
+
     private string nSeqAdicField;
+
     private string cFabricanteField;
+
     private string vDescDIField;
 
     public string nAdicao
@@ -225,6 +246,9 @@ public partial class ProdutoDeclaracaoImportacao : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("nDraw")]
+    public string nDraw { get; set; }
 
     public event PropertyChangedEventHandler PropertyChanged;
 

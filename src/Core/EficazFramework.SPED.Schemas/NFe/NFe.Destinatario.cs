@@ -12,13 +12,21 @@ public partial class Destinatario : INotifyPropertyChanged
     }
 
     private string itemField;
+
     private PersonalidadeJuridica itemElementNameField;
+
     private string _idEstrangeiroField;
+
     private string xNomeField;
+
     private Endereco enderDestField;
+
     private string ieField;
+
     private string iSUFField;
+
     private string emailField;
+
     private IndicadorIeDestinatario _indicadorInscricaoEstDestinatorioField = IndicadorIeDestinatario.NaoContribuinte;
 
     [XmlElement("CNPJ", typeof(string))]
@@ -141,6 +149,9 @@ public partial class Destinatario : INotifyPropertyChanged
         }
     }
 
+    [XmlElement("IM")]
+    public string IM { get; set; }
+
     [XmlElement("email")]
     public string eMail
     {
@@ -154,6 +165,12 @@ public partial class Destinatario : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("cCIBObra")]
+    public string cCIBObra { get; set; }
+
+    [XmlElement("gIdentificacaoAdicional")]
+    public TIdentificacaoAdicional gIdentificacaoAdicional { get; set; }
 
     public event PropertyChangedEventHandler PropertyChanged;
 

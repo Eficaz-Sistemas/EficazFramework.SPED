@@ -3,6 +3,7 @@
 public partial class ReferenciaDocFiscal : INotifyPropertyChanged
 {
     private object itemField;
+
     private TipoDocumentoReferencia itemElementNameField;
 
     [XmlElement("refCTe", typeof(string))]
@@ -23,6 +24,9 @@ public partial class ReferenciaDocFiscal : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("refNFeSig")]
+    public string refNFeSig { get; set; }
 
     [XmlIgnore()]
     public TipoDocumentoReferencia TipoReferencia

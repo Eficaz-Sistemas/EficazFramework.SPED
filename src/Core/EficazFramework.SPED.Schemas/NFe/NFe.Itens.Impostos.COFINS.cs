@@ -62,16 +62,21 @@ public partial class DetalhamentoCOFINS : INotifyPropertyChanged
 /// <remarks></remarks>
 public partial class DetalhamentoCOFINS_Tributacao : INotifyPropertyChanged
 {
-
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     private CST_COFINS cSTField;
+
     private double? vBCField;
+
     private double? pCOFINSField;
+
     private double? vCOFINSField;
+
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia *//* TODO ERROR: Skipped RegionDirectiveTrivia */
     private double? qBCProdField;
+
     private double? vAliqProdField;
+
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
 
 
@@ -121,21 +126,6 @@ public partial class DetalhamentoCOFINS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializepCOFINS() => pCOFINS.HasValue;
 
-    public double? vCOFINS
-    {
-        get => vCOFINSField;
-        set
-        {
-            if (vCOFINSField is null || vCOFINSField.Equals(value) != true)
-            {
-                vCOFINSField = value;
-                OnPropertyChanged(nameof(vCOFINS));
-            }
-        }
-    }
-
-    public bool ShouldSerializevCOFINS() => vCOFINS.HasValue;
-
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     public double? qBCProd
@@ -168,6 +158,21 @@ public partial class DetalhamentoCOFINS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializevAliqProd() => vAliqProd.HasValue;
 
+    public double? vCOFINS
+    {
+        get => vCOFINSField;
+        set
+        {
+            if (vCOFINSField is null || vCOFINSField.Equals(value) != true)
+            {
+                vCOFINSField = value;
+                OnPropertyChanged(nameof(vCOFINS));
+            }
+        }
+    }
+
+    public bool ShouldSerializevCOFINS() => vCOFINS.HasValue;
+
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
@@ -178,11 +183,12 @@ public partial class DetalhamentoCOFINS_Tributacao : INotifyPropertyChanged
     public event PropertyChangedEventHandler PropertyChanged;
 
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
+
+
 }
 
 public partial class DetalhamentoCOFINSST : INotifyPropertyChanged
 {
-
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     public DetalhamentoCOFINSST() : base()
     {
@@ -193,11 +199,17 @@ public partial class DetalhamentoCOFINSST : INotifyPropertyChanged
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     private List<double> itemsField;
+
     private List<DetalhamentoCOFINSST_ModoCalculo> itemsElementNameField;
+
     private double? vCOFINSField;
+
     private double? _pCOFINS;
+
     private double? _qBCProd;
+
     private double? _vAliqProd;
+
     private double? _vBC;
 
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
@@ -261,6 +273,22 @@ public partial class DetalhamentoCOFINSST : INotifyPropertyChanged
 
     public bool ShouldSerializeAliquota() => Aliquota.HasValue;
 
+    [XmlElement("vBC")]
+    public double? BaseDeCalculo
+    {
+        get => _vBC;
+        set
+        {
+            if (itemsElementNameField is null || itemsElementNameField.Equals(value) != true)
+            {
+                _vBC = value;
+                OnPropertyChanged(nameof(BaseDeCalculo));
+            }
+        }
+    }
+
+    public bool ShouldSerializeBaseDeCalculo() => BaseDeCalculo.HasValue;
+
     [XmlElement("qBCProd")]
     public double? QuantidadeVendida
     {
@@ -299,22 +327,6 @@ public partial class DetalhamentoCOFINSST : INotifyPropertyChanged
 
     public bool ShouldSerializeAliquotaMoeda() => AliquotaMoeda.HasValue;
 
-    [XmlElement("vBC")]
-    public double? BaseDeCalculo
-    {
-        get => _vBC;
-        set
-        {
-            if (itemsElementNameField is null || itemsElementNameField.Equals(value) != true)
-            {
-                _vBC = value;
-                OnPropertyChanged(nameof(BaseDeCalculo));
-            }
-        }
-    }
-
-    public bool ShouldSerializeBaseDeCalculo() => BaseDeCalculo.HasValue;
-
     [XmlElement("vCOFINS")]
     public double? ValorCOFINS
     {
@@ -331,6 +343,9 @@ public partial class DetalhamentoCOFINSST : INotifyPropertyChanged
 
     public bool ShouldSerializeValorCOFINS() => ValorCOFINS.HasValue;
 
+    [XmlElement("indSomaCOFINSST")]
+    public string indSomaCOFINSST { get; set; }
+
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     public event PropertyChangedEventHandler PropertyChanged;
@@ -340,4 +355,5 @@ public partial class DetalhamentoCOFINSST : INotifyPropertyChanged
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
+
 }

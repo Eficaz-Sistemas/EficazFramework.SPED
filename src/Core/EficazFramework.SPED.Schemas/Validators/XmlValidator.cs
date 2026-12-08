@@ -27,6 +27,9 @@ public sealed class XmlValidator
 
     private XmlValidator() { }
 
+    /// <summary>Conjunto de schemas compilados do perfil selecionado (<c>null</c> se nenhum).</summary>
+    public XmlSchemaSet? Schemas => _schemas;
+
     /// <summary>Cria um novo validador (sem schema selecionado).</summary>
     public static XmlValidator Create() => new();
 

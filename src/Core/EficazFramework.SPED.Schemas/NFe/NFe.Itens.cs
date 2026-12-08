@@ -15,9 +15,13 @@ public partial class Item : INotifyPropertyChanged
     }
 
     private Produto prodField;
+
     private Tributacao impostoField;
+
     private TributacaoDevolucao impostoDevolvidoField;
+
     private string infAdProdField;
+
     private string nItemField;
 
     [XmlElement("prod")]
@@ -48,14 +52,6 @@ public partial class Item : INotifyPropertyChanged
         }
     }
 
-
-    [XmlElement("vItem")]
-    public decimal? ValorItem { get; set; }
-    public bool ShouldSerializeValorItem() => ValorItem.HasValue;
-
-
-
-
     [XmlElement("impostoDevol")]
     public TributacaoDevolucao ImpostoDevolvido
     {
@@ -83,6 +79,20 @@ public partial class Item : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("obsItem")]
+    public Item_obsItem obsItem { get; set; }
+
+    [XmlElement("vItem")]
+    public decimal? ValorItem { get; set; }
+
+    public bool ShouldSerializeValorItem() => ValorItem.HasValue;
+
+    [XmlElement("DFeReferenciado")]
+    public List<Item_DFeReferenciado> DFeReferenciado { get; set; } = [];
+
+    [XmlElement("gPagAntecipado")]
+    public Item_gPagAntecipado gPagAntecipado { get; set; }
 
     public bool PossuiInformacoesAdicionais
     {

@@ -157,7 +157,6 @@ public partial class DetalhamentoIPI : INotifyPropertyChanged
 
 public partial class DetalhamentoIPI_Tributacao : INotifyPropertyChanged
 {
-
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     public DetalhamentoIPI_Tributacao() : base()
     {
@@ -168,12 +167,17 @@ public partial class DetalhamentoIPI_Tributacao : INotifyPropertyChanged
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
     /* TODO ERROR: Skipped RegionDirectiveTrivia */
     private CST_IPI cSTField;
+
     // Private itemsField As List(Of Double)
     // Private itemsElementNameField As List(Of DetalhamentoIPI_Tributado_ModoCalculo)
     private double? vIPIField;
+
     private double? _pIPI;
+
     private double? _qUnid;
+
     private double? _vBC;
+
     private double? _vUnid;
 
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
@@ -253,28 +257,6 @@ public partial class DetalhamentoIPI_Tributacao : INotifyPropertyChanged
     public bool ShouldSerializeAliquota() => Aliquota.HasValue;
 
     /// <summary>
-    /// Informar apenas para IPI calculado por unidade.
-    /// </summary>
-    /// <value></value>
-    /// <returns></returns>
-    /// <remarks></remarks>
-    [XmlElement("qUnid")]
-    public double? Quantidade
-    {
-        get => _qUnid;
-        set
-        {
-            if (_qUnid is null || _qUnid.Equals(value) != true)
-            {
-                _qUnid = value;
-                OnPropertyChanged(nameof(Quantidade));
-            }
-        }
-    }
-
-    public bool ShouldSerializeQuantidade() => Quantidade.HasValue;
-
-    /// <summary>
     /// Informar apenas para IPI calculado por alíquota.
     /// </summary>
     /// <value></value>
@@ -295,6 +277,28 @@ public partial class DetalhamentoIPI_Tributacao : INotifyPropertyChanged
     }
 
     public bool ShouldSerializeBaseDeCalculo() => BaseDeCalculo.HasValue;
+
+    /// <summary>
+    /// Informar apenas para IPI calculado por unidade.
+    /// </summary>
+    /// <value></value>
+    /// <returns></returns>
+    /// <remarks></remarks>
+    [XmlElement("qUnid")]
+    public double? Quantidade
+    {
+        get => _qUnid;
+        set
+        {
+            if (_qUnid is null || _qUnid.Equals(value) != true)
+            {
+                _qUnid = value;
+                OnPropertyChanged(nameof(Quantidade));
+            }
+        }
+    }
+
+    public bool ShouldSerializeQuantidade() => Quantidade.HasValue;
 
     /// <summary>
     /// Informar apenas para IPI calculado por unidade.
@@ -343,4 +347,5 @@ public partial class DetalhamentoIPI_Tributacao : INotifyPropertyChanged
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
     /* TODO ERROR: Skipped EndRegionDirectiveTrivia */
+
 }

@@ -12,34 +12,59 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
     }
 
     private OrgaoIBGE cUFField;
+
     private string cNFField;
+
     private string natOpField;
+
     private FormaDePagamento? indPagField;
+
     private ModeloDocumento modField;
+
     private int serieField;
+
     private long nNFField;
+
     private DateTime? dEmiField;
+
     private DateTime? dhEmiField;
+
     private DateTime? dSaiEntField;
+
     private DateTime? dhSaiEntField;
+
     private TimeSpan? hSaiEntField;
+
     private OperacaoNFe tpNFField;
+
     private string cMunFGField;
+
     private string cMunFGIBSField;
+
     private List<ReferenciaDocFiscal> nFrefField;
+
     private TipoImpressao tpImpField;
+
     private FormaEmissao tpEmisField;
+
     private string cDVField;
+
     private Ambiente tpAmbField;
+
     private FinalidadeEmissao finNFeField;
 
     private TipoNfDebito? tpNFDebitoField;
+
     private TipoNfCredito? tpNFCreditoField;
 
     private ProcessoEmissao procEmiField;
+
     private string verProcField;
+
     private DateTime? dhContField;
+
     private string xJustField;
+
     private IndicadorConsumidorFinal _conumidorFinalField = IndicadorConsumidorFinal.Nao; // NEW 15/12/2016
     private TipoAtendimento _tpAtendimentoField; // NEW 15/12/2016
     private DestinoOperacao _destOperacao; // NEW 15/12/2016
@@ -246,7 +271,6 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
         }
     }
 
-
     public bool ShouldSerializeDataHoraEmissaoXml() => dhEmiField.HasValue;
 
     /// <summary>
@@ -368,7 +392,6 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
 
     public bool ShouldSerializeHoraSaidaEntrada() => hSaiEntField.HasValue;
 
-
     [XmlIgnore()]
     public DateTime? DataHoraSaidaEntrada
     {
@@ -398,8 +421,19 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
         }
     }
 
-
     public bool ShouldSerializeDataHoraSaidaEntradaXml() => dhSaiEntField.HasValue;
+
+    [XmlIgnore]
+    public DateTime? dPrevEntrega { get; set; }
+
+    [XmlElement("dPrevEntrega")]
+    public string dPrevEntrega_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Date(dPrevEntrega);
+        set => dPrevEntrega = EficazFramework.SPED.Schemas.DfeFormat.ParseDate(value);
+    }
+
+    public bool ShouldSerializedPrevEntrega_XML() => dPrevEntrega.HasValue;
 
     /// <summary>
     /// Campo em formato string para escrita do XML no padrão exigido pela NF-e
@@ -510,21 +544,6 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
         }
     }
 
-
-    [XmlElement("NFref")]
-    public List<ReferenciaDocFiscal> NotasFiscaisReferenciadas
-    {
-        get => nFrefField;
-        set
-        {
-            if (nFrefField is null || nFrefField.Equals(value) != true)
-            {
-                nFrefField = value;
-                OnPropertyChanged(nameof(NotasFiscaisReferenciadas));
-            }
-        }
-    }
-
     [XmlElement("tpImp")]
     public TipoImpressao TipoImpressao
     {
@@ -623,10 +642,6 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
         }
     }
 
-    public bool ShouldSerializetpNFDebito() => tpNFDebitoField.HasValue;
-    public bool ShouldSerializetpNFCredito() => tpNFCreditoField.HasValue;
-
-
     [XmlElement("indFinal")]
     public IndicadorConsumidorFinal ConsumidorFinal // NEW!!! 15/12/2016
     {
@@ -652,6 +667,16 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
         }
     }
 
+    [XmlElement("indIntermed")]
+    public string indIntermed { get; set; }
+
+    public bool ShouldSerializetpNFDebito() => tpNFDebitoField.HasValue;
+
+    public bool ShouldSerializetpNFCredito() => tpNFCreditoField.HasValue;
+
+    [XmlElement("cIndOp")]
+    public string cIndOp { get; set; }
+
     [XmlElement("procEmi")]
     public ProcessoEmissao ProcessoDeEmissao
     {
@@ -676,20 +701,6 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
             {
                 verProcField = value;
                 OnPropertyChanged(nameof(VersaoProcessoEmissao));
-            }
-        }
-    }
-
-    [XmlIgnore()]
-    public DateTime? DataHoraContingencia
-    {
-        get => dhContField;
-        set
-        {
-            if (dhContField is null || dhContField.Equals(value) != true)
-            {
-                dhContField = value;
-                OnPropertyChanged(nameof(DataHoraContingencia));
             }
         }
     }
@@ -742,6 +753,20 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
         }
     }
 
+    [XmlIgnore()]
+    public DateTime? DataHoraContingencia
+    {
+        get => dhContField;
+        set
+        {
+            if (dhContField is null || dhContField.Equals(value) != true)
+            {
+                dhContField = value;
+                OnPropertyChanged(nameof(DataHoraContingencia));
+            }
+        }
+    }
+
     [XmlElement("xJust")]
     public string JustificativaContingencia
     {
@@ -755,6 +780,26 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlElement("NFref")]
+    public List<ReferenciaDocFiscal> NotasFiscaisReferenciadas
+    {
+        get => nFrefField;
+        set
+        {
+            if (nFrefField is null || nFrefField.Equals(value) != true)
+            {
+                nFrefField = value;
+                OnPropertyChanged(nameof(NotasFiscaisReferenciadas));
+            }
+        }
+    }
+
+    [XmlElement("gCompraGov")]
+    public TCompraGov gCompraGov { get; set; }
+
+    [XmlElement("gPagAntecipado")]
+    public IdentificacaoNFe_gPagAntecipado gPagAntecipado { get; set; }
 
     public event PropertyChangedEventHandler PropertyChanged;
 

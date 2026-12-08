@@ -14,11 +14,28 @@ public partial class Totais : INotifyPropertyChanged
     //}
 
     private TotalICMS iCMSTotField = null!;
+
     private TotalISSQN iSSQNtotField = null!;
+
     private TotalRetencaoTributos retTribField = null!;
+
     private DFeBase.TotaisImpostoSeletivo isTotField = null!;
+
     private DFeBase.TotaisIbsCbsMonofasico ibsCbsMonotField = null!;
+
     private decimal? vNFTotField = 0M;
+
+    [XmlIgnore]
+    public decimal? vProdLiqTot { get; set; }
+
+    [XmlElement("vProdLiqTot")]
+    public string vProdLiqTot_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vProdLiqTot, 2, 2);
+        set => vProdLiqTot = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevProdLiqTot_XML() => vProdLiqTot.HasValue;
 
     [XmlElement("ICMSTot")]
     public TotalICMS ICMS
@@ -114,7 +131,6 @@ public partial class Totais : INotifyPropertyChanged
     }
 
     public bool ShouldSerializevNFTot() => vNFTotField.HasValue && vNFTotField > 0.0M;
-
 
     public event PropertyChangedEventHandler PropertyChanged;
 
@@ -645,9 +661,13 @@ public partial class TotalICMS : INotifyPropertyChanged
 public partial class TotalISSQN : INotifyPropertyChanged
 {
     private double? vServField;
+
     private double? vBCField;
+
     private double? vISSField;
+
     private double? vPISField;
+
     private double? vCOFINSField;
 
     public double? vServ
@@ -714,6 +734,81 @@ public partial class TotalISSQN : INotifyPropertyChanged
             }
         }
     }
+
+    [XmlIgnore]
+    public DateTime? dCompet { get; set; }
+
+    [XmlElement("dCompet")]
+    public string dCompet_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Date(dCompet);
+        set => dCompet = EficazFramework.SPED.Schemas.DfeFormat.ParseDate(value);
+    }
+
+    public bool ShouldSerializedCompet_XML() => dCompet.HasValue;
+
+    [XmlIgnore]
+    public decimal? vDeducao { get; set; }
+
+    [XmlElement("vDeducao")]
+    public string vDeducao_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vDeducao, 1, 2);
+        set => vDeducao = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevDeducao_XML() => vDeducao.HasValue;
+
+    [XmlIgnore]
+    public decimal? vOutro { get; set; }
+
+    [XmlElement("vOutro")]
+    public string vOutro_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vOutro, 1, 2);
+        set => vOutro = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevOutro_XML() => vOutro.HasValue;
+
+    [XmlIgnore]
+    public decimal? vDescIncond { get; set; }
+
+    [XmlElement("vDescIncond")]
+    public string vDescIncond_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vDescIncond, 1, 2);
+        set => vDescIncond = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevDescIncond_XML() => vDescIncond.HasValue;
+
+    [XmlIgnore]
+    public decimal? vDescCond { get; set; }
+
+    [XmlElement("vDescCond")]
+    public string vDescCond_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vDescCond, 1, 2);
+        set => vDescCond = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevDescCond_XML() => vDescCond.HasValue;
+
+    [XmlIgnore]
+    public decimal? vISSRet { get; set; }
+
+    [XmlElement("vISSRet")]
+    public string vISSRet_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(vISSRet, 1, 2);
+        set => vISSRet = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializevISSRet_XML() => vISSRet.HasValue;
+
+    [XmlElement("cRegTrib")]
+    public string cRegTrib { get; set; }
 
     public event PropertyChangedEventHandler PropertyChanged;
 

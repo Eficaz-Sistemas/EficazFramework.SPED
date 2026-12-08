@@ -166,38 +166,89 @@ public class TributacaoNfce : IbsCbsBase
 public class TributacaoNfe : IbsCbsBase
 {
     private Cst _cst;
+
     private string? _cClassTrib;
+
     private IbsCbs? _gIBSCBS;
+
     private TMonofasia? _gIBSCBSMono;
+
     private TransferenciaCredito? _gTransfCred;
+
     private CreditoPresIbsZfm? _gCredPresIBSZFM;
 
     public Cst CST { get => _cst; set { _cst = value; OnPropertyChanged(); } }
+
     public string? cClassTrib { get => _cClassTrib; set { _cClassTrib = value; OnPropertyChanged(); } }
+
+    [XmlElement("indDoacao")]
+    public string indDoacao { get; set; }
+
     public IbsCbs? gIBSCBS { get => _gIBSCBS; set { _gIBSCBS = value; OnPropertyChanged(); } }
+
     public TMonofasia? gIBSCBSMono { get => _gIBSCBSMono; set { _gIBSCBSMono = value; OnPropertyChanged(); } }
+
     public TransferenciaCredito? gTransfCred { get => _gTransfCred; set { _gTransfCred = value; OnPropertyChanged(); } }
+
+    [XmlElement("gAjusteCompet")]
+    public TAjusteCompet gAjusteCompet { get; set; }
+
+    [XmlElement("gTribSN")]
+    public TTribSN gTribSN { get; set; }
+
+    [XmlElement("gEstornoCred")]
+    public TEstornoCred_NFe gEstornoCred { get; set; }
+
+    [XmlElement("gCredPresOper")]
+    public TCredPresOper gCredPresOper { get; set; }
+
     public CreditoPresIbsZfm? gCredPresIBSZFM { get => _gCredPresIBSZFM; set { _gCredPresIBSZFM = value; OnPropertyChanged(); } }
 }
 
 public class ImpostoSeletivo : IbsCbsBase
 {
     private Cst _cstis;
+
     private string? _cClassTribIS;
+
     private decimal _vBCIS;
+
     private decimal _pIS;
+
     private decimal? _pISEspec;
+
     private string? _uTrib;
+
     private decimal? _qTrib;
+
     private decimal _vIS;
 
     public Cst CSTIS { get => _cstis; set { _cstis = value; OnPropertyChanged(); } }
+
     public string? cClassTribIS { get => _cClassTribIS; set { _cClassTribIS = value; OnPropertyChanged(); } }
+
     public decimal vBCIS { get => _vBCIS; set { _vBCIS = value; OnPropertyChanged(); } }
+
     public decimal pIS { get => _pIS; set { _pIS = value; OnPropertyChanged(); } }
+
+    [XmlIgnore]
+    public decimal? adRemIS { get; set; }
+
+    [XmlElement("adRemIS")]
+    public string adRemIS_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(adRemIS, 2, 4);
+        set => adRemIS = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializeadRemIS_XML() => adRemIS.HasValue;
+
     public decimal? pISEspec { get => _pISEspec; set { _pISEspec = value; OnPropertyChanged(); } }
+
     public string? uTrib { get => _uTrib; set { _uTrib = value; OnPropertyChanged(); } }
+
     public decimal? qTrib { get => _qTrib; set { _qTrib = value; OnPropertyChanged(); } }
+
     public decimal vIS { get => _vIS; set { _vIS = value; OnPropertyChanged(); } }
 }
 
@@ -221,14 +272,26 @@ public class TotaisIbsCbs : IbsCbsBase
 public class TotaisIbsCbsMonofasico : IbsCbsBase
 {
     private decimal _vBCIBSCBS;
+
     private TotalIbs? _gIBS;
+
     private TotalCbs? _gCBS;
+
     private Monofasico? _gMono;
 
     public decimal vBCIBSCBS { get => _vBCIBSCBS; set { _vBCIBSCBS = value; OnPropertyChanged(); } }
+
     public TotalIbs? gIBS { get => _gIBS; set { _gIBS = value; OnPropertyChanged(); } }
+
     public TotalCbs? gCBS { get => _gCBS; set { _gCBS = value; OnPropertyChanged(); } }
+
     public Monofasico? gMono { get => _gMono; set { _gMono = value; OnPropertyChanged(); } }
+
+    [XmlElement("gEstornoCred")]
+    public TotaisIbsCbsMonofasico_gEstornoCred gEstornoCred { get; set; }
+
+    [XmlElement("gTribSN")]
+    public TotaisIbsCbsMonofasico_gTribSN gTribSN { get; set; }
 }
 
 public class Monofasico : IbsCbsBase
@@ -303,71 +366,141 @@ public class TotalCbs : IbsCbsBase
 public class TMonofasia : IbsCbsBase
 {
     private decimal? _qBCMono;
+
     private decimal? _adRemIBS;
+
     private decimal? _adRemCBS;
+
     private decimal? _vIBSMono;
+
     private decimal? _vCBSMono;
+
     private decimal? _qBCMonoReten;
+
     private decimal? _adRemIBSReten;
+
     private decimal? _vIBSMonoReten;
+
     private decimal? _adRemCBSReten;
+
     private decimal? _vCBSMonoReten;
+
     private decimal? _qBCMonoRet;
+
     private decimal? _adRemIBSRet;
+
     private decimal? _vIBSMonoRet;
+
     private decimal? _adRemCBSRet;
+
     private decimal? _vCBSMonoRet;
+
     private decimal? _pDifIBS;
+
     private decimal? _vIBSMonoDif;
+
     private decimal? _pDifCBS;
+
     private decimal? _vCBSMonoDif;
+
     private decimal _vTotIBSMonoItem;
+
     private decimal _vTotCBSMonoItem;
 
+    [XmlElement("gIBSMonoAdRem")]
+    public TMonofasia_gIBSMonoAdRem gIBSMonoAdRem { get; set; }
+
+    [XmlElement("gIBSMonoAdValorem")]
+    public TMonofasia_gIBSMonoAdValorem gIBSMonoAdValorem { get; set; }
+
+    [XmlElement("gCBSMonoAdRem")]
+    public TMonofasia_gCBSMonoAdRem gCBSMonoAdRem { get; set; }
+
+    [XmlElement("gCBSMonoAdValorem")]
+    public TMonofasia_gCBSMonoAdValorem gCBSMonoAdValorem { get; set; }
+
     public decimal? qBCMono { get => _qBCMono; set { _qBCMono = value; OnPropertyChanged(); } }
+
     public decimal? adRemIBS { get => _adRemIBS; set { _adRemIBS = value; OnPropertyChanged(); } }
+
     public decimal? adRemCBS { get => _adRemCBS; set { _adRemCBS = value; OnPropertyChanged(); } }
+
     public decimal? vIBSMono { get => _vIBSMono; set { _vIBSMono = value; OnPropertyChanged(); } }
+
     public decimal? vCBSMono { get => _vCBSMono; set { _vCBSMono = value; OnPropertyChanged(); } }
+
     public decimal? qBCMonoReten { get => _qBCMonoReten; set { _qBCMonoReten = value; OnPropertyChanged(); } }
+
     public decimal? adRemIBSReten { get => _adRemIBSReten; set { _adRemIBSReten = value; OnPropertyChanged(); } }
+
     public decimal? vIBSMonoReten { get => _vIBSMonoReten; set { _vIBSMonoReten = value; OnPropertyChanged(); } }
+
     public decimal? adRemCBSReten { get => _adRemCBSReten; set { _adRemCBSReten = value; OnPropertyChanged(); } }
+
     public decimal? vCBSMonoReten { get => _vCBSMonoReten; set { _vCBSMonoReten = value; OnPropertyChanged(); } }
+
     public decimal? qBCMonoRet { get => _qBCMonoRet; set { _qBCMonoRet = value; OnPropertyChanged(); } }
+
     public decimal? adRemIBSRet { get => _adRemIBSRet; set { _adRemIBSRet = value; OnPropertyChanged(); } }
+
     public decimal? vIBSMonoRet { get => _vIBSMonoRet; set { _vIBSMonoRet = value; OnPropertyChanged(); } }
+
     public decimal? adRemCBSRet { get => _adRemCBSRet; set { _adRemCBSRet = value; OnPropertyChanged(); } }
+
     public decimal? vCBSMonoRet { get => _vCBSMonoRet; set { _vCBSMonoRet = value; OnPropertyChanged(); } }
+
     public decimal? pDifIBS { get => _pDifIBS; set { _pDifIBS = value; OnPropertyChanged(); } }
+
     public decimal? vIBSMonoDif { get => _vIBSMonoDif; set { _vIBSMonoDif = value; OnPropertyChanged(); } }
+
     public decimal? pDifCBS { get => _pDifCBS; set { _pDifCBS = value; OnPropertyChanged(); } }
+
     public decimal? vCBSMonoDif { get => _vCBSMonoDif; set { _vCBSMonoDif = value; OnPropertyChanged(); } }
+
     public decimal vTotIBSMonoItem { get => _vTotIBSMonoItem; set { _vTotIBSMonoItem = value; OnPropertyChanged(); } }
+
     public decimal vTotCBSMonoItem { get => _vTotCBSMonoItem; set { _vTotCBSMonoItem = value; OnPropertyChanged(); } }
 }
 
 public class IbsCbs : IbsCbsBase
 {
     private decimal _vBC;
+
     private IbsEstadual? _gIBSUF;
+
     private IbsMunicipal? _gIBSMun;
+
     private decimal _vIBS;
+
     private Cbs? _gCBS;
+
     private TributacaoRegular? _gTribRegular;
+
     private CreditoPresumido? _gIBSCredPres;
+
     private CreditoPresumido? _gCBSCredPres;
+
     private TributacaoCompraGov? _gTribCompraGov;
 
     public decimal vBC { get => _vBC; set { _vBC = value; OnPropertyChanged(); } }
+
+    [XmlElement("gRedBC")]
+    public IbsCbs_gRedBC gRedBC { get; set; }
+
     public IbsEstadual? gIBSUF { get => _gIBSUF; set { _gIBSUF = value; OnPropertyChanged(); } }
+
     public IbsMunicipal? gIBSMun { get => _gIBSMun; set { _gIBSMun = value; OnPropertyChanged(); } }
+
     public decimal vIBS { get => _vIBS; set { _vIBS = value; OnPropertyChanged(); } }
 
     public Cbs? gCBS { get => _gCBS; set { _gCBS = value; OnPropertyChanged(); } }
+
     public TributacaoRegular? gTribRegular { get => _gTribRegular; set { _gTribRegular = value; OnPropertyChanged(); } }
+
     public CreditoPresumido? gIBSCredPres { get => _gIBSCredPres; set { _gIBSCredPres = value; OnPropertyChanged(); } }
+
     public CreditoPresumido? gCBSCredPres { get => _gCBSCredPres; set { _gCBSCredPres = value; OnPropertyChanged(); } }
+
     public TributacaoCompraGov? gTribCompraGov { get => _gTribCompraGov; set { _gTribCompraGov = value; OnPropertyChanged(); } }
 }
 
@@ -404,15 +537,29 @@ public class IbsMunicipal : IbsCbsBase
 public class Cbs : IbsCbsBase
 {
     private decimal _pCBS;
+
     private Diferimento? _gDif;
+
     private TDevTrib? _gDevTrib;
+
     private ReducaoAliquota? _gRed;
+
     private decimal _vCBS;
 
     public decimal pCBS { get => _pCBS; set { _pCBS = value; OnPropertyChanged(); } }
+
+    [XmlElement("indTransicao408")]
+    public string indTransicao408 { get; set; }
+
     public Diferimento? gDif { get => _gDif; set { _gDif = value; OnPropertyChanged(); } }
+
     public TDevTrib? gDevTrib { get => _gDevTrib; set { _gDevTrib = value; OnPropertyChanged(); } }
+
     public ReducaoAliquota? gRed { get => _gRed; set { _gRed = value; OnPropertyChanged(); } }
+
+    [XmlElement("gALCZFMCBS")]
+    public TALCZFMCBS_NFe gALCZFMCBS { get; set; }
+
     public decimal vCBS { get => _vCBS; set { _vCBS = value; OnPropertyChanged(); } }
 }
 
@@ -450,6 +597,19 @@ public class Diferimento : IbsCbsBase
 public class TDevTrib : IbsCbsBase
 {
     private decimal _vDevTrib;
+
+    [XmlIgnore]
+    public decimal? pDevTrib { get; set; }
+
+    [XmlElement("pDevTrib")]
+    public string pDevTrib_XML
+    {
+        get => EficazFramework.SPED.Schemas.DfeFormat.Decimal(pDevTrib, 2, 4);
+        set => pDevTrib = EficazFramework.SPED.Schemas.DfeFormat.ParseDecimal(value);
+    }
+
+    public bool ShouldSerializepDevTrib_XML() => pDevTrib.HasValue;
+
     public decimal vDevTrib { get => _vDevTrib; set { _vDevTrib = value; OnPropertyChanged(); } }
 }
 
@@ -514,17 +674,27 @@ public class CompraGov : IbsCbsBase
 public class TransferenciaCredito : IbsCbsBase
 {
     private decimal _vIBS;
+
     private decimal _vCBS;
 
+    [XmlElement("competApur")]
+    public string competApur { get; set; }
+
     public decimal vIBS { get => _vIBS; set { _vIBS = value; OnPropertyChanged(); } }
+
     public decimal vCBS { get => _vCBS; set { _vCBS = value; OnPropertyChanged(); } }
 }
 
 public class CreditoPresIbsZfm : IbsCbsBase
 {
     private TipoCreditoPresIbsZfm _tpCredPresIBSZFM;
+
     private decimal? _vCredPresIBSZFM;
 
+    [XmlElement("competApur")]
+    public string competApur { get; set; }
+
     public TipoCreditoPresIbsZfm tpCredPresIBSZFM { get => _tpCredPresIBSZFM; set { _tpCredPresIBSZFM = value; OnPropertyChanged(); } }
+
     public decimal? vCredPresIBSZFM { get => _vCredPresIBSZFM; set { _vCredPresIBSZFM = value; OnPropertyChanged(); } }
 }

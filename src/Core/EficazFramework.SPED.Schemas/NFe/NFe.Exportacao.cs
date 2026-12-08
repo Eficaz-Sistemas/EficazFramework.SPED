@@ -7,7 +7,17 @@ namespace EficazFramework.SPED.Schemas.NFe;
 public partial class Exportacao : INotifyPropertyChanged
 {
     private Estado uFEmbarqField;
+
     private string xLocEmbarqField;
+
+    [XmlElement("UFSaidaPais")]
+    public string UFSaidaPais { get; set; }
+
+    [XmlElement("xLocExporta")]
+    public string xLocExporta { get; set; }
+
+    [XmlElement("xLocDespacho")]
+    public string xLocDespacho { get; set; }
 
     public Estado UFEmbarq
     {
