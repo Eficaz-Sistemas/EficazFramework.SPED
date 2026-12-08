@@ -134,6 +134,37 @@ public sealed class XmlValidator
 
     #endregion
 
+    #region Normalização
+
+    /// <summary>
+    /// Retorna uma cópia do documento ajustada ao schema selecionado: ordem dos elementos conforme o XSD, decimais
+    /// com a escala do tipo, remoção de elementos vazios, <c>xsi:nil</c> e elementos não declarados, e quebras de
+    /// linha/tabulação trocadas por espaço. Use antes de assinar/transmitir XML gerado pelas classes do pacote.
+    /// </summary>
+    public XDocument Normalize(XDocument document)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+        if (_schemas is null)
+            throw new InvalidOperationException("Selecione o schema antes de normalizar (ForNFe, ForEvento, ForPackage...).");
+        var copia = new XDocument(document);
+        XmlNormalizer.Normalizar(copia, _schemas);
+        return copia;
+    }
+
+    /// <summary>Normaliza o texto XML (ver <see cref="Normalize(XDocument)"/>); preserva a declaração XML, se houver.</summary>
+    public string Normalize(string xml)
+    {
+        ArgumentNullException.ThrowIfNull(xml);
+        if (xml.Length > 0 && xml[0] == '﻿')
+            xml = xml[1..];
+        var doc = Normalize(XDocument.Parse(xml));
+        var declaracao = xml.TrimStart().StartsWith("<?xml", StringComparison.Ordinal) ? doc.Declaration ?? new XDeclaration("1.0", "utf-8", null) : null;
+        var corpo = doc.ToString(SaveOptions.DisableFormatting);
+        return declaracao is null ? corpo : declaracao + corpo;
+    }
+
+    #endregion
+
     #region Validação
 
     /// <summary>Valida o texto XML.</summary>
