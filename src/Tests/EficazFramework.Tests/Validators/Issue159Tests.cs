@@ -119,6 +119,37 @@ public class Issue159Tests
         r.IsValid.Should().BeTrue();
     }
 
+    [TestCase("001.xml")]
+    [TestCase("002.xml")]
+    [TestCase("003.xml")]
+    public void Serialize_DireitoDoObjeto_JaSaiValido(string arquivo)
+    {
+        var nfe = NFeDoc.Deserialize(XDocument.Parse(Sample(arquivo)).Root!.Element(XName.Get("NFe", "http://www.portalfiscal.inf.br/nfe"))!.ToString());
+        nfe.Signature = null; // amostras vêm assinadas; documento assinado não é normalizado
+        Validator().Validate(nfe.Serialize()).IsValid.Should().BeTrue();
+    }
+
+    [Test]
+    public void Serialize_OptOut_MantemSaidaBruta()
+    {
+        var nfe = NFeDoc.Deserialize(XDocument.Parse(Sample("001.xml")).Root!.Element(XName.Get("NFe", "http://www.portalfiscal.inf.br/nfe"))!.ToString());
+        nfe.Signature = null;
+        nfe.NormalizarAoSerializar = false;
+        Validator().Validate(nfe.Serialize()).IsValid.Should().BeFalse();
+    }
+
+    [Test]
+    public void Serialize_DocumentoAssinado_NaoEhNormalizado()
+    {
+        var nfe = NFeDoc.Deserialize(XDocument.Parse(Sample("001.xml")).Root!.Element(XName.Get("NFe", "http://www.portalfiscal.inf.br/nfe"))!.ToString());
+        nfe.Signature.Should().NotBeNull();
+        var xml = nfe.Serialize();
+        xml.Should().Contain("<Signature");
+        // saída idêntica à do serializador puro: nada foi reordenado/reformatado, o digest segue válido
+        nfe.NormalizarAoSerializar = false;
+        xml.Should().Be(nfe.Serialize());
+    }
+
     [Test]
     public void Normalize_NaoAlteraDocumentoJaValido()
     {

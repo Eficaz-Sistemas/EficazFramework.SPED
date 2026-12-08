@@ -22,9 +22,8 @@ public sealed class NFeService : SoapServiceBase
         if (nfe.Chave?.Length != 44)
             throw new ArgumentException("A chave informada não é válida");
 
-        //! serializa e normaliza conforme o XSD 4.00 (ordem, casas decimais, opcionais vazios)
+        //! o Serialize() já normaliza conforme o XSD 4.00 (ordem, casas decimais, opcionais vazios)
         var xml = nfe.Serialize().RemoveW3CNamespaces();
-        xml = Validators.XmlValidator.Create().ForNFe().AllowUnsigned().Normalize(xml);
 
         XmlDocument nfeXml = new() { PreserveWhitespace = true };
         nfeXml.LoadXml(xml);

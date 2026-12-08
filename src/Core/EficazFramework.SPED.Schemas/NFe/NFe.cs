@@ -369,7 +369,6 @@ public partial class ProcessoNFe : INotifyPropertyChanged, IXmlSpedDocument
     public static void RefreshSerializer() => sSerializer = null;
 
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-
     public override string ToString() => base.ToString();// Return Me.NFe.InformacoesNFe.IdentificacaoOperacao.Chave
 
     /// <summary>
@@ -663,9 +662,17 @@ public partial class NFe : INotifyPropertyChanged, IXmlSpedDocument
     public event PropertyChangedEventHandler PropertyChanged;
 
     public virtual void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    /// </summary>
+    /// <summary>
+    /// Quando <c>true</c> (padrão), <see cref="Serialize"/> ajusta o XML de NF-e 4.00 ao XSD (ordem dos elementos, casas decimais,
+    /// opcionais vazios) via <see cref="Validators.XmlValidator.Normalize(string)"/>. Não se aplica a documentos já assinados
+    /// (a alteração invalidaria o digest) nem a outras versões do leiaute.
+    /// </summary>
+    [XmlIgnore]
+    public bool NormalizarAoSerializar { get; set; } = true;
 
     /// <summary>
-    /// Serializes current TNfeProc object into an XML document
+    /// Serializes current NFe object into an XML document
     /// </summary>
     /// <returns>string XML value</returns>
     public virtual string Serialize()
@@ -678,7 +685,10 @@ public partial class NFe : INotifyPropertyChanged, IXmlSpedDocument
             Serializer.Serialize(memoryStream, this);
             memoryStream.Seek(0L, System.IO.SeekOrigin.Begin);
             streamReader = new System.IO.StreamReader(memoryStream);
-            return streamReader.ReadToEnd();
+            var xml = streamReader.ReadToEnd();
+            return NormalizarAoSerializar && signatureField is null && infNFeField?.Versao == "4.00"
+                ? Validators.XmlValidator.Create().ForNFe().AllowUnsigned().Normalize(xml)
+                : xml;
         }
         finally
         {
