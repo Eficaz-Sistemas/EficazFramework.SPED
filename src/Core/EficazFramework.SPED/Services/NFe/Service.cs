@@ -19,24 +19,48 @@ public sealed class NFeService : SoapServiceBase
         string identificadorLote,
         Schemas.NFe.Ambiente ambiente = Schemas.NFe.Ambiente.Producao)
     {
-        //! validações iniciais:
         if (nfe.Chave?.Length != 44)
+            throw new ArgumentException("A chave informada não é válida");
+
+        //! serializa e normaliza conforme o XSD 4.00 (ordem, casas decimais, opcionais vazios)
+        var xml = nfe.Serialize().RemoveW3CNamespaces();
+        xml = Validators.XmlValidator.Create().ForNFe().AllowUnsigned().Normalize(xml);
+
+        XmlDocument nfeXml = new() { PreserveWhitespace = true };
+        nfeXml.LoadXml(xml);
+        return await Autoriza4Async(nfeXml, identificadorLote, ambiente);
+    }
+
+    /// <summary>
+    /// Efetua a transmissão de uma NF-e / NFC-e 4.00 já montada em XML (elemento raiz &lt;NFe&gt;).
+    /// O infNFe é assinado caso ainda não haja &lt;Signature&gt;; o conteúdo é enviado como recebido, sem nova serialização.
+    /// O documento recebido é alterado (recebe a assinatura).
+    /// </summary>
+    public async Task<Schemas.NFe.RetornoAutorizacaoNFe> Autoriza4Async(
+        XmlDocument nfe,
+        string identificadorLote,
+        Schemas.NFe.Ambiente ambiente = Schemas.NFe.Ambiente.Producao)
+    {
+        ArgumentNullException.ThrowIfNull(nfe);
+
+        //! validações iniciais:
+        var infNFe = nfe.GetElementsByTagName("infNFe").Item(0) as XmlElement
+            ?? throw new ArgumentException("O XML informado não contém o elemento infNFe.", nameof(nfe));
+        var chave = infNFe.GetAttribute("Id");
+        chave = chave.StartsWith("NFe", StringComparison.Ordinal) ? chave[3..] : chave;
+        if (chave.Length != 44)
             throw new ArgumentException("A chave informada não é válida");
 
         if (!ValidaCertificado())
             throw new ArgumentNullException("Certificado", "Nenhum certificado digital foi fornecido para a requisição.");
 
-
         //! montagem dos argumentos:
-        string uf = ((Schemas.NFe.OrgaoIBGE)int.Parse(nfe.Chave[..2])).ToString();
-        var modelo = Enum.Parse<Schemas.NFe.ModeloDocumento>(nfe.Chave[20..22]);
+        string uf = ((Schemas.NFe.OrgaoIBGE)int.Parse(chave[..2])).ToString();
+        var modelo = Enum.Parse<Schemas.NFe.ModeloDocumento>(chave[20..22]);
 
-
-        //! Assinatura
-        XmlDocument nfeXml = new();
-        nfeXml.LoadXml(nfe.Serialize().RemoveW3CNamespaces());
-        Certificado.SignXml(nfeXml, "NFe", "infNFe", false, false);
-
+        //! Assinatura (somente se ainda não assinado)
+        if (nfe.GetElementsByTagName("Signature", "http://www.w3.org/2000/09/xmldsig#").Count == 0)
+            Certificado.SignXml(nfe, "NFe", "infNFe", false, false);
 
         //! execução:
         var request = new Contracts.nfeAutorizacaoLoteRequest();
@@ -48,12 +72,11 @@ public sealed class NFeService : SoapServiceBase
         };
         XmlDocument dadosXml = new();
         dadosXml.LoadXml(dados.Serialize().RemoveW3CNamespaces());
-        dadosXml.GetElementsByTagName("enviNFe").Item(0).AppendChild(dadosXml.ImportNode(nfeXml.DocumentElement, true));
+        dadosXml.GetElementsByTagName("enviNFe").Item(0).AppendChild(dadosXml.ImportNode(nfe.DocumentElement, true));
 
         request.nfeDadosMsg = dadosXml.DocumentElement;
 
-        var result =  await ExecuteAsync<SoapClients.NFeAutorizacao4SoapClient, Schemas.NFe.RetornoAutorizacaoNFe>(request, uf, modelo.ToString(), ambiente.ToString());
-        return result;
+        return await ExecuteAsync<SoapClients.NFeAutorizacao4SoapClient, Schemas.NFe.RetornoAutorizacaoNFe>(request, uf, modelo.ToString(), ambiente.ToString());
     }
 
 
