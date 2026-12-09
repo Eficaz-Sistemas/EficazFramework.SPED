@@ -35,7 +35,7 @@ public class S2231Test : BaseESocialTest<S2231>
     [Test]
     public async Task Read_v_S_01_03_00()
     {
-        var evento = await Evento.ReadAsync(Resources.Samples.eSocial.S2231_v_S_01_03_00);
+        var evento = await Evento.ReadAsync(Resources.Samples.eSocial.S2231_v_S_01_03_00.Replace("34785515000166", CnpjCpf));
         evento.Should().NotBeNull();
         evento.Should().BeOfType<S2231>();
 
@@ -50,7 +50,7 @@ public class S2231Test : BaseESocialTest<S2231>
 
         // ideEmpregador
         ev2231.evtCessao.ideEmpregador.tpInsc.Should().Be(PersonalidadeJuridica.CNPJ);
-        ev2231.evtCessao.ideEmpregador.nrInsc.Should().Be("34785515000166");
+        ev2231.evtCessao.ideEmpregador.nrInsc.Should().Be(CnpjCpf);
 
         // ideVinculo
         ev2231.evtCessao.ideVinculo.cpfTrab.Should().Be("12345678901");

@@ -19,7 +19,7 @@ public class S1270Test : BaseESocialTest<S1270>
     [Test]
     public async Task Read_v_S_01_03_00()
     {
-        var evento = await Evento.ReadAsync(Resources.Samples.eSocial.S1270_v_S_01_03_00);
+        var evento = await Evento.ReadAsync(Resources.Samples.eSocial.S1270_v_S_01_03_00.Replace("34785515000166", CnpjCpf));
         evento.Should().NotBeNull();
         evento.Should().BeOfType<S1270>();
 

@@ -19,7 +19,7 @@ public class S2240Test : BaseESocialTest<S2240>
     [Test]
     public async Task Read_v_S_01_03_00()
     {
-        var evento = await Evento.ReadAsync(Resources.Samples.eSocial.S2240_v_S_01_03_00);
+        var evento = await Evento.ReadAsync(Resources.Samples.eSocial.S2240_v_S_01_03_00.Replace("34785515000166", CnpjCpf));
         evento.Should().NotBeNull();
         evento.Should().BeOfType<S2240>();
 
