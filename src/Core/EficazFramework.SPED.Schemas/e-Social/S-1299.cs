@@ -250,6 +250,7 @@ public partial class S1299InfoFechamento : ESocialBindableObject
     private SimNaoString evtComProdField = SimNaoString.Nao;
     private SimNaoString evtContratAvNPField = SimNaoString.Nao;
     private SimNaoString evtInfoComplPerField = SimNaoString.Nao;
+    private SimNaoString? indExcApur1250Field;
 
     private SimNaoString? transDCTFWebField;
     private SimNaoString? naoValidField;
@@ -331,6 +332,18 @@ public partial class S1299InfoFechamento : ESocialBindableObject
             RaisePropertyChanged(nameof(compSemMovto));
         }
     }
+
+    public SimNaoString? indExcApur1250
+    {
+        get => indExcApur1250Field;
+        set
+        {
+            indExcApur1250Field = value;
+            RaisePropertyChanged(nameof(indExcApur1250));
+        }
+    }
+
+    public bool ShouldSerializeindExcApur1250() => indExcApur1250.HasValue;
 
     public SimNaoString? transDCTFWeb
     {

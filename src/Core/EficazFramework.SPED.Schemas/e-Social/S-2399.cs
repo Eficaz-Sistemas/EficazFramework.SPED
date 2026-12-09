@@ -606,6 +606,7 @@ public partial class S2399DmDev : ESocialBindableObject
 {
     private string ideDmDevField;
     private SimNaoString indRRAField;
+    private string notAFTField;
     private S2399InfoRRA infoRRAField;
     private List<S2399IdeEstabLot> ideEstabLotField;
 
@@ -630,6 +631,18 @@ public partial class S2399DmDev : ESocialBindableObject
     }
 
     public bool ShouldSerializeindRRA() => indRRA != null;
+
+    public string notAFT
+    {
+        get => notAFTField;
+        set
+        {
+            notAFTField = value;
+            RaisePropertyChanged(nameof(notAFT));
+        }
+    }
+
+    public bool ShouldSerializenotAFT() => !string.IsNullOrEmpty(notAFT);
 
     [XmlElement()]
     public S2399InfoRRA infoRRA

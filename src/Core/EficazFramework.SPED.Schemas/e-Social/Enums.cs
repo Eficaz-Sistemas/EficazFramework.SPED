@@ -1277,7 +1277,11 @@ public enum IndicadorOrigemReembolso
 
     [XmlEnum("2")]
     [Description("Reembolso efetuado pelo empregador como benefício do próprio empregador")]
-    BeneficioEmpregador = 2
+    BeneficioEmpregador = 2,
+
+    [XmlEnum("3")]
+    [Description("Ressarcimento pelo empregador de despesas com plano de saúde do trabalhador")]
+    RessarcimentoPlanoSaude = 3
 }
 
 public enum IndicadorTipoDeducao

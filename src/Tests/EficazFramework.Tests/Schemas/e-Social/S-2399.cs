@@ -67,6 +67,7 @@ public class S2399Test : BaseESocialTest<S2399>
         var dmDev = info.verbasResc.dmDev[0];
         dmDev.ideDmDev.Should().Be("DM123");
         dmDev.indRRA.Should().Be(SimNaoString.Sim);
+        dmDev.notAFT.Should().Be("987654321");
         
         dmDev.infoRRA.Should().NotBeNull();
         dmDev.infoRRA.tpProcRRA.Should().Be(TipoProcesso.Administrativo);
@@ -199,6 +200,7 @@ public class S2399Test : BaseESocialTest<S2399>
                         {
                             ideDmDev = "DM123",
                             indRRA = SimNaoString.Sim,
+                            notAFT = _versao == Versao.v_S_01_03_00 ? "A1B2C3D4E" : null,
                             infoRRA = new S2399InfoRRA
                             {
                                 tpProcRRA = TipoProcesso.Administrativo,
@@ -303,5 +305,6 @@ public class S2399Test : BaseESocialTest<S2399>
         
         instanciaXml.evtTSVTermino.infoTSVTermino.verbasResc.dmDev[0].ideDmDev.Should().Be(instanciaPopulada.evtTSVTermino.infoTSVTermino.verbasResc.dmDev[0].ideDmDev);
         instanciaXml.evtTSVTermino.infoTSVTermino.verbasResc.dmDev[0].indRRA.Should().Be(instanciaPopulada.evtTSVTermino.infoTSVTermino.verbasResc.dmDev[0].indRRA);
+        instanciaXml.evtTSVTermino.infoTSVTermino.verbasResc.dmDev[0].notAFT.Should().Be(instanciaPopulada.evtTSVTermino.infoTSVTermino.verbasResc.dmDev[0].notAFT);
     }
 }

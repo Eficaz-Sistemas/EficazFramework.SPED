@@ -406,6 +406,7 @@ public class DemonstracaoValorDevido : ESocialBindableObject
     private string ideDmDev;
     private string codCateg;
     private string indRRA;
+    private string notAFT;
     private InfoRRA infoRRA;
     private InfoPerApur infoPerApur;
     private InfoPeriodoAnterior infoPerAnt;
@@ -458,6 +459,20 @@ public class DemonstracaoValorDevido : ESocialBindableObject
 
     public bool ShouldSerializeIndRRA() => 
         !string.IsNullOrEmpty(indRRA);
+
+    [XmlElement(ElementName = "notAFT")]
+    public string NotAFT
+    {
+        get => notAFT;
+        set
+        {
+            notAFT = value;
+            RaisePropertyChanged(nameof(NotAFT));
+        }
+    }
+
+    public bool ShouldSerializeNotAFT() =>
+        !string.IsNullOrEmpty(notAFT);
 
 
     [XmlElement(ElementName = "infoRRA")]
