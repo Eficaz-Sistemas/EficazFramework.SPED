@@ -2,6 +2,11 @@ namespace EficazFramework.SPED.Schemas.eSocial;
 
 public class S1299Test : BaseESocialTest<S1299>
 {
+    private bool _omiteOpcionais;
+
+    [SetUp]
+    public void RestauraOpcionais() => _omiteOpcionais = false;
+
     [Test]
     [TestCase(Versao.v_S_01_02_00)]
     [TestCase(Versao.v_S_01_03_00)]
@@ -15,6 +20,44 @@ public class S1299Test : BaseESocialTest<S1299>
             _ => Resources.Schemas.eSocial.S1299_v_S_01_03_00
         };
         await TestaEvento();
+    }
+
+    [Test]
+    [TestCase(Versao.v_S_01_02_00)]
+    [TestCase(Versao.v_S_01_03_00)]
+    public async Task ValidaSemCamposOpcionais(Versao versao)
+    {
+        _omiteOpcionais = true;
+        _versao = versao;
+        ValidationSchemaNamespace = $"http://www.esocial.gov.br/schema/evt/evtFechaEvPer/{versao}";
+        ValidationSchema = versao switch
+        {
+            Versao.v_S_01_02_00 => Resources.Schemas.eSocial.S1299_v_S_01_02_00,
+            _ => Resources.Schemas.eSocial.S1299_v_S_01_03_00
+        };
+
+        var evento = new S1299();
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+        var xml = evento.Write();
+        xml.Should().NotContain("<indGuia>");
+        xml.Should().NotContain("<transDCTFWeb>");
+        xml.Should().NotContain("<naoValid>");
+        await TestaEvento();
+    }
+
+    [Test]
+    public void CamposPreenchidosSaoSerializados()
+    {
+        _versao = Versao.v_S_01_03_00;
+        var evento = new S1299();
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+
+        var xml = evento.Write();
+        xml.Should().Contain("<indGuia>1</indGuia>");
+        xml.Should().Contain("<transDCTFWeb>S</transDCTFWeb>");
+        xml.Should().Contain("<naoValid>N</naoValid>");
     }
 
     [Test]
@@ -97,6 +140,7 @@ public class S1299Test : BaseESocialTest<S1299>
             ideEvento = new S1299IdentificacaoEvento
             {
                 perApur = "2025-02",
+                indGuia = _omiteOpcionais ? null : IndicadorGuia.DAE,
                 tpAmb = Ambiente.ProducaoRestrita_DadosReais,
                 procEmi = EmissorEvento.AppEmpregador,
                 verProc = "1.0"
@@ -113,8 +157,9 @@ public class S1299Test : BaseESocialTest<S1299>
                 evtComProd = SimNaoString.Nao,
                 evtContratAvNP = SimNaoString.Nao,
                 evtInfoComplPer = SimNaoString.Nao,
-                transDCTFWeb = SimNaoString.Sim,
-                naoValid = SimNaoString.Sim
+                // transDCTFWeb só aceita S; naoValid aceita N apenas a partir da S-1.3
+                transDCTFWeb = _omiteOpcionais ? null : SimNaoString.Sim,
+                naoValid = _omiteOpcionais ? null : (_versao == Versao.v_S_01_03_00 ? SimNaoString.Nao : SimNaoString.Sim)
             }
         };
     }
@@ -126,6 +171,7 @@ public class S1299Test : BaseESocialTest<S1299>
 
         // ideEvento
         instanciaXml.evtFechaEvPer.ideEvento.perApur.Should().Be(instanciaPopulada.evtFechaEvPer.ideEvento.perApur);
+        instanciaXml.evtFechaEvPer.ideEvento.indGuia.Should().Be(instanciaPopulada.evtFechaEvPer.ideEvento.indGuia);
         instanciaXml.evtFechaEvPer.ideEvento.tpAmb.Should().Be(instanciaPopulada.evtFechaEvPer.ideEvento.tpAmb);
         instanciaXml.evtFechaEvPer.ideEvento.procEmi.Should().Be(instanciaPopulada.evtFechaEvPer.ideEvento.procEmi);
         instanciaXml.evtFechaEvPer.ideEvento.verProc.Should().Be(instanciaPopulada.evtFechaEvPer.ideEvento.verProc);
