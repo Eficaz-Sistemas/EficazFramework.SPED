@@ -553,6 +553,66 @@ namespace EficazFramework.SPED.Resources.Schemas {
                 return ResourceManager.GetString("S2306_v_S_01_03_00", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+        ///&lt;xs:schema xmlns=&quot;http://www.esocial.gov.br/schema/evt/evtContProc/v_S_01_03_00&quot; targetNamespace=
+        ///    &lt;xs:include schemaLocation=&quot;tipos.xsd&quot; /&gt;
+        /// </summary>
+        internal static string S2501_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S2501_v_S_01_03_00", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+        ///&lt;xs:schema xmlns=&quot;http://www.esocial.gov.br/schema/evt/evtProcTrab/v_S_01_03_00&quot; targetNamespace=
+        ///    &lt;xs:include schemaLocation=&quot;tipos.xsd&quot; /&gt;
+        /// </summary>
+        internal static string S2500_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S2500_v_S_01_03_00", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;
+        ///&lt;xs:schema xmlns=&quot;http://www.esocial.gov.br/schema/evt/evtContratAvNP/v_S_01_03_00&quot; targetNamespa
+        ///    &lt;xs:include schemaLocation=&quot;tipos.xsd&quot; /&gt;
+        /// </summary>
+        internal static string S1270_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S1270_v_S_01_03_00", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;
+        ///&lt;xs:schema xmlns=&quot;http://www.esocial.gov.br/schema/evt/evtExpRisco/v_S_01_03_00&quot; targetNamespace=
+        ///    &lt;xs:include schemaLocation=&quot;tipos.xsd&quot; /&gt;
+        /// </summary>
+        internal static string S2240_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S2240_v_S_01_03_00", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;
+        ///&lt;xs:schema xmlns=&quot;http://www.esocial.gov.br/schema/evt/evtMonit/v_S_01_03_00&quot; targetNamespace=&qu
+        ///    &lt;xs:include schemaLocation=&quot;tipos.xsd&quot; /&gt;
+        /// </summary>
+        internal static string S2220_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S2220_v_S_01_03_00", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;
+        ///&lt;xs:schema xmlns=&quot;http://www.esocial.gov.br/schema/evt/evtCessao/v_S_01_03_00&quot; targetNamespace=&q
+        ///    &lt;xs:include schemaLocation=&quot;tipos.xsd&quot; /&gt;
+        /// </summary>
+        internal static string S2231_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S2231_v_S_01_03_00", resourceCulture);
+            }
+        }
                 /// <summary>
         ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;
         ///&lt;xs:schema xmlns=&quot;http://www.esocial.gov.br/schema/evt/evtTSVTermino/v_S_01_02_00&quot; targetNamespace=&quot;http://www.esocial.gov.br/schema/evt/evtTSVTermino/v_S_01_02_00&quot; xmlns:ds=&quot;http://www.w3.org/2000/09/xmldsig#&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; elementFormDefault=&quot;qualified&quot; attributeFormDefault=&quot;unqualified&quot;&gt;

@@ -1,7 +1,7 @@
 # <p align="center"> ![EficazFramework.SPED](Assets/GitHub-HeaderReadme.png)
 # EficazFramework.SPED
 
-![DotNet Versions](https://img.shields.io/static/v1?label=dotnet&message=9.0%20%7C%2010.0&color=blueviolet&style=flat-square&logo=dotnet)
+![DotNet Versions](https://img.shields.io/static/v1?label=dotnet&message=10.0%20%7C%2011.0&color=blueviolet&style=flat-square&logo=dotnet)
 ![Nuget](https://eficazshields.azurewebsites.net/nuget/v/EficazFramework.SPED?style=flat-square)
 ![Azure DevOps builds](https://eficazshields.azurewebsites.net/azure-devops/build/eficazcs/EficazFramework/21?&logo=azurepipelines&logoColor=white&style=flat-square)
 ![Azure DevOps tests (compact)](https://eficazshields.azurewebsites.net/azure-devops/tests/eficazcs/EficazFramework/21?compact_message&logo=azuredevops&logoColor=white&style=flat-square)
@@ -171,7 +171,8 @@ using (var writer = new System.IO.StreamWriter(stream, System.Text.Encoding.UTF8
 ## Pré-Requisitos
 | Versão | Versão do .NET | Suporte |
 | :--- | :--- | :---: |
-| 6.5.x| [.NET 9](https://dotnet.microsoft.com/download/dotnet/8.0); [.NET 10](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) | :white_check_mark:|
+| 6.6.x| [.NET 10](https://dotnet.microsoft.com/download/dotnet/10.0); [.NET 11](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) | :white_check_mark:|
+| 6.5.x| [.NET 9](https://dotnet.microsoft.com/download/dotnet/9.0); [.NET 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) | :x:|
 | 6.4.x| [.NET 8](https://dotnet.microsoft.com/download/dotnet/8.0); [.NET 9](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) | :x:|
 | 6.3.x| [.NET 8](https://dotnet.microsoft.com/download/dotnet/8.0); [.NET 9](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) | :x:|
 | 6.2.x| [.NET 7](https://dotnet.microsoft.com/download/dotnet/7.0); [.NET 8](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) | :x:|

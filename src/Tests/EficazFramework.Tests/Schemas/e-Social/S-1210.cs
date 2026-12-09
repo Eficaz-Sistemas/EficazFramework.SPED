@@ -2,6 +2,11 @@ namespace EficazFramework.SPED.Schemas.eSocial;
 
 public class S1210Test : BaseESocialTest<S1210>
 {
+    private bool _omiteOpcionais;
+
+    [SetUp]
+    public void RestauraOpcionais() => _omiteOpcionais = false;
+
     [Test]
     [TestCase(Versao.v_S_01_02_00)]
     [TestCase(Versao.v_S_01_03_00)]
@@ -15,6 +20,40 @@ public class S1210Test : BaseESocialTest<S1210>
             _ => Resources.Schemas.eSocial.S1210_v_S_01_03_00
         };
         await TestaEvento();
+    }
+
+    [Test]
+    [TestCase(Versao.v_S_01_02_00)]
+    [TestCase(Versao.v_S_01_03_00)]
+    public async Task ValidaSemCamposOpcionais(Versao versao)
+    {
+        _omiteOpcionais = true;
+        _versao = versao;
+        ValidationSchemaNamespace = $"http://www.esocial.gov.br/schema/evt/evtPgtos/{versao}";
+        ValidationSchema = versao switch
+        {
+            Versao.v_S_01_02_00 => Resources.Schemas.eSocial.S1210_v_S_01_02_00,
+            _ => Resources.Schemas.eSocial.S1210_v_S_01_03_00
+        };
+
+        var evento = new S1210();
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+        var xml = evento.Write();
+        xml.Should().NotContain("<indGuia>");
+        await TestaEvento();
+    }
+
+    [Test]
+    public void CamposPreenchidosSaoSerializados()
+    {
+        _versao = Versao.v_S_01_03_00;
+        var evento = new S1210();
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+
+        var xml = evento.Write();
+        xml.Should().Contain("<indGuia>1</indGuia>");
     }
 
     [Test]
@@ -50,6 +89,33 @@ public class S1210Test : BaseESocialTest<S1210>
         pgto.perRef.Should().Be("2025-02");
         pgto.ideDmDev.Should().Be("022025MENSAL14022025155159");
         pgto.vrLiq.Should().Be(1351.02m);
+
+        // infoIRComplem
+        evtPgtos.evtPgtos.ideBenef.infoIRComplem.Should().HaveCount(1);
+        var compl = evtPgtos.evtPgtos.ideBenef.infoIRComplem[0];
+        compl.planSaude.Should().HaveCount(1);
+        compl.planSaude[0].cnpjOper.Should().Be("12456789000100");
+        compl.planSaude[0].regANS.Should().Be("123456");
+        compl.planSaude[0].vlrSaudeTit.Should().Be(350.75m);
+        compl.planSaude[0].infoDepSau.Should().HaveCount(1);
+        compl.planSaude[0].infoDepSau[0].cpfDep.Should().Be("15273627877");
+        compl.planSaude[0].infoDepSau[0].vlrSaudeDep.Should().Be(120.40m);
+
+        compl.infoReembMed.Should().HaveCount(1);
+        var reemb = compl.infoReembMed[0];
+        reemb.indOrgReemb.Should().Be(IndicadorOrigemReembolso.RessarcimentoPlanoSaude);
+        reemb.cnpjOper.Should().Be("12456789000100");
+        reemb.regANS.Should().Be("123456");
+        reemb.detReembTit.Should().HaveCount(1);
+        reemb.detReembTit[0].tpInsc.Should().Be(PersonalidadeJuridica.CNPJ);
+        reemb.detReembTit[0].nrInsc.Should().Be("12456789000100");
+        reemb.detReembTit[0].vlrReemb.Should().Be(80.10m);
+        reemb.detReembTit[0].vlrReembAnt.Should().Be(20.05m);
+        reemb.infoReembDep.Should().HaveCount(1);
+        reemb.infoReembDep[0].cpfBenef.Should().Be("15273627877");
+        reemb.infoReembDep[0].detReembDep.Should().HaveCount(1);
+        reemb.infoReembDep[0].detReembDep[0].tpInsc.Should().Be(PersonalidadeJuridica.CPF);
+        reemb.infoReembDep[0].detReembDep[0].vlrReemb.Should().Be(45.00m);
     }
 
     // BaseESocialTest overrides
@@ -64,6 +130,7 @@ public class S1210Test : BaseESocialTest<S1210>
                 tpAmb = Ambiente.ProducaoRestrita_DadosReais,
                 procEmi = EmissorEvento.AppEmpregador,
                 perApur = "2025-02",
+                indGuia = _omiteOpcionais ? null : IndicadorGuia.DAE,
                 verProc = "2.2"
             },
             ideEmpregador = new Empregador()
@@ -199,6 +266,59 @@ public class S1210Test : BaseESocialTest<S1210>
                                     }
                                 ]
                             }
+                        ],
+                        planSaude =
+                        [
+                            new S1210PlanSaude()
+                            {
+                                cnpjOper = "12456789000100",
+                                regANS = "123456",
+                                vlrSaudeTit = 350.75m,
+                                infoDepSau =
+                                [
+                                    new S1210InfoDepSau()
+                                    {
+                                        cpfDep = "15273627877",
+                                        vlrSaudeDep = 120.40m
+                                    }
+                                ]
+                            }
+                        ],
+                        infoReembMed =
+                        [
+                            new S1210InfoReembMed()
+                            {
+                                indOrgReemb = IndicadorOrigemReembolso.PlanoSaude,
+                                cnpjOper = "12456789000100",
+                                regANS = "123456",
+                                detReembTit =
+                                [
+                                    new S1210DetReemb()
+                                    {
+                                        tpInsc = PersonalidadeJuridica.CNPJ,
+                                        nrInsc = "12456789000100",
+                                        vlrReemb = 80.10m,
+                                        vlrReembAnt = 20.05m
+                                    }
+                                ],
+                                infoReembDep =
+                                [
+                                    new S1210InfoReembDep()
+                                    {
+                                        cpfBenef = "15273627877",
+                                        detReembDep =
+                                        [
+                                            new S1210DetReemb()
+                                            {
+                                                tpInsc = PersonalidadeJuridica.CPF,
+                                                nrInsc = "15273627877",
+                                                vlrReemb = 45.00m,
+                                                vlrReembAnt = 10.00m
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
                         ]
                     }
                 ]
@@ -216,6 +336,7 @@ public class S1210Test : BaseESocialTest<S1210>
         instanciaXml.evtPgtos.ideEvento.procEmi.Should().Be(instanciaPopulada.evtPgtos.ideEvento.procEmi);
         instanciaXml.evtPgtos.ideEvento.verProc.Should().Be(instanciaPopulada.evtPgtos.ideEvento.verProc);
         instanciaXml.evtPgtos.ideEvento.perApur.Should().Be(instanciaPopulada.evtPgtos.ideEvento.perApur);
+        instanciaXml.evtPgtos.ideEvento.indGuia.Should().Be(instanciaPopulada.evtPgtos.ideEvento.indGuia);
 
         // ideEmpregador
         instanciaXml.evtPgtos.ideEmpregador.tpInsc.Should().Be(instanciaPopulada.evtPgtos.ideEmpregador.tpInsc);
@@ -320,5 +441,36 @@ public class S1210Test : BaseESocialTest<S1210>
         dsXml.benefPen.Should().HaveCount(1);
         dsXml.benefPen[0].cpfDep.Should().Be(dsPopulado.benefPen[0].cpfDep);
         dsXml.benefPen[0].vlrDepenSusp.Should().Be(dsPopulado.benefPen[0].vlrDepenSusp);
+
+        // planSaude
+        irXml.planSaude.Should().HaveCount(1);
+        var psXml = irXml.planSaude[0];
+        var psPopulado = irPopulado.planSaude[0];
+        psXml.cnpjOper.Should().Be(psPopulado.cnpjOper);
+        psXml.regANS.Should().Be(psPopulado.regANS);
+        psXml.vlrSaudeTit.Should().Be(psPopulado.vlrSaudeTit);
+        psXml.infoDepSau.Should().HaveCount(1);
+        psXml.infoDepSau[0].cpfDep.Should().Be(psPopulado.infoDepSau[0].cpfDep);
+        psXml.infoDepSau[0].vlrSaudeDep.Should().Be(psPopulado.infoDepSau[0].vlrSaudeDep);
+
+        // infoReembMed
+        irXml.infoReembMed.Should().HaveCount(1);
+        var rmXml = irXml.infoReembMed[0];
+        var rmPopulado = irPopulado.infoReembMed[0];
+        rmXml.indOrgReemb.Should().Be(rmPopulado.indOrgReemb);
+        rmXml.cnpjOper.Should().Be(rmPopulado.cnpjOper);
+        rmXml.regANS.Should().Be(rmPopulado.regANS);
+        rmXml.detReembTit.Should().HaveCount(1);
+        rmXml.detReembTit[0].tpInsc.Should().Be(rmPopulado.detReembTit[0].tpInsc);
+        rmXml.detReembTit[0].nrInsc.Should().Be(rmPopulado.detReembTit[0].nrInsc);
+        rmXml.detReembTit[0].vlrReemb.Should().Be(rmPopulado.detReembTit[0].vlrReemb);
+        rmXml.detReembTit[0].vlrReembAnt.Should().Be(rmPopulado.detReembTit[0].vlrReembAnt);
+        rmXml.infoReembDep.Should().HaveCount(1);
+        rmXml.infoReembDep[0].cpfBenef.Should().Be(rmPopulado.infoReembDep[0].cpfBenef);
+        rmXml.infoReembDep[0].detReembDep.Should().HaveCount(1);
+        rmXml.infoReembDep[0].detReembDep[0].tpInsc.Should().Be(rmPopulado.infoReembDep[0].detReembDep[0].tpInsc);
+        rmXml.infoReembDep[0].detReembDep[0].nrInsc.Should().Be(rmPopulado.infoReembDep[0].detReembDep[0].nrInsc);
+        rmXml.infoReembDep[0].detReembDep[0].vlrReemb.Should().Be(rmPopulado.infoReembDep[0].detReembDep[0].vlrReemb);
+        rmXml.infoReembDep[0].detReembDep[0].vlrReembAnt.Should().Be(rmPopulado.infoReembDep[0].detReembDep[0].vlrReembAnt);
     }
 }

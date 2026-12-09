@@ -273,7 +273,7 @@ public partial class IdeEventoFolhaMensal : ESocialBindableObject
     private IndicadorRetificacao indRetifField = IndicadorRetificacao.Original;
     private string nrReciboField;
     private string perApurField;
-    private IndicadorGuia indGuiaField = IndicadorGuia.DAE;
+    private IndicadorGuia? indGuiaField;
     private Ambiente tpAmbField = Ambiente.Producao;
     private EmissorEvento procEmiField = EmissorEvento.AppEmpregador;
     private string verProcField;
@@ -308,7 +308,7 @@ public partial class IdeEventoFolhaMensal : ESocialBindableObject
         }
     }
 
-    public IndicadorGuia indGuia
+    public IndicadorGuia? indGuia
     {
         get => indGuiaField;
         set
@@ -317,6 +317,8 @@ public partial class IdeEventoFolhaMensal : ESocialBindableObject
             RaisePropertyChanged(nameof(indGuia));
         }
     }
+
+    public bool ShouldSerializeindGuia() => indGuia.HasValue;
 
     public Ambiente tpAmb
     {
@@ -621,6 +623,8 @@ public partial class S1210InfoIRComplem : ESocialBindableObject
     private S1210PerAnt perAntField;
     private List<S1210InfoDep> infoDepField;
     private List<S1210InfoIRCR> infoIRCRField;
+    private List<S1210PlanSaude> planSaudeField;
+    private List<S1210InfoReembMed> infoReembMedField;
 
     [XmlElement(DataType = "date")]
     public DateTime? dtLaudo
@@ -665,6 +669,28 @@ public partial class S1210InfoIRComplem : ESocialBindableObject
         {
             infoIRCRField = value;
             RaisePropertyChanged(nameof(infoIRCR));
+        }
+    }
+
+    [XmlElement("planSaude")]
+    public List<S1210PlanSaude> planSaude
+    {
+        get => planSaudeField;
+        set
+        {
+            planSaudeField = value;
+            RaisePropertyChanged(nameof(planSaude));
+        }
+    }
+
+    [XmlElement("infoReembMed")]
+    public List<S1210InfoReembMed> infoReembMed
+    {
+        get => infoReembMedField;
+        set
+        {
+            infoReembMedField = value;
+            RaisePropertyChanged(nameof(infoReembMed));
         }
     }
 }
@@ -1227,4 +1253,232 @@ public partial class S1210BenefPen : ESocialBindableObject
             RaisePropertyChanged(nameof(vlrDepenSusp));
         }
     }
+}
+
+/// <exclude />
+public partial class S1210PlanSaude : ESocialBindableObject
+{
+    private string cnpjOperField;
+    private string regANSField;
+    private decimal vlrSaudeTitField;
+    private List<S1210InfoDepSau> infoDepSauField;
+
+    public string cnpjOper
+    {
+        get => cnpjOperField;
+        set
+        {
+            cnpjOperField = value;
+            RaisePropertyChanged(nameof(cnpjOper));
+        }
+    }
+
+    public string regANS
+    {
+        get => regANSField;
+        set
+        {
+            regANSField = value;
+            RaisePropertyChanged(nameof(regANS));
+        }
+    }
+
+    public bool ShouldSerializeregANS() => !string.IsNullOrEmpty(regANS);
+
+    public decimal vlrSaudeTit
+    {
+        get => vlrSaudeTitField;
+        set
+        {
+            vlrSaudeTitField = value;
+            RaisePropertyChanged(nameof(vlrSaudeTit));
+        }
+    }
+
+    [XmlElement("infoDepSau")]
+    public List<S1210InfoDepSau> infoDepSau
+    {
+        get => infoDepSauField;
+        set
+        {
+            infoDepSauField = value;
+            RaisePropertyChanged(nameof(infoDepSau));
+        }
+    }
+}
+
+/// <exclude />
+public partial class S1210InfoDepSau : ESocialBindableObject
+{
+    private string cpfDepField;
+    private decimal vlrSaudeDepField;
+
+    public string cpfDep
+    {
+        get => cpfDepField;
+        set
+        {
+            cpfDepField = value;
+            RaisePropertyChanged(nameof(cpfDep));
+        }
+    }
+
+    public decimal vlrSaudeDep
+    {
+        get => vlrSaudeDepField;
+        set
+        {
+            vlrSaudeDepField = value;
+            RaisePropertyChanged(nameof(vlrSaudeDep));
+        }
+    }
+}
+
+/// <exclude />
+public partial class S1210InfoReembMed : ESocialBindableObject
+{
+    private IndicadorOrigemReembolso indOrgReembField;
+    private string cnpjOperField;
+    private string regANSField;
+    private List<S1210DetReemb> detReembTitField;
+    private List<S1210InfoReembDep> infoReembDepField;
+
+    public IndicadorOrigemReembolso indOrgReemb
+    {
+        get => indOrgReembField;
+        set
+        {
+            indOrgReembField = value;
+            RaisePropertyChanged(nameof(indOrgReemb));
+        }
+    }
+
+    public string cnpjOper
+    {
+        get => cnpjOperField;
+        set
+        {
+            cnpjOperField = value;
+            RaisePropertyChanged(nameof(cnpjOper));
+        }
+    }
+
+    public bool ShouldSerializecnpjOper() => !string.IsNullOrEmpty(cnpjOper);
+
+    public string regANS
+    {
+        get => regANSField;
+        set
+        {
+            regANSField = value;
+            RaisePropertyChanged(nameof(regANS));
+        }
+    }
+
+    public bool ShouldSerializeregANS() => !string.IsNullOrEmpty(regANS);
+
+    [XmlElement("detReembTit")]
+    public List<S1210DetReemb> detReembTit
+    {
+        get => detReembTitField;
+        set
+        {
+            detReembTitField = value;
+            RaisePropertyChanged(nameof(detReembTit));
+        }
+    }
+
+    [XmlElement("infoReembDep")]
+    public List<S1210InfoReembDep> infoReembDep
+    {
+        get => infoReembDepField;
+        set
+        {
+            infoReembDepField = value;
+            RaisePropertyChanged(nameof(infoReembDep));
+        }
+    }
+}
+
+/// <exclude />
+public partial class S1210InfoReembDep : ESocialBindableObject
+{
+    private string cpfBenefField;
+    private List<S1210DetReemb> detReembDepField;
+
+    public string cpfBenef
+    {
+        get => cpfBenefField;
+        set
+        {
+            cpfBenefField = value;
+            RaisePropertyChanged(nameof(cpfBenef));
+        }
+    }
+
+    [XmlElement("detReembDep")]
+    public List<S1210DetReemb> detReembDep
+    {
+        get => detReembDepField;
+        set
+        {
+            detReembDepField = value;
+            RaisePropertyChanged(nameof(detReembDep));
+        }
+    }
+}
+
+/// <exclude />
+public partial class S1210DetReemb : ESocialBindableObject
+{
+    private PersonalidadeJuridica tpInscField;
+    private string nrInscField;
+    private decimal? vlrReembField;
+    private decimal? vlrReembAntField;
+
+    public PersonalidadeJuridica tpInsc
+    {
+        get => tpInscField;
+        set
+        {
+            tpInscField = value;
+            RaisePropertyChanged(nameof(tpInsc));
+        }
+    }
+
+    public string nrInsc
+    {
+        get => nrInscField;
+        set
+        {
+            nrInscField = value;
+            RaisePropertyChanged(nameof(nrInsc));
+        }
+    }
+
+    public decimal? vlrReemb
+    {
+        get => vlrReembField;
+        set
+        {
+            vlrReembField = value;
+            RaisePropertyChanged(nameof(vlrReemb));
+        }
+    }
+
+    public bool ShouldSerializevlrReemb()
+        => vlrReemb.HasValue;
+
+    public decimal? vlrReembAnt
+    {
+        get => vlrReembAntField;
+        set
+        {
+            vlrReembAntField = value;
+            RaisePropertyChanged(nameof(vlrReembAnt));
+        }
+    }
+
+    public bool ShouldSerializevlrReembAnt()
+        => vlrReembAnt.HasValue;
 }

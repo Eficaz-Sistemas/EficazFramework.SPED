@@ -370,6 +370,64 @@ namespace EficazFramework.SPED.Resources.Samples {
                 return ResourceManager.GetString("S2306_v_S_01_03_00", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+        ///&lt;eSocial xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:xsd=&quot;http://www.w3.org/
+        ///  &lt;evtFechaEvPer&gt;
+        /// </summary>
+        internal static string S1299_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S1299_v_S_01_03_00", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;x/&gt;
+        /// </summary>
+        internal static string S2501_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S2501_v_S_01_03_00", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;x/&gt;
+        /// </summary>
+        internal static string S2500_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S2500_v_S_01_03_00", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;x/&gt;
+        /// </summary>
+        internal static string S1270_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S1270_v_S_01_03_00", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;x/&gt;
+        /// </summary>
+        internal static string S2240_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S2240_v_S_01_03_00", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;x/&gt;
+        /// </summary>
+        internal static string S2220_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S2220_v_S_01_03_00", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;x/&gt;
+        /// </summary>
+        internal static string S2231_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S2231_v_S_01_03_00", resourceCulture);
+            }
+        }
                 /// <summary>
         ///   Consulta uma cadeia de caracteres localizada semelhante a &lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
         ///&lt;eSocial xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns=&quot;http://www.esocial.gov.br/schema/evt/evtTSVTermino/v_S_01_03_00&quot;&gt;

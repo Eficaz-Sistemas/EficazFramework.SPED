@@ -2,6 +2,11 @@ namespace EficazFramework.SPED.Schemas.eSocial;
 
 public class S1298Test : BaseESocialTest<S1298>
 {
+    private bool _omiteOpcionais;
+
+    [SetUp]
+    public void RestauraOpcionais() => _omiteOpcionais = false;
+
     [Test]
     [TestCase(Versao.v_S_01_02_00)]
     [TestCase(Versao.v_S_01_03_00)]
@@ -15,6 +20,40 @@ public class S1298Test : BaseESocialTest<S1298>
             _ => Resources.Schemas.eSocial.S1298_v_S_01_03_00
         };
         await TestaEvento();
+    }
+
+    [Test]
+    [TestCase(Versao.v_S_01_02_00)]
+    [TestCase(Versao.v_S_01_03_00)]
+    public async Task ValidaSemCamposOpcionais(Versao versao)
+    {
+        _omiteOpcionais = true;
+        _versao = versao;
+        ValidationSchemaNamespace = $"http://www.esocial.gov.br/schema/evt/evtReabreEvPer/{versao}";
+        ValidationSchema = versao switch
+        {
+            Versao.v_S_01_02_00 => Resources.Schemas.eSocial.S1298_v_S_01_02_00,
+            _ => Resources.Schemas.eSocial.S1298_v_S_01_03_00
+        };
+
+        var evento = new S1298();
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+        var xml = evento.Write();
+        xml.Should().NotContain("<indGuia>");
+        await TestaEvento();
+    }
+
+    [Test]
+    public void CamposPreenchidosSaoSerializados()
+    {
+        _versao = Versao.v_S_01_03_00;
+        var evento = new S1298();
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+
+        var xml = evento.Write();
+        xml.Should().Contain("<indGuia>1</indGuia>");
     }
 
     [Test]
@@ -58,6 +97,7 @@ public class S1298Test : BaseESocialTest<S1298>
             ideEvento = new S1298IdentificacaoEvento
             {
                 perApur = "2025-02",
+                indGuia = _omiteOpcionais ? null : IndicadorGuia.DAE,
                 tpAmb = Ambiente.ProducaoRestrita_DadosReais,
                 procEmi = EmissorEvento.AppEmpregador,
                 verProc = "1.0"
@@ -77,6 +117,7 @@ public class S1298Test : BaseESocialTest<S1298>
 
         // ideEvento
         instanciaXml.evtReabreEvPer.ideEvento.perApur.Should().Be(instanciaPopulada.evtReabreEvPer.ideEvento.perApur);
+        instanciaXml.evtReabreEvPer.ideEvento.indGuia.Should().Be(instanciaPopulada.evtReabreEvPer.ideEvento.indGuia);
         instanciaXml.evtReabreEvPer.ideEvento.tpAmb.Should().Be(instanciaPopulada.evtReabreEvPer.ideEvento.tpAmb);
         instanciaXml.evtReabreEvPer.ideEvento.procEmi.Should().Be(instanciaPopulada.evtReabreEvPer.ideEvento.procEmi);
         instanciaXml.evtReabreEvPer.ideEvento.verProc.Should().Be(instanciaPopulada.evtReabreEvPer.ideEvento.verProc);

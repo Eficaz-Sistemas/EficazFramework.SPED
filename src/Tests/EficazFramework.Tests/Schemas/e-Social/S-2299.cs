@@ -206,6 +206,18 @@ public class S2299Test : BaseESocialTest<S2299>
                         ideDmDev = "IDE1",
                         indRRA = SimNaoString.Sim,
                         notAFT = _versao == Versao.v_S_01_03_00 ? "123456789" : null,
+                        infoRRA = new S2299InfoRRA
+                        {
+                            tpProcRRA = TipoProcesso.Administrativo,
+                            nrProcRRA = "123456789012345678901",
+                            descRRA = "Descrição RRA",
+                            qtdMesesRRA = 10,
+                            despesas = new DetalhamentoDespJud
+                            {
+                                vlrDespCustas = 100.50m,
+                                vlrDespAdvogados = 250.75m
+                            }
+                        },
                             infoPerApur = new S2299InfoPerApur
                             {
                                 ideEstabLot = new System.Collections.Generic.List<S2299IdeEstabLot>
@@ -305,6 +317,15 @@ public class S2299Test : BaseESocialTest<S2299>
         instanciaXml.evtDeslig.infoDeslig.verbasResc.dmDev[0].ideDmDev.Should().Be(instanciaPopulada.evtDeslig.infoDeslig.verbasResc.dmDev[0].ideDmDev);
         instanciaXml.evtDeslig.infoDeslig.verbasResc.dmDev[0].indRRA.Should().Be(instanciaPopulada.evtDeslig.infoDeslig.verbasResc.dmDev[0].indRRA);
         instanciaXml.evtDeslig.infoDeslig.verbasResc.dmDev[0].notAFT.Should().Be(instanciaPopulada.evtDeslig.infoDeslig.verbasResc.dmDev[0].notAFT);
+
+        var rraXml = instanciaXml.evtDeslig.infoDeslig.verbasResc.dmDev[0].infoRRA;
+        var rraPop = instanciaPopulada.evtDeslig.infoDeslig.verbasResc.dmDev[0].infoRRA;
+        rraXml.tpProcRRA.Should().Be(rraPop.tpProcRRA);
+        rraXml.nrProcRRA.Should().Be(rraPop.nrProcRRA);
+        rraXml.descRRA.Should().Be(rraPop.descRRA);
+        rraXml.qtdMesesRRA.Should().Be(rraPop.qtdMesesRRA);
+        rraXml.despesas.vlrDespCustas.Should().Be(rraPop.despesas.vlrDespCustas);
+        rraXml.despesas.vlrDespAdvogados.Should().Be(rraPop.despesas.vlrDespAdvogados);
         
         var detVerbasXml = instanciaXml.evtDeslig.infoDeslig.verbasResc.dmDev[0].infoPerApur.ideEstabLot[0].detVerbas[0];
         var detVerbasPop = instanciaPopulada.evtDeslig.infoDeslig.verbasResc.dmDev[0].infoPerApur.ideEstabLot[0].detVerbas[0];
