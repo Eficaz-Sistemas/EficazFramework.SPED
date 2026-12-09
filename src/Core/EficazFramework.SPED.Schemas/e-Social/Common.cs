@@ -169,7 +169,7 @@ public partial class IdeEventoPeriodico : ESocialBindableObject
     private string nrReciboField;
     private IndicadorApuracao indApuracaoField = IndicadorApuracao.Mensal;
     private string perApurField;
-    private IndicadorGuia indGuiaField = IndicadorGuia.DAE;
+    private IndicadorGuia? indGuiaField;
     private Ambiente tpAmbField = Ambiente.Producao;
     private EmissorEvento procEmiField = EmissorEvento.AppEmpregador;
     private string verProcField;
@@ -214,7 +214,7 @@ public partial class IdeEventoPeriodico : ESocialBindableObject
         }
     }
 
-    public IndicadorGuia indGuia
+    public IndicadorGuia? indGuia
     {
         get => indGuiaField;
         set
@@ -223,6 +223,8 @@ public partial class IdeEventoPeriodico : ESocialBindableObject
             RaisePropertyChanged(nameof(indGuia));
         }
     }
+
+    public bool ShouldSerializeindGuia() => indGuia.HasValue;
 
     public Ambiente tpAmb
     {

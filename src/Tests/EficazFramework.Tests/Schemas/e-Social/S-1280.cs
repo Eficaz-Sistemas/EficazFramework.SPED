@@ -5,6 +5,11 @@ namespace EficazFramework.SPED.Schemas.eSocial;
 
 public class S1280Test : BaseESocialTest<S1280>
 {
+    private bool _omiteOpcionais;
+
+    [SetUp]
+    public void RestauraOpcionais() => _omiteOpcionais = false;
+
     [Test]
     [TestCase(Versao.v_S_01_02_00)]
     [TestCase(Versao.v_S_01_03_00)]
@@ -18,6 +23,40 @@ public class S1280Test : BaseESocialTest<S1280>
             _ => Resources.Schemas.eSocial.S1280_v_S_01_03_00
         };
         await TestaEvento();
+    }
+
+    [Test]
+    [TestCase(Versao.v_S_01_02_00)]
+    [TestCase(Versao.v_S_01_03_00)]
+    public async Task ValidaSemCamposOpcionais(Versao versao)
+    {
+        _omiteOpcionais = true;
+        _versao = versao;
+        ValidationSchemaNamespace = $"http://www.esocial.gov.br/schema/evt/evtInfoComplPer/{versao}";
+        ValidationSchema = versao switch
+        {
+            Versao.v_S_01_02_00 => Resources.Schemas.eSocial.S1280_v_S_01_02_00,
+            _ => Resources.Schemas.eSocial.S1280_v_S_01_03_00
+        };
+
+        var evento = new S1280();
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+        var xml = evento.Write();
+        xml.Should().NotContain("<indGuia>");
+        await TestaEvento();
+    }
+
+    [Test]
+    public void CamposPreenchidosSaoSerializados()
+    {
+        _versao = Versao.v_S_01_03_00;
+        var evento = new S1280();
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+
+        var xml = evento.Write();
+        xml.Should().Contain("<indGuia>1</indGuia>");
     }
 
     [Test]
@@ -74,7 +113,7 @@ public class S1280Test : BaseESocialTest<S1280>
                 indRetif = IndicadorRetificacao.Original,
                 indApuracao = IndicadorApuracao.Mensal,
                 perApur = "2025-02",
-                indGuia = IndicadorGuia.DAE,
+                indGuia = _omiteOpcionais ? null : IndicadorGuia.DAE,
                 tpAmb = Ambiente.ProducaoRestrita_DadosReais,
                 procEmi = EmissorEvento.AppEmpregador,
                 verProc = "v_S_01_03_00"

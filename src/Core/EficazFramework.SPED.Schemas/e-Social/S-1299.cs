@@ -122,7 +122,7 @@ public partial class S1299IdentificacaoEvento : ESocialBindableObject
 {
     private IndicadorApuracao indApuracaoField = IndicadorApuracao.Mensal;
     private string perApurField;
-    private IndicadorGuia indGuiaField = IndicadorGuia.DAE;
+    private IndicadorGuia? indGuiaField;
     private Ambiente tpAmbField = Ambiente.Producao;
     private EmissorEvento procEmiField = EmissorEvento.AppEmpregador;
     private string verProcField;
@@ -147,7 +147,7 @@ public partial class S1299IdentificacaoEvento : ESocialBindableObject
         }
     }
 
-    public IndicadorGuia indGuia
+    public IndicadorGuia? indGuia
     {
         get => indGuiaField;
         set
@@ -156,6 +156,8 @@ public partial class S1299IdentificacaoEvento : ESocialBindableObject
             RaisePropertyChanged(nameof(indGuia));
         }
     }
+
+    public bool ShouldSerializeindGuia() => indGuia.HasValue;
 
     public Ambiente tpAmb
     {
@@ -250,8 +252,8 @@ public partial class S1299InfoFechamento : ESocialBindableObject
     private SimNaoString evtInfoComplPerField = SimNaoString.Nao;
     private SimNaoString? indExcApur1250Field;
 
-    private SimNaoString transDCTFWebField = SimNaoString.Sim;
-    private SimNaoString naoValidField = SimNaoString.Sim;
+    private SimNaoString? transDCTFWebField;
+    private SimNaoString? naoValidField;
 
 
     [Obsolete("Descontinuado na versão S-1.02")]
@@ -343,7 +345,7 @@ public partial class S1299InfoFechamento : ESocialBindableObject
 
     public bool ShouldSerializeindExcApur1250() => indExcApur1250.HasValue;
 
-    public SimNaoString transDCTFWeb
+    public SimNaoString? transDCTFWeb
     {
         get => transDCTFWebField;
         set
@@ -353,7 +355,9 @@ public partial class S1299InfoFechamento : ESocialBindableObject
         }
     }
 
-    public SimNaoString naoValid
+    public bool ShouldSerializetransDCTFWeb() => transDCTFWeb.HasValue;
+
+    public SimNaoString? naoValid
     {
         get => naoValidField;
         set
@@ -362,4 +366,6 @@ public partial class S1299InfoFechamento : ESocialBindableObject
             RaisePropertyChanged(nameof(naoValid));
         }
     }
+
+    public bool ShouldSerializenaoValid() => naoValid.HasValue;
 }
