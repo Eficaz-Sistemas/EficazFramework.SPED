@@ -18,7 +18,7 @@ public enum IndicadorIeDestinatario
 
     [System.Xml.Serialization.XmlEnum("9")]
     [System.ComponentModel.Description("9 – Não Contribuinte")]
-    NaoContribuinte = 2
+    NaoContribuinte = 9
 }
 
 [Serializable()]
