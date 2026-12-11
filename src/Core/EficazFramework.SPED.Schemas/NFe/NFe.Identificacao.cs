@@ -720,7 +720,7 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
         {
             if (DataHoraContingencia.HasValue == true)
             {
-                return string.Format("{0:yyyy-MM-dd}", DataHoraContingencia);
+                return DataHoraContingencia.Value.ToString("yyyy-MM-ddTHH:mm:ssK", System.Globalization.CultureInfo.InvariantCulture);
             }
             else
             {
@@ -733,10 +733,9 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    var dt = value.Split("-");
-                    if (dt.Length >= 3)
+                    if (DateTime.TryParse(value, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime lidoCont))
                     {
-                        dhContField = new DateTime(Conversions.ToInteger(dt[0]), Conversions.ToInteger(dt[1]), Conversions.ToInteger(dt[2].Substring(0, 2)));
+                        dhContField = lidoCont;
                     }
                     else
                     {

@@ -274,11 +274,9 @@ public partial class Produto : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        vProdField = Convert.ToDouble(value) / 100d;
+                        vProdField = lido;
                     }
                     else
                     {

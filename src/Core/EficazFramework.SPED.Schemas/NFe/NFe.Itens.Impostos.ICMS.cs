@@ -420,11 +420,9 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        vBCField = Convert.ToDouble(value) / 100d;
+                        vBCField = lido;
                     }
                     else
                     {
@@ -500,11 +498,9 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        vICMSField = Convert.ToDouble(value) / 100d;
+                        vICMSField = lido;
                     }
                     else
                     {
@@ -712,11 +708,9 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        vBCSTRetField = Convert.ToDouble(value) / 100d;
+                        vBCSTRetField = lido;
                     }
                     else
                     {
@@ -733,7 +727,7 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
         }
     }
 
-    public bool ShouldSerializevBCSTRet_XML() => vBCSTRet.HasValue & (CST == CST_ICMS.CST_60 | CSOSN == CSOSN_ICMS.CST500);
+    public bool ShouldSerializevBCSTRet_XML() => vBCSTRet.HasValue & (CST == CST_ICMS.CST_60 | CST == CST_ICMS.CST_41 | CSOSN == CSOSN_ICMS.CST500);
 
     [XmlIgnore()]
     public double? pST
@@ -777,11 +771,9 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        pSTField = Convert.ToDouble(value) / 100d;
+                        pSTField = lido;
                     }
                     else
                     {
@@ -798,7 +790,7 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
         }
     }
 
-    public bool ShouldSerializepST_XML() => pST.HasValue & (CST == CST_ICMS.CST_60 | CSOSN == CSOSN_ICMS.CST500);
+    public bool ShouldSerializepST_XML() => pST.HasValue & (CST == CST_ICMS.CST_60 | CST == CST_ICMS.CST_41 | CSOSN == CSOSN_ICMS.CST500);
 
     [XmlIgnore]
     public decimal? vICMSSubstituto { get; set; }
@@ -854,11 +846,9 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        vICMSSTRetField = Convert.ToDouble(value) / 100d;
+                        vICMSSTRetField = lido;
                     }
                     else
                     {
@@ -875,7 +865,7 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
         }
     }
 
-    public bool ShouldSerializevICMSSTRet_XML() => vICMSSTRet.HasValue & (CST == CST_ICMS.CST_60 | CSOSN == CSOSN_ICMS.CST500);
+    public bool ShouldSerializevICMSSTRet_XML() => vICMSSTRet.HasValue & (CST == CST_ICMS.CST_60 | CST == CST_ICMS.CST_41 | CSOSN == CSOSN_ICMS.CST500);
 
     [XmlIgnore]
     public decimal? vBCFCPSTRet { get; set; }
@@ -1045,11 +1035,9 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        vBCSTField = Convert.ToDouble(value) / 100d;
+                        vBCSTField = lido;
                     }
                     else
                     {
@@ -1125,11 +1113,9 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        vICMSSTField = Convert.ToDouble(value) / 100d;
+                        vICMSSTField = lido;
                     }
                     else
                     {
@@ -1178,11 +1164,9 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        vBCFCPSTField = Convert.ToDouble(value) / 100d;
+                        vBCFCPSTField = lido;
                     }
                     else
                     {
@@ -1228,7 +1212,7 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
         }
     }
 
-    public bool ShouldSerializepFCPST() => pICMSST.HasValue == true & (CST == CST_ICMS.CST_10 | CST == CST_ICMS.CST_30 | CST == CST_ICMS.CST_70 | CST == CST_ICMS.CST_90 | CSOSN == CSOSN_ICMS.CST201 | CSOSN == CSOSN_ICMS.CST202 | CSOSN == CSOSN_ICMS.CST203 | CSOSN == CSOSN_ICMS.CST900);
+    public bool ShouldSerializepFCPST() => pFCPST.HasValue == true & (CST == CST_ICMS.CST_10 | CST == CST_ICMS.CST_30 | CST == CST_ICMS.CST_70 | CST == CST_ICMS.CST_90 | CSOSN == CSOSN_ICMS.CST201 | CSOSN == CSOSN_ICMS.CST202 | CSOSN == CSOSN_ICMS.CST203 | CSOSN == CSOSN_ICMS.CST900);
 
     [XmlIgnore()]
     public double? vFCPST
@@ -1272,11 +1256,9 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        vFCPSTField = Convert.ToDouble(value) / 100d;
+                        vFCPSTField = lido;
                     }
                     else
                     {
@@ -1376,7 +1358,7 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializepRedBC() => pRedBC.HasValue == true & (CST == CST_ICMS.CST_20 | CST == CST_ICMS.CST_51 | CST == CST_ICMS.CST_70 | CST == CST_ICMS.CST_90 | CSOSN == CSOSN_ICMS.CST900);
 
-    // ICMS40 (CST 40, 41 e 50): o leiaute traz vICMSDeson e motDesICMS juntos e nessa ordem (sequência opcional). Sem valor
+    // ICMS20, 30, 40 (CST 40, 41 e 50), 70, 90 e ICMSPart: o leiaute traz vICMSDeson e motDesICMS juntos e nessa ordem (sequência opcional). Sem valor
     // desonerado, nenhum dos dois é gravado; o vICMSDeson vai com 2 decimais pela propriedade string, declarada antes do motivo.
 
     [XmlIgnore()]
@@ -1393,7 +1375,8 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
         }
     }
 
-    public bool ShouldSerializevICMSDeson() => pvICMSDeson.HasValue & (CST == CST_ICMS.CST_40 | CST == CST_ICMS.CST_41 | CST == CST_ICMS.CST_50);
+    public bool ShouldSerializevICMSDeson() => pvICMSDeson.HasValue
+        & (CST == CST_ICMS.CST_20 | CST == CST_ICMS.CST_30 | CST == CST_ICMS.CST_40 | CST == CST_ICMS.CST_41 | CST == CST_ICMS.CST_50 | CST == CST_ICMS.CST_70 | CST == CST_ICMS.CST_90);
 
     /// <summary>
     /// Campo em formato string para escrita do XML no padrão exigido pela NF-e (2 decimais, ponto).
@@ -1564,6 +1547,7 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializepCredSN() => pCredSN.HasValue && (CSOSN == CSOSN_ICMS.CST101 | CSOSN == CSOSN_ICMS.CST201 | CSOSN == CSOSN_ICMS.CST900);
 
+    [XmlIgnore()]
     public double? vCredICMSSN
     {
         get => vCredICMSSNField;
@@ -1579,7 +1563,7 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
 
     public bool ShouldSerializevCredICMSSN() => vCredICMSSN.HasValue && (CSOSN == CSOSN_ICMS.CST101 | CSOSN == CSOSN_ICMS.CST201 | CSOSN == CSOSN_ICMS.CST900);
 
-    [XmlAttribute("vCredICMSSN")]
+    [XmlElement("vCredICMSSN")]
     public string vCredICMSSN_XML
     {
         get
@@ -1599,11 +1583,9 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        vCredICMSSNField = Convert.ToDouble(value) / 100d;
+                        vCredICMSSNField = lido;
                     }
                     else
                     {
@@ -1784,11 +1766,9 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        vBCSTDestField = Convert.ToDouble(value) / 100d;
+                        vBCSTDestField = lido;
                     }
                     else
                     {
@@ -1849,11 +1829,9 @@ public partial class DetalhamentoICMS_Tributacao : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains(".") & !value.Contains(","))
-                            value = value + "00"; // fix for 0 decimal values
-                        vICMSSTDestField = Convert.ToDouble(value) / 100d;
+                        vICMSSTDestField = lido;
                     }
                     else
                     {
