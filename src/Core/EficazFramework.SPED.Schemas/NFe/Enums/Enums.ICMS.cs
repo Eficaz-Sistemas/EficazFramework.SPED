@@ -319,7 +319,32 @@ public enum DetalhamentoICMS_CST40_MotivoDesoneracao
     /// <remarks/>
     [System.ComponentModel.Description("Enum_ICMS_MotivoDesoneracao_Outros")]
     [System.Xml.Serialization.XmlEnum("9")]
-    Outros = 9
+    Outros = 9,
+
+    /// <remarks/>
+    [System.ComponentModel.Description("Enum_ICMS_MotivoDesoneracao_DeficienteCondutor")]
+    [System.Xml.Serialization.XmlEnum("10")]
+    DeficienteCondutor = 10,
+
+    /// <remarks/>
+    [System.ComponentModel.Description("Enum_ICMS_MotivoDesoneracao_DeficienteNaoCondutor")]
+    [System.Xml.Serialization.XmlEnum("11")]
+    DeficienteNaoCondutor = 11,
+
+    /// <remarks/>
+    [System.ComponentModel.Description("Enum_ICMS_MotivoDesoneracao_OrgaoFomentoAgropecuario")]
+    [System.Xml.Serialization.XmlEnum("12")]
+    OrgaoFomentoDesenvolvimentoAgropecuario = 12,
+
+    /// <remarks/>
+    [System.ComponentModel.Description("Enum_ICMS_MotivoDesoneracao_Olimpiadas")]
+    [System.Xml.Serialization.XmlEnum("16")]
+    OlimpiadasRio2016 = 16,
+
+    /// <remarks/>
+    [System.ComponentModel.Description("Enum_ICMS_MotivoDesoneracao_SolicitadoPeloFisco")]
+    [System.Xml.Serialization.XmlEnum("90")]
+    SolicitadoPeloFisco = 90
 }
 
 [Serializable()]

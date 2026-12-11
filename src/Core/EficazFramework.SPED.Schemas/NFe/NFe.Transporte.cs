@@ -601,11 +601,9 @@ public partial class VolumeTransportado : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains('.') & !value.Contains(','))
-                            value += "00";
-                        pesoLField = double.Parse(value) / 100d;
+                        pesoLField = lido;
                     }
                     else
                     {
@@ -648,11 +646,9 @@ public partial class VolumeTransportado : INotifyPropertyChanged
             {
                 if (value != null)
                 {
-                    if (double.TryParse(value, out double noresult))
+                    if (double.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lido))
                     {
-                        if (!value.Contains('.') & !value.Contains(','))
-                            value += "00";
-                        pesoBField = double.Parse(value) / 100d;
+                        pesoBField = lido;
                     }
                     else
                     {
