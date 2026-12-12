@@ -259,10 +259,10 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
     [XmlElement("dhEmi")]
     public string DataHoraEmissaoXml
     {
-        get => $"{dhEmiField:yyyy-MM-ddTHH:mm:ssK}";
+        get => DfeFormat.DataHoraComFuso(dhEmiField);
         set
         {
-            var parsedValue = DateTime.Parse(value);
+            var parsedValue = DateTime.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
             if (dhEmiField is null || dhEmiField.Equals(parsedValue) != true)
             {
                 dhEmiField = parsedValue;
@@ -409,10 +409,10 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
     [XmlElement("dhSaiEnt")]
     public string DataHoraSaidaEntradaXml
     {
-        get => $"{dhSaiEntField:yyyy-MM-ddTHH:mm:ssK}";
+        get => DfeFormat.DataHoraComFuso(dhSaiEntField);
         set
         {
-            var parsedValue = DateTime.Parse(value);
+            var parsedValue = DateTime.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
             if (dhSaiEntField is null || dhSaiEntField.Equals(parsedValue) != true)
             {
                 dhSaiEntField = parsedValue;
@@ -720,7 +720,7 @@ public partial class IdentificacaoNFe : INotifyPropertyChanged
         {
             if (DataHoraContingencia.HasValue == true)
             {
-                return DataHoraContingencia.Value.ToString("yyyy-MM-ddTHH:mm:ssK", System.Globalization.CultureInfo.InvariantCulture);
+                return DfeFormat.DataHoraComFuso(DataHoraContingencia);
             }
             else
             {

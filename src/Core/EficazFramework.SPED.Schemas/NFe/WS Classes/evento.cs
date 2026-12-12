@@ -581,14 +581,14 @@ public partial class InformacaoEvento : IXmlSerializable
         {
             if (EventoData.HasValue == true)
             {
-                return EventoData.Value.ToString("yyyy-MM-ddTHH:mm:sszzz");
+                return DfeFormat.DataHoraComFuso(EventoData);
             }
             else
             {
-                return DateTime.Now.ToString("AAAA-MM-DDThh:mm:ssTZD");
+                return DfeFormat.DataHoraComFuso(DateTime.Now);
             }
         }
-        set => EventoData = DateTime.Parse(value);
+        set => EventoData = DateTime.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
     }
 
     [XmlElement("tpEvento")]
@@ -1207,11 +1207,11 @@ public partial class InformacaoEventoRetorno
     [XmlElement("dhRegEvento")]
     public string EventoDataRegistro_XML
     {
-        get => dhRegEventoField.ToString();
+        get => DfeFormat.DataHoraComFuso(dhRegEventoField);
         set
         {
             var result = default(DateTime);
-            if (dhRegEventoField is null || DateTime.TryParse(value, out result) || dhRegEventoField.Equals(value) != true)
+            if (dhRegEventoField is null || DateTime.TryParse(value, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out result) || dhRegEventoField.Equals(value) != true)
             {
                 dhRegEventoField = result;
             }
