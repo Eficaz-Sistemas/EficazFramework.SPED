@@ -90,6 +90,19 @@ public enum XmlDocumentType
     CTeEvtConfirmacaoEntrega = 18,
 
     /// <summary>
+    /// EficazFramework.SPED.Schemas.NFeABI.ProcessoNFeABI
+    /// </summary>
+    NFeABIWithProtocol = 61,
+    /// <summary>
+    /// EficazFramework.SPED.Schemas.NFeABI.NFeABI
+    /// </summary>
+    NFeABIWithoutProtocol = 62,
+    /// <summary>
+    /// EficazFramework.SPED.Schemas.NFeABI.ProcessoEventoNFeABI
+    /// </summary>
+    NFeABIEvent = 63,
+
+    /// <summary>
     /// EficazFramework.SPED.Schemas.NFSe.Common.tcCompNfse
     /// </summary>
     NFSe_CommonSchema = 21,

@@ -22,6 +22,7 @@ public sealed class XmlValidator
 
     private XmlSchemaSet? _schemas;
     private bool _validateEventDetails;
+    private bool _eventDetailsAbi;
     private bool _allowUnsigned;
     private bool _ignoreWarnings;
 
@@ -52,6 +53,7 @@ public sealed class XmlValidator
         _schemas = XmlSchemaCatalog.Get("evento", NFeSchemaPackages.EventoEnvelope,
             ["envEvento_v1.00.xsd", "retEnvEvento_v1.00.xsd", "procEventoNFe_v1.00.xsd"], EventoWrapperXsd);
         _validateEventDetails = true;
+        _eventDetailsAbi = false;
         return this;
     }
 
@@ -144,6 +146,42 @@ public sealed class XmlValidator
     }
 
     #endregion
+    #endregion
+
+    #region NFe-ABI
+
+    /// <summary>NFe-ABI 1.00 (modelo 77): elementos <c>NFeABI</c>, <c>nfeabiProc</c> e <c>retNFeABI</c>.</summary>
+    public XmlValidator ForNFeABI() =>
+        ForAbi("abi", "procNFeABI_v1.00.xsd", "retNFeABI_v1.00.xsd");
+
+    /// <summary>
+    /// Eventos da NFe-ABI: <c>evento</c>, <c>procEventoNFeABI</c> e <c>retEventoNFeABI</c>; o conteúdo de cada
+    /// <c>detEvento</c> é validado contra o XSD específico do <c>tpEvento</c> (110111, 112310, 112320, 211310).
+    /// </summary>
+    public XmlValidator ForNFeABIEvento()
+    {
+        ForAbi("abi-evento", "eventoNFeABI_v1.00.xsd", "procEventoNFeABI_v1.00.xsd", "retEventoNFeABI_v1.00.xsd");
+        _validateEventDetails = true;
+        _eventDetailsAbi = true;
+        return this;
+    }
+
+    /// <summary>Consulta situação da NFe-ABI: <c>consSitNFeABI</c> e <c>retConsSitNFeABI</c>.</summary>
+    public XmlValidator ForNFeABIConsultaSituacao() =>
+        ForAbi("abi-cons", "consSitNFeABI_v1.00.xsd", "retConsSitNFeABI_v1.00.xsd");
+
+    /// <summary>Status do serviço da NFe-ABI: <c>consStatServNFeABI</c> e <c>retConsStatServNFeABI</c>.</summary>
+    public XmlValidator ForNFeABIStatusServico() =>
+        ForAbi("abi-status", "consStatServNFeABI_v1.00.xsd", "retConsStatServNFeABI_v1.00.xsd");
+
+    private XmlValidator ForAbi(string key, params string[] files)
+    {
+        _schemas = XmlSchemaCatalog.Get(key, NFeABISchemaPackages.Leiaute, files, null, XmlSchemaCatalog.RootAbi);
+        _validateEventDetails = false;
+        _eventDetailsAbi = false;
+        return this;
+    }
+
     #endregion
 
     #region Opções
@@ -269,7 +307,7 @@ public sealed class XmlValidator
         doc.Validate(_schemas, (_, e) => Registrar(itens, e));
 
         if (_validateEventDetails)
-            ValidarDetalhesDeEvento(doc, itens);
+            ValidarDetalhesDeEvento(doc, itens, _eventDetailsAbi);
 
         if (_ignoreWarnings)
             itens.RemoveAll(i => i.Severity == XmlSeverityType.Warning);
@@ -313,7 +351,7 @@ public sealed class XmlValidator
 
     #region Eventos (detEvento)
 
-    private static void ValidarDetalhesDeEvento(XDocument doc, List<XmlValidationError> itens)
+    private static void ValidarDetalhesDeEvento(XDocument doc, List<XmlValidationError> itens, bool abi = false)
     {
         foreach (var det in doc.Descendants().Where(e => e.Name.LocalName == "detEvento").ToList())
         {
@@ -321,7 +359,7 @@ public sealed class XmlValidator
             if (string.IsNullOrEmpty(tpEvento))
                 continue;
 
-            var set = XmlSchemaCatalog.GetDetalheEvento(tpEvento);
+            var set = abi ? XmlSchemaCatalog.GetDetalheEventoAbi(tpEvento) : XmlSchemaCatalog.GetDetalheEvento(tpEvento);
             var info = (IXmlLineInfo)det;
             if (set is null)
             {
@@ -331,15 +369,27 @@ public sealed class XmlValidator
                 continue;
             }
 
-            var isolado = new XDocument(new XElement(det));
+            // NFe: o XSD do evento declara o próprio detEvento; NFe-ABI: declara o elemento filho (ex.: evCancNFeABI)
+            var alvo = abi ? det.Elements().FirstOrDefault() : det;
+            var esperado = abi ? XmlSchemaCatalog.GetElementoDetalheEventoAbi(tpEvento) : null;
+            if (alvo is null || (esperado is not null && alvo.Name.LocalName != esperado))
+            {
+                itens.Add(new XmlValidationError(XmlSeverityType.Error,
+                    $"O detEvento do evento {tpEvento} deve conter o elemento {esperado}.",
+                    info.HasLineInfo() ? info.LineNumber : 0, info.HasLineInfo() ? info.LinePosition : 0, Caminho(det)));
+                continue;
+            }
+
+            var raizAlvo = $"/{alvo.Name.LocalName}";
+            var isolado = new XDocument(new XElement(alvo));
             isolado.Validate(set, (_, e) =>
             {
                 var origem = (e.Exception as XmlSchemaValidationException)?.SourceObject as XObject;
                 var elemento = origem as XElement ?? (origem as XAttribute)?.Parent;
-                var relativo = elemento is null ? string.Empty : Caminho(origem)![("/detEvento".Length)..];
+                var relativo = elemento is null ? string.Empty : Caminho(origem)![raizAlvo.Length..];
                 itens.Add(new XmlValidationError(e.Severity, e.Message,
                     info.HasLineInfo() ? info.LineNumber : 0, info.HasLineInfo() ? info.LinePosition : 0,
-                    $"{Caminho(det)}{relativo}"));
+                    $"{Caminho(det)}{(abi ? raizAlvo : string.Empty)}{relativo}"));
             });
         }
     }
@@ -352,6 +402,7 @@ public sealed class XmlValidator
     private static readonly Dictionary<string, string> AssinadosPorPai = new()
     {
         ["infNFe"] = "NFe",
+        ["infNFeABI"] = "NFeABI",
         ["infEvento"] = "evento",
         ["infInut"] = "inutNFe",
         ["infNFSe"] = "NFSe",
