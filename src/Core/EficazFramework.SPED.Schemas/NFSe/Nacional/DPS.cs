@@ -146,8 +146,8 @@ public class DeclaracaoPrestacaoServico : NFSeNacionalBase, IXmlSpedDocument
 [XmlType("TCInfDPS", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
 public class InformacoesDps : NFSeNacionalBase
 {
-    private string? _finNFSe;
-    private string? _indDest;
+    private string? _finNFSe = "0";
+    private string? _indDest = "0";
     private TCRTCInfoDest? _dest;
     private Ambiente _tpAmb;
     private DateTimeOffset? _dhEmi;

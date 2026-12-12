@@ -12,7 +12,7 @@ using XmlDocumentType = EficazFramework.SPED.Schemas.XmlDocumentType;
 namespace EficazFramework.SPED.Services.NFSe.Nacional;
 
 /// <summary>
-/// Eventos da NFS-e Nacional: pedido de cancelamento validado contra o leiaute oficial (pedRegEvento v1.01)
+/// Eventos da NFS-e Nacional: pedido de cancelamento validado contra o leiaute oficial (pedRegEvento v1.02)
 /// e registro/consulta de eventos com handler HTTP falso (sem rede).
 /// </summary>
 public class EventosTests : BaseNFseTests
@@ -20,9 +20,6 @@ public class EventosTests : BaseNFseTests
     private const string Chave = "35503082219574916000183000000000000126010000000001";
     private const string CnpjAutor = "19574916000183";
     private const string Motivo = "Valor do servico informado incorretamente na emissao";
-
-    private static string PastaSchemas =>
-        Path.Combine(AppContext.BaseDirectory, "Resources", "Schemas", "NFSe", "Nacional");
 
     [Test]
     public void PedidoCancelamento_DeveSeguirOLeiauteEOIdPRE()
@@ -36,7 +33,7 @@ public class EventosTests : BaseNFseTests
         var doc = XDocument.Parse(pedido.Serialize());
         var inf = doc.Root!.Element(ns + "infPedReg")!;
 
-        doc.Root.Attribute("versao")!.Value.Should().Be("1.01");
+        doc.Root.Attribute("versao")!.Value.Should().Be("1.02");
         inf.Attribute("Id")!.Value.Should().Be($"PRE{Chave}101101");
         inf.Element(ns + "tpAmb")!.Value.Should().Be("2");
         inf.Element(ns + "dhEvento")!.Value.Should().Be("2026-10-06T10:30:15-03:00");
@@ -75,7 +72,7 @@ public class EventosTests : BaseNFseTests
 
         var assinado = service.AssinarPedidoEvento(pedido);
 
-        var erros = ValidarNoXsd(assinado.OuterXml, "pedRegEvento_v1.01.xsd");
+        var erros = ValidarNoXsd(assinado.OuterXml);
         erros.Should().BeEmpty();
         assinado.GetElementsByTagName("Signature", "http://www.w3.org/2000/09/xmldsig#").Count.Should().Be(1);
     }
@@ -111,7 +108,7 @@ public class EventosTests : BaseNFseTests
         var retorno = await service.CancelarNfseAsync(Chave, MotivoCancelamentoNfse.ErroNaEmissao, Motivo,
             Schemas.NFSe.Nacional.Ambiente.Homologacao, CnpjAutor);
 
-        handler.Url.Should().Be($"https://sefin.producaorestrita.nfse.gov.br/SefinNacional/nfse/{Chave}/eventos");
+        handler.Url.Should().Be($"https://sefin.producaorestrita.nfse.gov.br/v2/nfse/{Chave}/eventos");
         handler.Metodo.Should().Be(HttpMethod.Post);
 
         using var corpo = JsonDocument.Parse(handler.Corpo!);
@@ -162,7 +159,7 @@ public class EventosTests : BaseNFseTests
 
         var retorno = await service.ConsultarEventosAsync(Chave, Schemas.NFSe.Nacional.Ambiente.Producao);
 
-        handler.Url.Should().Be($"https://sefin.nfse.gov.br/SefinNacional/nfse/{Chave}/eventos");
+        handler.Url.Should().Be($"https://sefin.nfse.gov.br/v2/nfse/{Chave}/eventos");
         retorno.Eventos.Should().HaveCount(2);
         retorno.NfseCancelada.Should().BeTrue();
     }
@@ -255,22 +252,9 @@ public class EventosTests : BaseNFseTests
         </evento>
         """;
 
-    /// <summary>Valida o XML contra o XSD oficial (com os includes e o xmldsig).</summary>
-    private static List<string> ValidarNoXsd(string xml, string xsd)
-    {
-        var erros = new List<string>();
-        var leitura = new XmlReaderSettings { DtdProcessing = DtdProcessing.Parse, XmlResolver = new XmlUrlResolver() };
-        var schemas = new XmlSchemaSet { XmlResolver = new XmlUrlResolver() };
-        using (var reader = XmlReader.Create(Path.Combine(PastaSchemas, xsd), leitura))
-            schemas.Add(null, reader);
-        schemas.Compile();
-
-        var validacao = new XmlReaderSettings { ValidationType = ValidationType.Schema, Schemas = schemas };
-        validacao.ValidationEventHandler += (_, e) => erros.Add($"{e.Severity}: {e.Message}");
-        using var leitor = XmlReader.Create(new StringReader(xml), validacao);
-        while (leitor.Read()) { }
-        return erros;
-    }
+    /// <summary>Valida o XML contra o XSD oficial 1.02 embutido (<see cref="Validators.XmlValidator"/>).</summary>
+    private static List<string> ValidarNoXsd(string xml) =>
+        Validators.XmlValidator.Create().ForPedidoRegistroEvento().Validate(xml).Select(e => e.ToString()).ToList();
 
     /// <summary>Registra a requisição e devolve a resposta configurada.</summary>
     private sealed class HandlerFalso(HttpStatusCode status, string resposta) : HttpMessageHandler
