@@ -107,17 +107,96 @@ public class NfseXmlValidatorTests
     [Test]
     public void Dps101_ComDeducoes_DeveConverterParaAjusteDeBC()
     {
-        const string xml101 = """
+        var xml101 = Dps101ComDeducoes;
+
+        var dps = DeclaracaoPrestacaoServico.Deserialize(xml101);
+
+        dps.VersaoOriginal.Should().Be("1.01");
+        dps.versao.Should().Be("1.02");
+        var inf = dps.InfDPS!;
+        inf.Servico!.comExt!.nDUIMP.Should().Be("123456789012345");
+        inf.Servico.comExt.nDUE.Should().Be("12345678901234");
+        inf.Servico.comExt.vFatura.Should().Be("10.00");
+        inf.Servico.comExt.mdPrestacao.Should().Be("3");
+        var doc = inf.Valores!.vAjusteBC!.documentos!.docAjusteBC!.Single();
+        doc.tpAjusteBC.Should().Be("99");
+        doc.vTotDoc.Should().Be(5.00m);
+        doc.vAjusteAplic.Should().Be(2.00m);
+        doc.dFeNacional!.chaveDFe.Should().Be("35150143487011000119550010000000011000000011");
+    }
+
+    [Test]
+    public void AmostraReal001_Lida_DeveSerConvertidaEValidarNoXsd102()
+    {
+        var xml = System.IO.File.ReadAllText(System.IO.Path.Combine(AppContext.BaseDirectory, "Resources", "Samples", "NFseNacional", "001.xml"));
+
+        // o Id da amostra é fictício (não segue o padrão TSIdNFSe); substitui por um válido só para a validação
+        xml = System.Text.RegularExpressions.Regex.Replace(xml, "Id=\"NFS[0-9]+\"", "Id=\"NFS35162002110608025000126000000000011326014999900000\"");
+        var nfse = Nacional.NFSe.Deserialize(xml);
+
+        nfse.VersaoOriginal.Should().Be("1.00");
+        nfse.versao.Should().Be("1.02");
+        nfse.InfNFSe!.Numero.Should().Be(113);
+        var resultado = XmlValidator.Create().ForNfse().AllowUnsigned().Validate(nfse.Serialize());
+        resultado.IsValid.Should().BeTrue(resultado.ToString());
+    }
+
+    [Test]
+    public void Dps101Convertida_DeveValidarNoXsd102()
+    {
+        var dps = DeclaracaoPrestacaoServico.Deserialize(Dps101ComDeducoes);
+
+        var resultado = XmlValidator.Create().ForDps().AllowUnsigned().Validate(dps.Serialize());
+        resultado.IsValid.Should().BeTrue(resultado.ToString());
+    }
+
+    [Test]
+    public void PedidoRegistroEEvento101_DevemSerLidos()
+    {
+        const string chave = "35503082219574916000183000000000000126010000000001";
+        var pedido = Services.NFSe.Nacional.EventosNfseNacional.MontarPedidoCancelamento(
+            chave, "19574916000183", MotivoCancelamentoNfse.ErroNaEmissao,
+            "Valor do servico informado incorretamente na emissao", Nacional.Ambiente.Homologacao, "EficazFramework.SPED");
+        var xmlPedido101 = pedido.Serialize().Replace("versao=\"1.02\"", "versao=\"1.01\"");
+
+        var lido = PedidoRegistroEvento.Deserialize(xmlPedido101);
+
+        lido.InfPedReg!.Id.Should().Be($"PRE{chave}101101");
+        lido.InfPedReg.Detalhe.Should().BeOfType<EventoCancelamento>();
+        lido.Serialize().Should().Contain("versao=\"1.02\"");
+
+        var xmlEvento101 = """
+            <evento xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.01">
+              <infEvento Id="EVT35503082219574916000183000000000000126010000000001101101">
+                <verAplic>x</verAplic><ambGer>2</ambGer><nSeqEvento>1</nSeqEvento><dhProc>2026-10-06T10:30:15-03:00</dhProc><nDFe>1</nDFe>
+                <pedRegEvento versao="1.01">
+                  <infPedReg Id="PRE35503082219574916000183000000000000126010000000001101101">
+                    <tpAmb>2</tpAmb><verAplic>x</verAplic><dhEvento>2026-10-06T10:30:15-03:00</dhEvento><CNPJAutor>19574916000183</CNPJAutor>
+                    <chNFSe>35503082219574916000183000000000000126010000000001</chNFSe>
+                    <e101101><xDesc>Cancelamento de NFS-e</xDesc><cMotivo>1</cMotivo><xMotivo>Valor do servico informado incorretamente na emissao</xMotivo></e101101>
+                  </infPedReg>
+                </pedRegEvento>
+              </infEvento>
+            </evento>
+            """;
+
+        var evento = EventoNfse.Deserialize(xmlEvento101);
+
+        evento.versao.Should().Be("1.02");
+        evento.Serialize().Should().Contain("versao=\"1.02\"").And.NotContain("versao=\"1.01\"");
+    }
+
+    private const string Dps101ComDeducoes = """
             <DPS xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.01">
               <infDPS Id="DPS351620021060802500012649999000000000000113">
                 <tpAmb>2</tpAmb><dhEmi>2026-01-10T00:00:00-03:00</dhEmi><verAplic>x</verAplic><serie>49999</serie><nDPS>113</nDPS>
                 <dCompet>2026-01-01</dCompet><tpEmit>1</tpEmit><cLocEmi>3516200</cLocEmi>
-                <prest><CNPJ>10608025000126</CNPJ></prest>
+                <prest><CNPJ>10608025000126</CNPJ><regTrib><opSimpNac>1</opSimpNac><regEspTrib>0</regEspTrib></regTrib></prest>
                 <serv>
                   <locPrest><cLocPrestacao>3516200</cLocPrestacao></locPrest>
                   <cServ><cTribNac>171901</cTribNac><xDescServ>Servico</xDescServ></cServ>
                   <comExt><mdPrestacao>4</mdPrestacao><vincPrest>0</vincPrest><tpMoeda>220</tpMoeda><vServMoeda>10.00</vServMoeda>
-                    <mecAFComexP>00</mecAFComexP><mecAFComexT>00</mecAFComexT><movTempBens>0</movTempBens><nDI>123</nDI><nRE>456</nRE><mdic>0</mdic></comExt>
+                    <mecAFComexP>00</mecAFComexP><mecAFComexT>00</mecAFComexT><movTempBens>0</movTempBens><nDI>123456789012345</nDI><nRE>12345678901234</nRE><mdic>0</mdic></comExt>
                 </serv>
                 <valores>
                   <vServPrest><vServ>10.00</vServ></vServPrest>
@@ -127,22 +206,6 @@ public class NfseXmlValidatorTests
               </infDPS>
             </DPS>
             """;
-
-        var dps = DeclaracaoPrestacaoServico.Deserialize(xml101);
-
-        dps.VersaoOriginal.Should().Be("1.01");
-        dps.versao.Should().Be("1.02");
-        var inf = dps.InfDPS!;
-        inf.Servico!.comExt!.nDUIMP.Should().Be("123");
-        inf.Servico.comExt.nDUE.Should().Be("456");
-        inf.Servico.comExt.vFatura.Should().Be("10.00");
-        inf.Servico.comExt.mdPrestacao.Should().Be("3");
-        var doc = inf.Valores!.vAjusteBC!.documentos!.docAjusteBC!.Single();
-        doc.tpAjusteBC.Should().Be("99");
-        doc.vTotDoc.Should().Be(5.00m);
-        doc.vAjusteAplic.Should().Be(2.00m);
-        doc.dFeNacional!.chaveDFe.Should().Be("35150143487011000119550010000000011000000011");
-    }
 
     private static Nacional.NFSe Nacional_NFSe_1_0_1() => Nacional.NFSe.Deserialize(Resources.Schemas.XML.NFSe_Nacional_1_0_1);
 }
