@@ -21,12 +21,12 @@ public abstract class NFSeNacionalBase : INotifyPropertyChanged
 }
 
 /// <summary>
-/// Tipo Versão da NFSe - 1.01 (conforme XSD `Versao`).
+/// Tipo Versão da NFSe - 1.02 (conforme XSD `Versao`).
 /// </summary>
 public enum Versao
 {
-    [XmlEnum("1.01")]
-    V1_01
+    [XmlEnum("1.02")]
+    V1_02
 }
 
 /// <summary>

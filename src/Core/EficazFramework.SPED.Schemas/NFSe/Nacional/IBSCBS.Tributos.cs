@@ -9,25 +9,9 @@ namespace EficazFramework.SPED.Schemas.NFSe.Nacional;
 [XmlType("TCRTCInfoTributosSitClas", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
 public class TCRTCInfoTributosSitClas : NFSeNacionalBase
 {
-    private string? _CST;
-    private string? _cClassTrib;
     private string? _cCredPres;
     private TCRTCInfoTributosTribRegular? _gTribRegular;
     private TCRTCInfoTributosDif? _gDif;
-
-    [XmlElement("CST")]
-    public string? CST
-    {
-        get => _CST;
-        set { _CST = value; OnPropertyChanged(); }
-    }
-
-    [XmlElement("cClassTrib")]
-    public string? cClassTrib
-    {
-        get => _cClassTrib;
-        set { _cClassTrib = value; OnPropertyChanged(); }
-    }
 
     [XmlElement("cCredPres")]
     public string? cCredPres

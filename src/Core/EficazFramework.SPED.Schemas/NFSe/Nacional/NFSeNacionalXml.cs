@@ -14,8 +14,18 @@ internal static class NFSeNacionalXml
         return streamReader.ReadToEnd();
     }
 
+    /// <summary>
+    /// Ajusta o XML ao XSD 1.02 (ordem dos elementos, casas decimais, remoção de opcionais vazios) via
+    /// <see cref="Validators.XmlValidator.Normalize(string)"/>. Não se aplica a documentos assinados (invalidaria o digest).
+    /// </summary>
+    internal static string Normalizar(string xml, bool habilitado, bool assinado) =>
+        habilitado && !assinado
+            ? Validators.XmlValidator.Create().ForNfse().AllowUnsigned().Normalize(xml)
+            : xml;
+
     internal static T Deserialize<T>(XmlSerializer serializer, string xml)
     {
+        xml = NFSeV101Upgrader.Upgrade(xml, out _);
         using var stringReader = new System.IO.StringReader(xml);
         using var xmlReader = XmlReader.Create(stringReader);
         return (T)serializer.Deserialize(xmlReader)!;

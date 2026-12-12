@@ -11,7 +11,7 @@ public class NFSe : NFSeNacionalBase, IXmlSpedDocument
 {
     private InformacoesNfse? _infNFSe;
     private XmlElement? _signature;
-    private string? _versao;
+    private string? _versao = "1.02";
 
     /// <summary>
     /// Grupo de informações da NFS-e.
@@ -47,6 +47,19 @@ public class NFSe : NFSeNacionalBase, IXmlSpedDocument
     public DateTime? DataEmissao => InfNFSe?.DataHoraProcessamento.DateTime;
     public string Chave => InfNFSe?.Id ?? string.Empty;
 
+    /// <summary>
+    /// Quando <c>true</c> (padrão), <see cref="Serialize"/> ajusta o XML não assinado ao XSD 1.02 (ordem, decimais, opcionais vazios).
+    /// </summary>
+    [XmlIgnore]
+    public bool NormalizarAoSerializar { get; set; } = true;
+
+    /// <summary>
+    /// Versão do leiaute do XML lido quando anterior à 1.02 ("1.00"/"1.01"); <c>null</c> se já estava na 1.02 ou se o objeto foi criado em código.
+    /// Documentos 1.01 são convertidos para a forma 1.02 na leitura e, ao serem serializados, saem como 1.02.
+    /// </summary>
+    [XmlIgnore]
+    public string? VersaoOriginal { get; private set; }
+
     private static XmlSerializer sSerializer = null!;
     private static XmlSerializer Serializer
     {
@@ -72,7 +85,7 @@ public class NFSe : NFSeNacionalBase, IXmlSpedDocument
             Serializer.Serialize(memoryStream, this);
             memoryStream.Seek(0L, System.IO.SeekOrigin.Begin);
             streamReader = new System.IO.StreamReader(memoryStream);
-            return streamReader.ReadToEnd();
+            return NFSeNacionalXml.Normalizar(streamReader.ReadToEnd(), NormalizarAoSerializar, Signature is not null);
         }
         finally
         {
@@ -112,21 +125,16 @@ public class NFSe : NFSeNacionalBase, IXmlSpedDocument
 
     public static NFSe Deserialize(string xml)
     {
-        System.IO.StringReader stringReader = null!;
-        try
-        {
-            stringReader = new System.IO.StringReader(xml);
-            // stringReader.ReadToEnd() 'TESTING...
-            return (NFSe)Serializer.Deserialize(System.Xml.XmlReader.Create(stringReader));
-        }
-        // Return CType(Serializer.Deserialize(stringReader), ConsultarLoteRpsResposta2)
-        finally
-        {
-            stringReader?.Dispose();
-        }
+        // Leiautes 1.00/1.01 são aceitos somente para leitura: convertidos para a forma 1.02 antes de desserializar.
+        xml = NFSeV101Upgrader.Upgrade(xml, out var versaoOriginal);
+        using var stringReader = new System.IO.StringReader(xml);
+        using var xmlReader = System.Xml.XmlReader.Create(stringReader);
+        var obj = (NFSe)Serializer.Deserialize(xmlReader)!;
+        obj.VersaoOriginal = versaoOriginal;
+        return obj;
     }
 
-    public static NFSe Deserialize(System.IO.Stream s) => (NFSe)Serializer.Deserialize(s);
+    public static NFSe Deserialize(System.IO.Stream s) => Deserialize(NFSeNacionalXml.Read(s, closeStream: false));
 
 
     /// <summary>

@@ -9,6 +9,8 @@ namespace EficazFramework.SPED.Schemas.NFSe.Nacional;
 [XmlType("TCInfNFSe", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
 public class InformacoesNfse : NFSeNacionalBase
 {
+    private string? _verCalcIBSCBS;
+    private EmitenteRepresentante? _emitRepres;
     private string? _xLocEmi;
     private string? _xLocPrestacao;
     private long _nNFSe;
@@ -240,6 +242,23 @@ public class InformacoesNfse : NFSeNacionalBase
         get => _id;
         set { _id = value; OnPropertyChanged(); }
     }
+
+
+    /// <summary>Versão da Calculadora de Tributos (IBS/CBS) que gerou a NFS-e (não informar nas NFS-e compartilhadas pelos municípios).</summary>
+    [XmlElement("verCalcIBSCBS")]
+    public string? verCalcIBSCBS
+    {
+        get => _verCalcIBSCBS;
+        set { _verCalcIBSCBS = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>Grupo de informações do representante do emitente (v1.02).</summary>
+    [XmlElement("emitRepres")]
+    public EmitenteRepresentante? emitRepres
+    {
+        get => _emitRepres;
+        set { _emitRepres = value; OnPropertyChanged(); }
+    }
 }
 
 /// <summary>
@@ -335,5 +354,41 @@ public class Emitente : NFSeNacionalBase
     {
         get => _email;
         set { _email = value; OnPropertyChanged(); }
+    }
+}
+
+/// <summary>
+/// Representante do emitente da NFS-e (tipo TCEmitRepres, v1.02).
+/// </summary>
+[XmlType("TCEmitRepres", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
+public class EmitenteRepresentante : NFSeNacionalBase
+{
+    private string? _indRepresentacao;
+    private string? _CNPJ;
+    private string? _CPF;
+
+
+    /// <summary>Indicador de representação (1 a 3).</summary>
+    [XmlElement("indRepresentacao")]
+    public string? indRepresentacao
+    {
+        get => _indRepresentacao;
+        set { _indRepresentacao = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>CNPJ do representante.</summary>
+    [XmlElement("CNPJ")]
+    public string? CNPJ
+    {
+        get => _CNPJ;
+        set { _CNPJ = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>CPF do representante (alternativo ao CNPJ).</summary>
+    [XmlElement("CPF")]
+    public string? CPF
+    {
+        get => _CPF;
+        set { _CPF = value; OnPropertyChanged(); }
     }
 }

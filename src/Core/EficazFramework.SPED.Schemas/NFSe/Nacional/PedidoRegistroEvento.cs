@@ -10,7 +10,7 @@ public class PedidoRegistroEvento : NFSeNacionalBase, IXmlSpedDocument
 {
     private InformacoesPedidoRegistroEvento? _infPedReg;
     private XmlElement? _signature;
-    private string? _versao = "1.01";
+    private string? _versao = "1.02";
 
     /// <summary>Informações do pedido.</summary>
     [XmlElement("infPedReg")]
@@ -40,6 +40,12 @@ public class PedidoRegistroEvento : NFSeNacionalBase, IXmlSpedDocument
     public DateTime? DataEmissao => InfPedReg?.DataHoraEvento?.DateTime;
     public string Chave => InfPedReg?.Id ?? string.Empty;
 
+    /// <summary>
+    /// Quando <c>true</c> (padrão), <see cref="Serialize"/> ajusta o XML não assinado ao XSD 1.02 (ordem, decimais, opcionais vazios).
+    /// </summary>
+    [XmlIgnore]
+    public bool NormalizarAoSerializar { get; set; } = true;
+
     private static XmlSerializer sSerializer = null!;
     private static XmlSerializer Serializer
     {
@@ -51,7 +57,8 @@ public class PedidoRegistroEvento : NFSeNacionalBase, IXmlSpedDocument
     }
 
     /// <summary>Serializa a instância atual em uma string XML.</summary>
-    public virtual string Serialize() => NFSeNacionalXml.Serialize(Serializer, this);
+    public virtual string Serialize() =>
+        NFSeNacionalXml.Normalizar(NFSeNacionalXml.Serialize(Serializer, this), NormalizarAoSerializar, Signature is not null);
 
     public static bool CanDeserialize(string xml, ref PedidoRegistroEvento obj, ref Exception exception)
     {
@@ -77,7 +84,7 @@ public class PedidoRegistroEvento : NFSeNacionalBase, IXmlSpedDocument
 
     public static PedidoRegistroEvento Deserialize(string xml) => NFSeNacionalXml.Deserialize<PedidoRegistroEvento>(Serializer, xml);
 
-    public static PedidoRegistroEvento Deserialize(System.IO.Stream s) => (PedidoRegistroEvento)Serializer.Deserialize(s)!;
+    public static PedidoRegistroEvento Deserialize(System.IO.Stream s) => Deserialize(NFSeNacionalXml.Read(s, closeStream: false));
 
     /// <summary>Grava o XML no stream informado (o stream é fechado ao final, como nos demais documentos).</summary>
     public virtual void SaveTo(System.IO.Stream target) => NFSeNacionalXml.SaveTo(target, Serialize());

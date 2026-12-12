@@ -57,8 +57,9 @@ public class IbsCbs : NFSeNacionalBase
 [XmlType("TCRTCValoresIBSCBS", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
 public class TCRTCValoresIBSCBS : NFSeNacionalBase
 {
+    private decimal? _vCalcAjusteBCLocImoveis;
     private decimal? _vBC;
-    private decimal? _vCalcReeRepRes;
+    private decimal? _vCalcAjusteBCIBSCBS;
     private TCRTCValoresIBSCBSUF? _uf;
     private TCRTCValoresIBSCBSMun? _mun;
     private TCRTCValoresIBSCBSFed? _fed;
@@ -72,14 +73,14 @@ public class TCRTCValoresIBSCBS : NFSeNacionalBase
 
     public bool ShouldSerializevBC() => vBC.HasValue;
 
-    [XmlElement("vCalcReeRepRes")]
-    public decimal? vCalcReeRepRes
+    [XmlElement("vCalcAjusteBCIBSCBS")]
+    public decimal? vCalcAjusteBCIBSCBS
     {
-        get => _vCalcReeRepRes;
-        set { _vCalcReeRepRes = value; OnPropertyChanged(); }
+        get => _vCalcAjusteBCIBSCBS;
+        set { _vCalcAjusteBCIBSCBS = value; OnPropertyChanged(); }
     }
 
-    public bool ShouldSerializevCalcReeRepRes() => vCalcReeRepRes.HasValue;
+    public bool ShouldSerializevCalcAjusteBCIBSCBS() => vCalcAjusteBCIBSCBS.HasValue;
 
     [XmlElement("uf")]
     public TCRTCValoresIBSCBSUF? uf
@@ -101,6 +102,17 @@ public class TCRTCValoresIBSCBS : NFSeNacionalBase
         get => _fed;
         set { _fed = value; OnPropertyChanged(); }
     }
+
+
+    /// <summary>Total dos ajustes da base de cálculo do IBS/CBS em locação, cessão onerosa ou arrendamento de imóveis (subitem 99.03; v1.02).</summary>
+    [XmlElement("vCalcAjusteBCLocImoveis")]
+    public decimal? vCalcAjusteBCLocImoveis
+    {
+        get => _vCalcAjusteBCLocImoveis;
+        set { _vCalcAjusteBCLocImoveis = value; OnPropertyChanged(); }
+    }
+
+    public bool ShouldSerializevCalcAjusteBCLocImoveis() => vCalcAjusteBCLocImoveis.HasValue;
 }
 
 [XmlType("TCRTCValoresIBSCBSUF", Namespace = "http://www.sped.fazenda.gov.br/nfse")]

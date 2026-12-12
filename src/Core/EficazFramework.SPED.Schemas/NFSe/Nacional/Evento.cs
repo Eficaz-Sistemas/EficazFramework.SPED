@@ -10,7 +10,7 @@ public class EventoNfse : NFSeNacionalBase, IXmlSpedDocument
 {
     private InformacoesEvento? _infEvento;
     private XmlElement? _signature;
-    private string? _versao = "1.01";
+    private string? _versao = "1.02";
 
     /// <summary>Informações do evento registrado.</summary>
     [XmlElement("infEvento")]
@@ -64,6 +64,12 @@ public class EventoNfse : NFSeNacionalBase, IXmlSpedDocument
         or TipoEventoNfse.CancelamentoDeferido
         or TipoEventoNfse.CancelamentoPorOficio;
 
+    /// <summary>
+    /// Quando <c>true</c> (padrão), <see cref="Serialize"/> ajusta o XML não assinado ao XSD 1.02 (ordem, decimais, opcionais vazios).
+    /// </summary>
+    [XmlIgnore]
+    public bool NormalizarAoSerializar { get; set; } = true;
+
     private static XmlSerializer sSerializer = null!;
     private static XmlSerializer Serializer
     {
@@ -75,7 +81,8 @@ public class EventoNfse : NFSeNacionalBase, IXmlSpedDocument
     }
 
     /// <summary>Serializa a instância atual em uma string XML.</summary>
-    public virtual string Serialize() => NFSeNacionalXml.Serialize(Serializer, this);
+    public virtual string Serialize() =>
+        NFSeNacionalXml.Normalizar(NFSeNacionalXml.Serialize(Serializer, this), NormalizarAoSerializar, Signature is not null);
 
     public static bool CanDeserialize(string xml, ref EventoNfse obj, ref Exception exception)
     {
@@ -101,7 +108,7 @@ public class EventoNfse : NFSeNacionalBase, IXmlSpedDocument
 
     public static EventoNfse Deserialize(string xml) => NFSeNacionalXml.Deserialize<EventoNfse>(Serializer, xml);
 
-    public static EventoNfse Deserialize(System.IO.Stream s) => (EventoNfse)Serializer.Deserialize(s)!;
+    public static EventoNfse Deserialize(System.IO.Stream s) => Deserialize(NFSeNacionalXml.Read(s, closeStream: false));
 
     /// <summary>Grava o XML no stream informado (o stream é fechado ao final, como nos demais documentos).</summary>
     public virtual void SaveTo(System.IO.Stream target) => NFSeNacionalXml.SaveTo(target, Serialize());
@@ -121,6 +128,7 @@ public class EventoNfse : NFSeNacionalBase, IXmlSpedDocument
 [XmlType("TCInfEvento", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
 public class InformacoesEvento : NFSeNacionalBase
 {
+    private EmitenteRepresentante? _emitRepres;
     private string? _id;
     private string? _verAplic;
     private AmbienteGeradorEvento _ambGer;
@@ -185,5 +193,14 @@ public class InformacoesEvento : NFSeNacionalBase
     {
         get => _pedRegEvento;
         set { _pedRegEvento = value; OnPropertyChanged(); }
+    }
+
+
+    /// <summary>Grupo de informações do representante do emitente (v1.02).</summary>
+    [XmlElement("emitRepres")]
+    public EmitenteRepresentante? emitRepres
+    {
+        get => _emitRepres;
+        set { _emitRepres = value; OnPropertyChanged(); }
     }
 }

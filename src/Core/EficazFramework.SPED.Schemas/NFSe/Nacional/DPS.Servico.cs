@@ -151,6 +151,7 @@ public class InfoServico : NFSeNacionalBase
 [XmlType("TCAtvEvento", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
 public class InfoAtvEvento : NFSeNacionalBase
 {
+    private string? _cMun;
     private string? _xNome;
     private string? _dtIni;
     private string? _dtFim;
@@ -190,6 +191,15 @@ public class InfoAtvEvento : NFSeNacionalBase
     {
         get => _end;
         set { _end = value; OnPropertyChanged(); }
+    }
+
+
+    /// <summary>Código do município do local do evento (somente subitens 12.13 e 17.10 quando diverso do local da prestação).</summary>
+    [XmlElement("cMun")]
+    public string? cMun
+    {
+        get => _cMun;
+        set { _cMun = value; OnPropertyChanged(); }
     }
 }
 

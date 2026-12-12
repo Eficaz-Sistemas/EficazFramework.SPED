@@ -9,7 +9,7 @@ namespace EficazFramework.SPED.Schemas.NFSe.Nacional;
 [XmlType("TCValoresNFSe", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
 public class Valores : NFSeNacionalBase
 {
-    private decimal? _vCalcDR;
+    private decimal? _vCalcAjusteBCISSQN;
     private string? _tpBM;
     private decimal? _vCalcBM;
     private decimal? _vBC;
@@ -21,14 +21,14 @@ public class Valores : NFSeNacionalBase
     /// <summary>
     /// Valor monetário (R$) de dedução/redução da base de cálculo (BC) do ISSQN - opcional.
     /// </summary>
-    [XmlElement("vCalcDR")]
-    public decimal? vCalcDR
+    [XmlElement("vCalcAjusteBCISSQN")]
+    public decimal? vCalcAjusteBCISSQN
     {
-        get => _vCalcDR;
-        set { _vCalcDR = value; OnPropertyChanged(); }
+        get => _vCalcAjusteBCISSQN;
+        set { _vCalcAjusteBCISSQN = value; OnPropertyChanged(); }
     }
 
-    public bool ShouldSerializevCalcDR() => vCalcDR.HasValue;
+    public bool ShouldSerializevCalcAjusteBCISSQN() => vCalcAjusteBCISSQN.HasValue;
 
     /// <summary>
     /// Tipo Benefício Municipal (BM) - opcional.

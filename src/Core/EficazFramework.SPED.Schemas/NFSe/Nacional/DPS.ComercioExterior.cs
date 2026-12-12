@@ -9,15 +9,17 @@ namespace EficazFramework.SPED.Schemas.NFSe.Nacional;
 [XmlType("TCComExterior", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
 public class InfoComercioExterior : NFSeNacionalBase
 {
+    private string? _nFatura;
+    private string? _nContCambio;
     private string? _mdPrestacao;
     private string? _vincPrest;
     private string? _tpMoeda;
-    private string? _vServMoeda;
+    private string? _vFatura;
     private string? _mecAFComexP;
     private string? _mecAFComexT;
     private string? _movTempBens;
-    private string? _nDI;
-    private string? _nRE;
+    private string? _nDUIMP;
+    private string? _nDUE;
     private string? _mdic;
 
     [XmlElement("mdPrestacao")]
@@ -41,11 +43,11 @@ public class InfoComercioExterior : NFSeNacionalBase
         set { _tpMoeda = value; OnPropertyChanged(); }
     }
 
-    [XmlElement("vServMoeda")]
-    public string? vServMoeda
+    [XmlElement("vFatura")]
+    public string? vFatura
     {
-        get => _vServMoeda;
-        set { _vServMoeda = value; OnPropertyChanged(); }
+        get => _vFatura;
+        set { _vFatura = value; OnPropertyChanged(); }
     }
 
     [XmlElement("mecAFComexP")]
@@ -69,18 +71,18 @@ public class InfoComercioExterior : NFSeNacionalBase
         set { _movTempBens = value; OnPropertyChanged(); }
     }
 
-    [XmlElement("nDI")]
-    public string? nDI
+    [XmlElement("nDUIMP")]
+    public string? nDUIMP
     {
-        get => _nDI;
-        set { _nDI = value; OnPropertyChanged(); }
+        get => _nDUIMP;
+        set { _nDUIMP = value; OnPropertyChanged(); }
     }
 
-    [XmlElement("nRE")]
-    public string? nRE
+    [XmlElement("nDUE")]
+    public string? nDUE
     {
-        get => _nRE;
-        set { _nRE = value; OnPropertyChanged(); }
+        get => _nDUE;
+        set { _nDUE = value; OnPropertyChanged(); }
     }
 
     [XmlElement("mdic")]
@@ -88,5 +90,22 @@ public class InfoComercioExterior : NFSeNacionalBase
     {
         get => _mdic;
         set { _mdic = value; OnPropertyChanged(); }
+    }
+
+
+    /// <summary>Número da fatura de serviços ou do documento que comprove a transação (v1.02).</summary>
+    [XmlElement("nFatura")]
+    public string? nFatura
+    {
+        get => _nFatura;
+        set { _nFatura = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>Número do contrato de câmbio ou do documento que comprove o pagamento (v1.02).</summary>
+    [XmlElement("nContCambio")]
+    public string? nContCambio
+    {
+        get => _nContCambio;
+        set { _nContCambio = value; OnPropertyChanged(); }
     }
 }

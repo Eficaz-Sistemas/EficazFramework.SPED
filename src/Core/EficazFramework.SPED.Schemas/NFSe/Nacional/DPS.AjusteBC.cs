@@ -4,134 +4,129 @@ using System.Runtime.CompilerServices;
 namespace EficazFramework.SPED.Schemas.NFSe.Nacional;
 
 /// <summary>
-/// Tipo complexo para informações de dedução/redução (`DeducoesReducoes`).
+/// Informações de ajuste (dedução/redução) das bases de cálculo (v1.02; substitui vDedRed).
 /// </summary>
-[XmlType("TCInfoDedRed", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
-public class DeducoesReducoes : NFSeNacionalBase
+[XmlType("TCInfoAjusteBC", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
+public class AjusteBaseCalculo : NFSeNacionalBase
 {
-    private decimal? _pDR;
-    private decimal? _vDR;
-    private TCListaDocDedRed? _documentos;
+    private decimal? _pAjusteBCISSQN;
+    private decimal? _vAjusteBCISSQN;
+    private TCListaDocAjusteBC? _documentos;
+    private decimal? _vAjusteBCIBSCBSComExt;
 
-    [XmlElement("pDR")]
-    public decimal? pDR
+
+    /// <summary>Percentual padrão para ajuste (dedução/redução) da base de cálculo do ISSQN.</summary>
+    [XmlElement("pAjusteBCISSQN")]
+    public decimal? pAjusteBCISSQN
     {
-        get => _pDR;
-        set { _pDR = value; OnPropertyChanged(); }
+        get => _pAjusteBCISSQN;
+        set { _pAjusteBCISSQN = value; OnPropertyChanged(); }
     }
 
-    public bool ShouldSerializepDR() => pDR.HasValue;
+    public bool ShouldSerializepAjusteBCISSQN() => pAjusteBCISSQN.HasValue;
 
-    [XmlElement("vDR")]
-    public decimal? vDR
+    /// <summary>Valor monetário padrão para ajuste da base de cálculo do ISSQN.</summary>
+    [XmlElement("vAjusteBCISSQN")]
+    public decimal? vAjusteBCISSQN
     {
-        get => _vDR;
-        set { _vDR = value; OnPropertyChanged(); }
+        get => _vAjusteBCISSQN;
+        set { _vAjusteBCISSQN = value; OnPropertyChanged(); }
     }
 
-    public bool ShouldSerializevDR() => vDR.HasValue;
+    public bool ShouldSerializevAjusteBCISSQN() => vAjusteBCISSQN.HasValue;
 
+    /// <summary>Documentos utilizados para ajuste dos valores de base de cálculo (ISSQN e/ou IBS/CBS).</summary>
     [XmlElement("documentos")]
-    public TCListaDocDedRed? documentos
+    public TCListaDocAjusteBC? documentos
     {
         get => _documentos;
         set { _documentos = value; OnPropertyChanged(); }
     }
+
+    /// <summary>Valor de ajuste da base de cálculo do IBS/CBS nos casos de comércio exterior (aceita valor negativo).</summary>
+    [XmlElement("vAjusteBCIBSCBSComExt")]
+    public decimal? vAjusteBCIBSCBSComExt
+    {
+        get => _vAjusteBCIBSCBSComExt;
+        set { _vAjusteBCIBSCBSComExt = value; OnPropertyChanged(); }
+    }
+
+    public bool ShouldSerializevAjusteBCIBSCBSComExt() => vAjusteBCIBSCBSComExt.HasValue;
 }
 
 /// <summary>
-/// Lista de documentos usados para dedução/redução (`TCListaDocDedRed`).
+/// Lista de documentos de ajuste de base de cálculo.
 /// </summary>
-[XmlType("TCListaDocDedRed", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
-public class TCListaDocDedRed : NFSeNacionalBase
+[XmlType("TCListaDocAjusteBC", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
+public class TCListaDocAjusteBC : NFSeNacionalBase
 {
-    private TCDocDedRed[]? _docDedRed;
+    private TCDocAjusteBC[]? _docAjusteBC;
 
-    [XmlElement("docDedRed")]
-    public TCDocDedRed[]? docDedRed
+
+    /// <summary>Documentos de ajuste de base de cálculo (1 a 1000).</summary>
+    [XmlElement("docAjusteBC")]
+    public TCDocAjusteBC[]? docAjusteBC
     {
-        get => _docDedRed;
-        set { _docDedRed = value; OnPropertyChanged(); }
+        get => _docAjusteBC;
+        set { _docAjusteBC = value; OnPropertyChanged(); }
     }
 }
 
 /// <summary>
-/// Documento usado para dedução/redução (`TCDocDedRed`).
+/// Documento utilizado para ajuste da base de cálculo (v1.02; substitui TCDocDedRed).
 /// </summary>
-[XmlType("TCDocDedRed", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
-public class TCDocDedRed : NFSeNacionalBase
+[XmlType("TCDocAjusteBC", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
+public class TCDocAjusteBC : NFSeNacionalBase
 {
-    private string? _chNFSe;
-    private string? _chNFe;
-    private TCDocOutNFSe? _nFSeMun;
-    private TCDocNFNFS? _nFNFS;
-    private int? _nDocFisc;
-    private string? _nDoc;
-    private string? _tpDedRed;
-    private string? _xDescOutDed;
+    private string? _tpAjusteBC;
+    private string? _xTpAjusteBC;
+    private decimal? _vTotDoc;
+    private decimal? _vAjusteAplic;
     private DateTime? _dtEmiDoc;
-    private decimal? _vDedutivelRedutivel;
-    private decimal? _vDeducaoReducao;
-    private InfoDpsTomadorOuIntermediario? _fornec;
+    private DateTime? _dtCompDoc;
+    private TCRTCListaDocDFe? _dFeNacional;
+    private TCRTCListaDocFiscalOutro? _docFiscalOutro;
+    private TCRTCListaDocOutro? _docOutro;
+    private TCRTCListaDocFornec? _fornec;
 
-    [XmlElement("chNFSe")]
-    public string? chNFSe
+
+    /// <summary>Tipo de ajuste: 99, 101-105 ou 199 (ver TSRTCTpAjusteBC).</summary>
+    [XmlElement("tpAjusteBC")]
+    public string? tpAjusteBC
     {
-        get => _chNFSe;
-        set { _chNFSe = value; OnPropertyChanged(); }
+        get => _tpAjusteBC;
+        set { _tpAjusteBC = value; OnPropertyChanged(); }
     }
 
-    [XmlElement("chNFe")]
-    public string? chNFe
+    /// <summary>Descrição do ajuste quando o tipo exige detalhamento.</summary>
+    [XmlElement("xTpAjusteBC")]
+    public string? xTpAjusteBC
     {
-        get => _chNFe;
-        set { _chNFe = value; OnPropertyChanged(); }
+        get => _xTpAjusteBC;
+        set { _xTpAjusteBC = value; OnPropertyChanged(); }
     }
 
-    [XmlElement("NFSeMun")]
-    public TCDocOutNFSe? NFSeMun
+    /// <summary>Valor total do documento informado.</summary>
+    [XmlElement("vTotDoc")]
+    public decimal? vTotDoc
     {
-        get => _nFSeMun;
-        set { _nFSeMun = value; OnPropertyChanged(); }
+        get => _vTotDoc;
+        set { _vTotDoc = value; OnPropertyChanged(); }
     }
 
-    [XmlElement("NFNFS")]
-    public TCDocNFNFS? NFNFS
+    public bool ShouldSerializevTotDoc() => vTotDoc.HasValue;
+
+    /// <summary>Valor efetivamente utilizado para ajuste da base de cálculo.</summary>
+    [XmlElement("vAjusteAplic")]
+    public decimal? vAjusteAplic
     {
-        get => _nFNFS;
-        set { _nFNFS = value; OnPropertyChanged(); }
+        get => _vAjusteAplic;
+        set { _vAjusteAplic = value; OnPropertyChanged(); }
     }
 
-    [XmlElement("nDocFisc")]
-    public int? nDocFisc
-    {
-        get => _nDocFisc;
-        set { _nDocFisc = value; OnPropertyChanged(); }
-    }
+    public bool ShouldSerializevAjusteAplic() => vAjusteAplic.HasValue;
 
-    public bool ShouldSerializenDocFisc() => nDocFisc.HasValue;
-
-    [XmlElement("nDoc")]
-    public string? nDoc
-    {
-        get => _nDoc;
-        set { _nDoc = value; OnPropertyChanged(); }
-    }
-
-    [XmlElement("tpDedRed")]
-    public string? tpDedRed
-    {
-        get => _tpDedRed;
-        set { _tpDedRed = value; OnPropertyChanged(); }
-    }
-
-    [XmlElement("xDescOutDed")]
-    public string? xDescOutDed
-    {
-        get => _xDescOutDed;
-        set { _xDescOutDed = value; OnPropertyChanged(); }
-    }
-
+    /// <summary>Data de emissão do documento.</summary>
     [XmlElement("dtEmiDoc", DataType = "date")]
     public DateTime? dtEmiDoc
     {
@@ -141,92 +136,45 @@ public class TCDocDedRed : NFSeNacionalBase
 
     public bool ShouldSerializedtEmiDoc() => dtEmiDoc.HasValue;
 
-    [XmlElement("vDedutivelRedutivel")]
-    public decimal? vDedutivelRedutivel
+    /// <summary>Data de competência do documento.</summary>
+    [XmlElement("dtCompDoc", DataType = "date")]
+    public DateTime? dtCompDoc
     {
-        get => _vDedutivelRedutivel;
-        set { _vDedutivelRedutivel = value; OnPropertyChanged(); }
+        get => _dtCompDoc;
+        set { _dtCompDoc = value; OnPropertyChanged(); }
     }
 
-    public bool ShouldSerializevDedutivelRedutivel() => vDedutivelRedutivel.HasValue;
+    public bool ShouldSerializedtCompDoc() => dtCompDoc.HasValue;
 
-    [XmlElement("vDeducaoReducao")]
-    public decimal? vDeducaoReducao
+    /// <summary>Documento fiscal eletrônico do repositório nacional.</summary>
+    [XmlElement("dFeNacional")]
+    public TCRTCListaDocDFe? dFeNacional
     {
-        get => _vDeducaoReducao;
-        set { _vDeducaoReducao = value; OnPropertyChanged(); }
+        get => _dFeNacional;
+        set { _dFeNacional = value; OnPropertyChanged(); }
     }
 
-    public bool ShouldSerializevDeducaoReducao() => vDeducaoReducao.HasValue;
+    /// <summary>Documento fiscal (eletrônico ou não) fora do repositório nacional.</summary>
+    [XmlElement("docFiscalOutro")]
+    public TCRTCListaDocFiscalOutro? docFiscalOutro
+    {
+        get => _docFiscalOutro;
+        set { _docFiscalOutro = value; OnPropertyChanged(); }
+    }
 
+    /// <summary>Documento não fiscal.</summary>
+    [XmlElement("docOutro")]
+    public TCRTCListaDocOutro? docOutro
+    {
+        get => _docOutro;
+        set { _docOutro = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>Fornecedor do serviço prestado.</summary>
     [XmlElement("fornec")]
-    public InfoDpsTomadorOuIntermediario? fornec
+    public TCRTCListaDocFornec? fornec
     {
         get => _fornec;
         set { _fornec = value; OnPropertyChanged(); }
-    }
-}
-
-/// <summary>
-/// Grupo de informações de outras NFS-e (prévia municipal) (`TCDocOutNFSe`).
-/// </summary>
-[XmlType("TCDocOutNFSe", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
-public class TCDocOutNFSe : NFSeNacionalBase
-{
-    private string? _cMunNFSeMun;
-    private string? _nNFSeMun;
-    private string? _cVerifNFSeMun;
-
-    [XmlElement("cMunNFSeMun")]
-    public string? cMunNFSeMun
-    {
-        get => _cMunNFSeMun;
-        set { _cMunNFSeMun = value; OnPropertyChanged(); }
-    }
-
-    [XmlElement("nNFSeMun")]
-    public string? nNFSeMun
-    {
-        get => _nNFSeMun;
-        set { _nNFSeMun = value; OnPropertyChanged(); }
-    }
-
-    [XmlElement("cVerifNFSeMun")]
-    public string? cVerifNFSeMun
-    {
-        get => _cVerifNFSeMun;
-        set { _cVerifNFSeMun = value; OnPropertyChanged(); }
-    }
-}
-
-/// <summary>
-/// Grupo de informações de NF ou NFS (modelo não eletrônico) (`TCDocNFNFS`).
-/// </summary>
-[XmlType("TCDocNFNFS", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
-public class TCDocNFNFS : NFSeNacionalBase
-{
-    private string? _nNFS;
-    private string? _modNFS;
-    private string? _serieNFS;
-
-    [XmlElement("nNFS")]
-    public string? nNFS
-    {
-        get => _nNFS;
-        set { _nNFS = value; OnPropertyChanged(); }
-    }
-
-    [XmlElement("modNFS")]
-    public string? modNFS
-    {
-        get => _modNFS;
-        set { _modNFS = value; OnPropertyChanged(); }
-    }
-
-    [XmlElement("serieNFS")]
-    public string? serieNFS
-    {
-        get => _serieNFS;
-        set { _serieNFS = value; OnPropertyChanged(); }
     }
 }

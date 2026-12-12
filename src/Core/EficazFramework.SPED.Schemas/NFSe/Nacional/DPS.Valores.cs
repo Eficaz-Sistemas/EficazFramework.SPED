@@ -11,7 +11,7 @@ public class TotalValores : NFSeNacionalBase
 {
     private ValorServicoPrestado? _vServPrest;
     private DescontosIncondicionais? _vDescCondIncond;
-    private DeducoesReducoes? _vDedRed;
+    private AjusteBaseCalculo? _vAjusteBC;
     private InfoTributacao? _trib;
 
     [XmlElement("vServPrest")]
@@ -28,11 +28,11 @@ public class TotalValores : NFSeNacionalBase
         set { _vDescCondIncond = value; OnPropertyChanged(); }
     }
 
-    [XmlElement("vDedRed")]
-    public DeducoesReducoes? vDedRed
+    [XmlElement("vAjusteBC")]
+    public AjusteBaseCalculo? vAjusteBC
     {
-        get => _vDedRed;
-        set { _vDedRed = value; OnPropertyChanged(); }
+        get => _vAjusteBC;
+        set { _vAjusteBC = value; OnPropertyChanged(); }
     }
 
     [XmlElement("trib")]

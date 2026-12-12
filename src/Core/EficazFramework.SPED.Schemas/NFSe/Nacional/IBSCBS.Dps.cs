@@ -9,23 +9,15 @@ namespace EficazFramework.SPED.Schemas.NFSe.Nacional;
 [XmlType("TCRTCInfoIBSCBS", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
 public class TotalIBsCbs : NFSeNacionalBase
 {
-    private string? _finNFSe;
+    private TCRTCInfoBensMoveis[]? _bensMoveis;
+    private TCRTCInfoCondominios? _condominios;
     private string? _indFinal;
     private string? _cIndOp;
     private string? _tpOper;
     private TCInfoRefNFSe? _gRefNFSe;
     private string? _tpEnteGov;
-    private string? _indDest;
-    private TCRTCInfoDest? _dest;
     private TCRTCInfoImovel? _imovel;
     private TCRTCInfoValoresIBSCBS? _valores;
-
-    [XmlElement("finNFSe")]
-    public string? finNFSe
-    {
-        get => _finNFSe;
-        set { _finNFSe = value; OnPropertyChanged(); }
-    }
 
     [XmlElement("indFinal")]
     public string? indFinal
@@ -62,20 +54,6 @@ public class TotalIBsCbs : NFSeNacionalBase
         set { _tpEnteGov = value; OnPropertyChanged(); }
     }
 
-    [XmlElement("indDest")]
-    public string? indDest
-    {
-        get => _indDest;
-        set { _indDest = value; OnPropertyChanged(); }
-    }
-
-    [XmlElement("dest")]
-    public TCRTCInfoDest? dest
-    {
-        get => _dest;
-        set { _dest = value; OnPropertyChanged(); }
-    }
-
     [XmlElement("imovel")]
     public TCRTCInfoImovel? imovel
     {
@@ -88,6 +66,22 @@ public class TotalIBsCbs : NFSeNacionalBase
     {
         get => _valores;
         set { _valores = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>Bens móveis objeto de locação (até 1000; v1.02).</summary>
+    [XmlElement("bensMoveis")]
+    public TCRTCInfoBensMoveis[]? bensMoveis
+    {
+        get => _bensMoveis;
+        set { _bensMoveis = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>Operações de condomínios - subitem 99.05 (v1.02).</summary>
+    [XmlElement("condominios")]
+    public TCRTCInfoCondominios? condominios
+    {
+        get => _condominios;
+        set { _condominios = value; OnPropertyChanged(); }
     }
 }
 
@@ -185,18 +179,10 @@ public class TCRTCInfoDest : NFSeNacionalBase
 [XmlType("TCRTCInfoValoresIBSCBS", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
 public class TCRTCInfoValoresIBSCBS : NFSeNacionalBase
 {
-    private TCRTCInfoReeRepRes? _gReeRepRes;
-    private TCRTCInfoTributosIBSCBS? _trib;
-
-    [XmlElement("gReeRepRes")]
-    public TCRTCInfoReeRepRes? gReeRepRes
-    {
-        get => _gReeRepRes;
-        set { _gReeRepRes = value; OnPropertyChanged(); }
-    }
+    private TCRTCInfoTribIBSCBS? _trib;
 
     [XmlElement("trib")]
-    public TCRTCInfoTributosIBSCBS? trib
+    public TCRTCInfoTribIBSCBS? trib
     {
         get => _trib;
         set { _trib = value; OnPropertyChanged(); }
@@ -204,27 +190,13 @@ public class TCRTCInfoValoresIBSCBS : NFSeNacionalBase
 }
 
 /// <summary>
-/// Grupo de documentos referenciados em reembolso/repasse/ressarcimento (`TCRTCInfoReeRepRes`).
+/// Grupo de tributos IBS/CBS (`TCRTCInfoTribIBSCBS`).
 /// </summary>
-[XmlType("TCRTCInfoReeRepRes", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
-public class TCRTCInfoReeRepRes : NFSeNacionalBase
+[XmlType("TCRTCInfoTribIBSCBS", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
+public class TCRTCInfoTribIBSCBS : NFSeNacionalBase
 {
-    private TCRTCListaDoc[]? _documentos;
-
-    [XmlElement("documentos")]
-    public TCRTCListaDoc[]? documentos
-    {
-        get => _documentos;
-        set { _documentos = value; OnPropertyChanged(); }
-    }
-}
-
-/// <summary>
-/// Grupo de tributos IBS/CBS (`TCRTCInfoTributosIBSCBS`).
-/// </summary>
-[XmlType("TCRTCInfoTributosIBSCBS", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
-public class TCRTCInfoTributosIBSCBS : NFSeNacionalBase
-{
+    private string? _CST;
+    private string? _cClassTrib;
     private TCRTCInfoTributosSitClas? _gIBSCBS;
 
     [XmlElement("gIBSCBS")]
@@ -232,5 +204,22 @@ public class TCRTCInfoTributosIBSCBS : NFSeNacionalBase
     {
         get => _gIBSCBS;
         set { _gIBSCBS = value; OnPropertyChanged(); }
+    }
+
+
+    /// <summary>Código de Situação Tributária do IBS e da CBS.</summary>
+    [XmlElement("CST")]
+    public string? CST
+    {
+        get => _CST;
+        set { _CST = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>Código de Classificação Tributária do IBS e da CBS.</summary>
+    [XmlElement("cClassTrib")]
+    public string? cClassTrib
+    {
+        get => _cClassTrib;
+        set { _cClassTrib = value; OnPropertyChanged(); }
     }
 }

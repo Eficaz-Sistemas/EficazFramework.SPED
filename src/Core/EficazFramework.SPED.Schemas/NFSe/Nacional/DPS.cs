@@ -12,7 +12,7 @@ public class DeclaracaoPrestacaoServico : NFSeNacionalBase, IXmlSpedDocument
 {
     private InformacoesDps? _infDPS;
     private XmlElement? _signature;
-    private string? _versao;
+    private string? _versao = "1.02";
 
     /// <summary>
     /// Informações da DPS.
@@ -48,6 +48,19 @@ public class DeclaracaoPrestacaoServico : NFSeNacionalBase, IXmlSpedDocument
     public DateTime? DataEmissao => InfDPS?.DataHoraEmissao?.DateTime;
     public string Chave => InfDPS?.Id ?? string.Empty;
 
+    /// <summary>
+    /// Quando <c>true</c> (padrão), <see cref="Serialize"/> ajusta o XML não assinado ao XSD 1.02 (ordem, decimais, opcionais vazios).
+    /// </summary>
+    [XmlIgnore]
+    public bool NormalizarAoSerializar { get; set; } = true;
+
+    /// <summary>
+    /// Versão do leiaute do XML lido quando anterior à 1.02 ("1.00"/"1.01"); <c>null</c> se já estava na 1.02 ou se o objeto foi criado em código.
+    /// Documentos 1.01 são convertidos para a forma 1.02 na leitura e, ao serem serializados, saem como 1.02.
+    /// </summary>
+    [XmlIgnore]
+    public string? VersaoOriginal { get; private set; }
+
     private static XmlSerializer sSerializer = null!;
     private static XmlSerializer Serializer
     {
@@ -71,7 +84,7 @@ public class DeclaracaoPrestacaoServico : NFSeNacionalBase, IXmlSpedDocument
             Serializer.Serialize(memoryStream, this);
             memoryStream.Seek(0L, System.IO.SeekOrigin.Begin);
             streamReader = new System.IO.StreamReader(memoryStream);
-            return streamReader.ReadToEnd();
+            return NFSeNacionalXml.Normalizar(streamReader.ReadToEnd(), NormalizarAoSerializar, Signature is not null);
         }
         finally
         {
@@ -104,19 +117,16 @@ public class DeclaracaoPrestacaoServico : NFSeNacionalBase, IXmlSpedDocument
 
     public static DeclaracaoPrestacaoServico Deserialize(string xml)
     {
-        System.IO.StringReader stringReader = null!;
-        try
-        {
-            stringReader = new System.IO.StringReader(xml);
-            return (DeclaracaoPrestacaoServico)Serializer.Deserialize(System.Xml.XmlReader.Create(stringReader));
-        }
-        finally
-        {
-            stringReader?.Dispose();
-        }
+        // Leiautes 1.00/1.01 são aceitos somente para leitura: convertidos para a forma 1.02 antes de desserializar.
+        xml = NFSeV101Upgrader.Upgrade(xml, out var versaoOriginal);
+        using var stringReader = new System.IO.StringReader(xml);
+        using var xmlReader = System.Xml.XmlReader.Create(stringReader);
+        var obj = (DeclaracaoPrestacaoServico)Serializer.Deserialize(xmlReader)!;
+        obj.VersaoOriginal = versaoOriginal;
+        return obj;
     }
 
-    public static DeclaracaoPrestacaoServico Deserialize(System.IO.Stream s) => (DeclaracaoPrestacaoServico)Serializer.Deserialize(s);
+    public static DeclaracaoPrestacaoServico Deserialize(System.IO.Stream s) => Deserialize(NFSeNacionalXml.Read(s, closeStream: false));
 
     /// <summary>Grava o XML da DPS no stream informado (o stream é fechado ao final, como nos demais documentos).</summary>
     public virtual void SaveTo(System.IO.Stream target) => NFSeNacionalXml.SaveTo(target, Serialize());
@@ -136,6 +146,9 @@ public class DeclaracaoPrestacaoServico : NFSeNacionalBase, IXmlSpedDocument
 [XmlType("TCInfDPS", Namespace = "http://www.sped.fazenda.gov.br/nfse")]
 public class InformacoesDps : NFSeNacionalBase
 {
+    private string? _finNFSe;
+    private string? _indDest;
+    private TCRTCInfoDest? _dest;
     private Ambiente _tpAmb;
     private DateTimeOffset? _dhEmi;
     private string? _verAplic;
@@ -335,6 +348,31 @@ public class InformacoesDps : NFSeNacionalBase
     {
         get => _id;
         set { _id = value; OnPropertyChanged(); }
+    }
+
+
+    /// <summary>Indicador da finalidade da emissão de NFS-e (v1.02: movido do grupo IBSCBS para infDPS).</summary>
+    [XmlElement("finNFSe")]
+    public string? finNFSe
+    {
+        get => _finNFSe;
+        set { _finNFSe = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>Indicador a respeito do destinatário dos serviços (v1.02: movido do grupo IBSCBS para infDPS).</summary>
+    [XmlElement("indDest")]
+    public string? indDest
+    {
+        get => _indDest;
+        set { _indDest = value; OnPropertyChanged(); }
+    }
+
+    /// <summary>Informações do destinatário (v1.02: movido do grupo IBSCBS para infDPS).</summary>
+    [XmlElement("dest")]
+    public TCRTCInfoDest? dest
+    {
+        get => _dest;
+        set { _dest = value; OnPropertyChanged(); }
     }
 }
 
