@@ -67,17 +67,20 @@ public record RetornoConsultaEventos : RespostaBaseNfseNacional
 }
 
 /// <summary>
-/// Montagem do pedido de registro de evento (<see cref="PedidoRegistroEvento"/>, leiaute v1.01) e leitura das respostas da API.
+/// Montagem do pedido de registro de evento (<see cref="PedidoRegistroEvento"/>, leiaute v1.02) e leitura das respostas da API.
 /// </summary>
 public static class EventosNfseNacional
 {
+    /// <summary>Chave de acesso da NFS-e (TSChaveNFSe, leiaute 1.02): 50 caracteres, com CNPJ alfanumérico.</summary>
+    public static readonly System.Text.RegularExpressions.Regex ChaveNfse = new("^[0-9]{9}[0-9A-Z]{14}[0-9]{22}[0-9A-Z]{4}[0-9]$", System.Text.RegularExpressions.RegexOptions.Compiled | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
     /// <summary>Versão do leiaute do pedido.</summary>
-    public const string Versao = "1.01";
+    public const string Versao = "1.02";
 
     /// <summary>
     /// Monta o pedido de cancelamento (e101101), ainda sem assinatura.
     /// </summary>
-    /// <param name="chaveAcesso">Chave de acesso da NFS-e (50 dígitos).</param>
+    /// <param name="chaveAcesso">Chave de acesso da NFS-e (50 caracteres: dígitos e letras maiúsculas no CNPJ alfanumérico).</param>
     /// <param name="cnpjCpfAutor">CNPJ (14) ou CPF (11) do autor do pedido (o emitente).</param>
     /// <param name="motivo">Código da justificativa.</param>
     /// <param name="descricaoMotivo">Descrição do motivo (15 a 255 caracteres).</param>
@@ -125,13 +128,13 @@ public static class EventosNfseNacional
     {
         ArgumentNullException.ThrowIfNull(detalheEvento);
 
-        var chave = SomenteDigitos(chaveAcesso);
-        if (chave.Length != 50)
-            throw new ArgumentException("A chave de acesso da NFS-e deve ter 50 dígitos.", nameof(chaveAcesso));
+        var chave = SomenteAlfanumericos(chaveAcesso);
+        if (!ChaveNfse.IsMatch(chave))
+            throw new ArgumentException("A chave de acesso da NFS-e deve ter 50 caracteres (formato TSChaveNFSe).", nameof(chaveAcesso));
 
-        var autor = SomenteDigitos(cnpjCpfAutor);
+        var autor = SomenteAlfanumericos(cnpjCpfAutor);
         if (autor.Length is not (11 or 14))
-            throw new ArgumentException("Informe o CNPJ (14 dígitos) ou o CPF (11 dígitos) do autor do evento.", nameof(cnpjCpfAutor));
+            throw new ArgumentException("Informe o CNPJ (14 caracteres) ou o CPF (11 dígitos) do autor do evento.", nameof(cnpjCpfAutor));
 
         var versao = (versaoAplicativo ?? string.Empty).Trim();
         if (versao.Length is < 1 or > 20)
@@ -253,6 +256,6 @@ public static class EventosNfseNacional
     private static DateTimeOffset SemFracaoDeSegundo(DateTimeOffset valor) =>
         new(valor.Year, valor.Month, valor.Day, valor.Hour, valor.Minute, valor.Second, valor.Offset);
 
-    private static string SomenteDigitos(string? valor) =>
-        new((valor ?? string.Empty).Where(char.IsDigit).ToArray());
+    private static string SomenteAlfanumericos(string? valor) =>
+        new((valor ?? string.Empty).Where(char.IsAsciiLetterOrDigit).Select(char.ToUpperInvariant).ToArray());
 }

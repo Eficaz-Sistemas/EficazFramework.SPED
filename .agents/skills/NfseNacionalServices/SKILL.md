@@ -29,7 +29,9 @@ A documentação detalhada dos endpoints, payloads e contratos de resposta está
 | `POST` | `/nfse/{chaveAcesso}/eventos` | Registra evento (ex.: cancelamento e101101). Corpo: `{ "pedidoRegistroEventoXmlGZipB64" }` | Sim (ICP-Brasil) |
 | `GET` | `/nfse/{chaveAcesso}/eventos[/{tipoEvento}[/{numSeqEvento}]]` | Consulta os eventos da NFS-e | Sim (ICP-Brasil) |
 
-Eventos (leiaute `pedRegEvento`/`evento` v1.01, XSDs em `src/Tests/EficazFramework.Tests/Resources/Schemas/NFSe/Nacional`):
+Leiaute **1.02** (NT 009, Sefin Nacional/ADN `/v2/`). XSDs oficiais embutidos em `EficazFramework.SPED.Schemas/XSD/NFSe/PL_v1.02` (ver README) e validados por `XmlValidator.Create().ForDps()/ForNfse()/ForPedidoRegistroEvento()/ForEventoNfse()/ForCnc()`; `Service` valida a DPS e o pedido de evento no XSD antes de assinar/enviar (`ValidarXsdAntesDoEnvio`). O leiaute 1.00/1.01 é aceito **somente na leitura** (`NFSeV101Upgrader` converte para a forma 1.02; `VersaoOriginal` indica a versão lida); toda escrita/emissão é 1.02. `Serialize()` normaliza ao XSD (ordem, decimais, opcionais vazios) exceto documentos assinados (`NormalizarAoSerializar`). Chaves/Ids aceitam CNPJ alfanumérico (`TSChaveNFSe`).
+
+Eventos (leiaute `pedRegEvento`/`evento` v1.02):
 - Schemas (`EficazFramework.SPED.Schemas/NFSe/Nacional/eventos.cs`, padrão `IXmlSpedDocument` como `NFSe`/`DPS`): `PedidoRegistroEvento` (raiz `pedRegEvento`, `XmlDocumentType.NFS_e_Nacional_PedidoEvento`) e `EventoNfse` (raiz `evento`, `NFS_e_Nacional_Evento`), com `Serialize`/`Deserialize`/`LoadFromAsync`, reconhecidos por `Operations.OpenAsync` (namespace da NFS-e); grupos `TE*` como subclasses de `DetalheEventoNfse`; enums `TipoEventoNfse`, `MotivoCancelamentoNfse`, `AmbienteGeradorEvento`.
 - Serviço (`Services/NFSe/Nacional/Eventos.cs`): `EventosNfseNacional.MontarPedido`/`MontarPedidoCancelamento` (devolvem `PedidoRegistroEvento`), `LerEvento`, leitura tolerante do JSON.
 - `Id` do `infPedReg`: `PRE` + chave (50) + código do evento (6) — `TSIdPedRegEvt`; `Id` do `infEvento`: `EVT` + chave + código + nº sequencial (3).
@@ -121,8 +123,8 @@ O arquivo [Classes.cs](../../../src/Core/EficazFramework.SPED/Services/NFSe/Naci
    - O serviço é `IDisposable`: uma instância por certificado, descartada ao final.
 
 2. **Endpoints Base:**
-   - Produção: `https://sefin.nfse.gov.br/SefinNacional/` (a API fica em `/SefinNacional/`; a raiz responde 404)
-   - Homologação: `https://sefin.producaorestrita.nfse.gov.br/SefinNacional/`
+   - Produção (1.02): `https://sefin.nfse.gov.br/v2/` (ADN: `https://adn.nfse.gov.br/v2/`); constantes em `NfseNacionalService.Enderecos` (1.01 `/SefinNacional/` só para consulta de notas antigas)
+   - Homologação (Produção Restrita, só 1.02; página "APIs - Prod. Restrita e Produção" do portal): `https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/` (ADN: `https://adn.producaorestrita.nfse.gov.br/`)
 
 3. **Serialização e Naming Policy:**
    - JSON com `camelCase` (`JsonNamingPolicy.CamelCase`).

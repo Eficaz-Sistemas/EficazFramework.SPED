@@ -10,7 +10,7 @@ internal static class NFSe
     {
         return new()
         {
-            versao = "1.00",
+            versao = "1.02",
             InfDPS = new()
             {
                 Id = "DPS351620021060802500012649999000000000000113",
