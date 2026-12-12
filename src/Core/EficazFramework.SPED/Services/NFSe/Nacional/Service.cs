@@ -192,9 +192,9 @@ public partial class NfseNacionalService : RestServiceBase
     }
 
     /// <summary>
-    /// Consulta uma NFS-e autorizada no ADN pela Chave de Acesso de 50 dígitos (GET contribuintes/nfse/{chaveAcesso}/eventos).
+    /// Consulta uma NFS-e pela Chave de Acesso de 50 posições na Sefin Nacional (GET /nfse/{chaveAcesso}).
     /// </summary>
-    public virtual async Task<RetornoConsultaDfe> ConsultarNfsePorChaveAsync(
+    public virtual async Task<RetornoConsultaNfse> ConsultarNfsePorChaveAsync(
         string chaveAcesso,
         Schemas.NFSe.Nacional.Ambiente ambiente = Schemas.NFSe.Nacional.Ambiente.Homologacao,
         CancellationToken ct = default)
@@ -202,21 +202,21 @@ public partial class NfseNacionalService : RestServiceBase
         if (string.IsNullOrWhiteSpace(chaveAcesso))
             throw new ArgumentNullException(nameof(chaveAcesso), "A chave de acesso deve ser informada.");
 
-        using var response = await EnviarAsync(HttpMethod.Get, Endereco(ambiente, $"contribuintes/nfse/{chaveAcesso}/eventos"), null, ct);
+        using var response = await EnviarAsync(HttpMethod.Get, Endereco(ambiente, $"nfse/{chaveAcesso}"), null, ct);
         var responseJson = await response.Content.ReadAsStringAsync(ct);
 
-        RetornoConsultaDfe retorno;
+        RetornoConsultaNfse retorno;
         try
         {
-            retorno = JsonSerializer.Deserialize<RetornoConsultaDfe>(responseJson, JsonOptions) ?? new RetornoConsultaDfe();
+            retorno = JsonSerializer.Deserialize<RetornoConsultaNfse>(responseJson, JsonOptions) ?? new RetornoConsultaNfse();
         }
         catch (JsonException)
         {
-            retorno = new RetornoConsultaDfe
+            retorno = new RetornoConsultaNfse
             {
                 TipoAmbiente = ambiente,
                 DataHoraProcessamento = DateTime.UtcNow,
-                Erros = [new MensagemProcessamento(response.StatusCode.ToString(), response.ReasonPhrase ?? "Erro HTTP", responseJson)]
+                Erro = new MensagemProcessamento(response.StatusCode.ToString(), response.ReasonPhrase ?? "Erro HTTP", responseJson)
             };
         }
 
