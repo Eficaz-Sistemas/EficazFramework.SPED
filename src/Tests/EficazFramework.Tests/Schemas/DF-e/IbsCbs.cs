@@ -93,8 +93,8 @@ internal class IbsCbs
         Console.WriteLine($"🛍️ Valor Serviço = {doc.InfNFSe.DPS.InfDPS.Valores.ValoresPrestacao.ValorServico}");
         if (doc.InfNFSe.DPS.InfDPS.IBSCBS != null)
         {
-            Console.WriteLine($"🛍️ CST: {doc.InfNFSe.DPS.InfDPS.IBSCBS?.valores?.trib?.gIBSCBS?.CST}");
-            Console.WriteLine($"🛍️ cClassTrib: {doc.InfNFSe.DPS.InfDPS.IBSCBS?.valores?.trib?.gIBSCBS?.cClassTrib}");
+            Console.WriteLine($"🛍️ CST: {doc.InfNFSe.DPS.InfDPS.IBSCBS?.valores?.trib?.CST}");
+            Console.WriteLine($"🛍️ cClassTrib: {doc.InfNFSe.DPS.InfDPS.IBSCBS?.valores?.trib?.cClassTrib}");
             Console.WriteLine($"🛍️ BC IBS/CBS: {doc.InfNFSe.IBSCBS?.valores?.vBC}");
             Console.WriteLine($"🛍️ IBS Mun %: {doc.InfNFSe.IBSCBS?.valores?.mun?.pIBSMun}");
             Console.WriteLine($"🛍️ IBS Mun: {doc.InfNFSe.IBSCBS?.totCIBS?.gIBS?.gIBSMunTot?.vIBSMun}");

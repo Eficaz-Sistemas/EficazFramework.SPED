@@ -33,12 +33,32 @@ public static class NFeSchemaPackages
 }
 
 /// <summary>
+/// Pacotes de schemas oficiais da NFe-ABI (Alienação de Bens Imóveis) embutidos no assembly (<c>XSD/NFeABI/&lt;pacote&gt;/...</c>).
+/// </summary>
+public static class NFeABISchemaPackages
+{
+    /// <summary>Pacote completo PL NFeABI 1.00 v1.07 (NT 2026.001): leiaute, consultas, eventos e retornos.</summary>
+    public const string Leiaute = "PL_NFeABI_1.00_v1.07";
+}
+
+
+/// <summary>
+/// Pacotes de schemas oficiais da NFS-e Nacional embutidos no assembly (<c>XSD/NFSe/&lt;pacote&gt;/...</c>).
+/// </summary>
+public static class NFSeSchemaPackages
+{
+    /// <summary>Leiaute NFS-e Nacional 1.02 (NT 009 SE/CGNFS-e): DPS, NFSe, pedRegEvento, evento e CNC.</summary>
+    public const string Leiaute = "PL_v1.02";
+}
+/// <summary>
 /// Carrega, compila e mantém em cache os <see cref="XmlSchemaSet"/> a partir dos XSDs embutidos.
 /// </summary>
 internal static partial class XmlSchemaCatalog
 {
     private const string Scheme = "embedded";
-    private const string Root = "XSD/NFe/";
+    internal const string Root = "XSD/NFe/";
+    internal const string RootNfse = "XSD/NFSe/";
+    internal const string RootAbi = "XSD/NFeABI/";
 
     private static readonly Assembly Asm = typeof(XmlSchemaCatalog).Assembly;
     private static readonly EmbeddedResolver Resolver = new();
@@ -48,8 +68,8 @@ internal static partial class XmlSchemaCatalog
     /// <summary>
     /// Conjunto compilado com os arquivos informados do pacote (e, opcionalmente, um XSD adicional em texto).
     /// </summary>
-    public static XmlSchemaSet Get(string key, string package, string[] files, string? extraXsd = null) =>
-        Cache.GetOrAdd(key, _ => new Lazy<XmlSchemaSet>(() => Build(package, files, extraXsd))).Value;
+    public static XmlSchemaSet Get(string key, string package, string[] files, string? extraXsd = null, string root = Root) =>
+        Cache.GetOrAdd(key, _ => new Lazy<XmlSchemaSet>(() => Build(root, package, files, extraXsd))).Value;
 
     /// <summary>
     /// Conjunto de schemas do detEvento de um evento (ex.: <c>110111</c>), ou <c>null</c> se não houver XSD embutido.
@@ -64,27 +84,54 @@ internal static partial class XmlSchemaCatalog
         return Get($"evt:{package}/{file}", package, [file]);
     }
 
-    private static XmlSchemaSet Build(string package, string[] files, string? extraXsd)
+    private static XmlSchemaSet Build(string root, string package, string[] files, string? extraXsd)
     {
         var set = new XmlSchemaSet { XmlResolver = Resolver };
         var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
         foreach (var file in files)
         {
-            var uri = $"{Scheme}:///{Root}{package}/{file}";
-            using var stream = Open($"{Root}{package}/{file}");
+            var uri = $"{Scheme}:///{root}{package}/{file}";
+            using var stream = Open($"{root}{package}/{file}");
             using var reader = XmlReader.Create(stream, settings, uri);
             set.Add(null, reader);
         }
 
         if (extraXsd is not null)
         {
-            using var reader = XmlReader.Create(new StringReader(extraXsd), settings, $"{Scheme}:///{Root}{package}/_extra.xsd");
+            using var reader = XmlReader.Create(new StringReader(extraXsd), settings, $"{Scheme}:///{root}{package}/_extra.xsd");
             set.Add(null, reader);
         }
 
         set.Compile();
         return set;
     }
+
+    // tpEvento da NFe-ABI -> XSD do detEvento (NT 2026.001)
+    private static readonly Dictionary<string, string> DetalhesEventoAbi = new()
+    {
+        ["110111"] = "evCancNFeABI_v1.00.xsd",
+        ["112310"] = "evPagParcelaNFeABI_v1.00.xsd",
+        ["112320"] = "evDesfazimAlienacNFeABI_v1.00.xsd",
+        ["211310"] = "evApropCredIndNFeABI_v1.00.xsd",
+    };
+
+    /// <summary>Nome do elemento filho de detEvento esperado para o tpEvento da NFe-ABI (ex.: <c>evCancNFeABI</c>), ou <c>null</c>.</summary>
+    public static string? GetElementoDetalheEventoAbi(string tpEvento) =>
+        DetalhesEventoAbi.TryGetValue(tpEvento, out var file) ? ElementosEventoAbi[file] : null;
+
+    private static readonly Dictionary<string, string> ElementosEventoAbi = new()
+    {
+        ["evCancNFeABI_v1.00.xsd"] = "evCancNFeABI",
+        ["evPagParcelaNFeABI_v1.00.xsd"] = "evPagParcelaNFeABI",
+        ["evDesfazimAlienacNFeABI_v1.00.xsd"] = "evDesfazimAlienac",
+        ["evApropCredIndNFeABI_v1.00.xsd"] = "evApropCredIndNFeABI",
+    };
+
+    /// <summary>Conjunto de schemas do detEvento de um evento da NFe-ABI, ou <c>null</c> se o tpEvento não existir.</summary>
+    public static XmlSchemaSet? GetDetalheEventoAbi(string tpEvento) =>
+        DetalhesEventoAbi.TryGetValue(tpEvento, out var file)
+            ? Get($"evtabi:{file}", NFeABISchemaPackages.Leiaute, [file], root: RootAbi)
+            : null;
 
     private static Stream Open(string resource) =>
         Asm.GetManifestResourceStream(resource)

@@ -155,8 +155,8 @@ public class NFSeNacional : BaseXmlTest<Nacional.NFSe>
                 Console.WriteLine($"🛍️ Valor Serviço = {nfse.InfNFSe.DPS.InfDPS.Valores.ValoresPrestacao.ValorServico}");
                 if (nfse.InfNFSe.DPS.InfDPS.IBSCBS != null)
                 {
-                    Console.WriteLine($"🛍️ CST: {nfse.InfNFSe.DPS.InfDPS.IBSCBS?.valores?.trib?.gIBSCBS?.CST}");
-                    Console.WriteLine($"🛍️ cClassTrib: {nfse.InfNFSe.DPS.InfDPS.IBSCBS?.valores?.trib?.gIBSCBS?.cClassTrib}");
+                    Console.WriteLine($"🛍️ CST: {nfse.InfNFSe.DPS.InfDPS.IBSCBS?.valores?.trib?.CST}");
+                    Console.WriteLine($"🛍️ cClassTrib: {nfse.InfNFSe.DPS.InfDPS.IBSCBS?.valores?.trib?.cClassTrib}");
                     Console.WriteLine($"🛍️ BC IBS/CBS: {nfse.InfNFSe.IBSCBS?.valores?.vBC}");
                     Console.WriteLine($"🛍️ IBS Mun %: {nfse.InfNFSe.IBSCBS?.valores?.mun?.pIBSMun}");
                     Console.WriteLine($"🛍️ IBS Mun: {nfse.InfNFSe.IBSCBS?.totCIBS?.gIBS?.gIBSMunTot?.vIBSMun}");
