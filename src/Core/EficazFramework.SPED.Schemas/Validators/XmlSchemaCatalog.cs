@@ -32,13 +32,23 @@ public static class NFeSchemaPackages
     public const string ConsultaGtin = "ConsultaGTIN_v1.00";
 }
 
+
+/// <summary>
+/// Pacotes de schemas oficiais da NFS-e Nacional embutidos no assembly (<c>XSD/NFSe/&lt;pacote&gt;/...</c>).
+/// </summary>
+public static class NFSeSchemaPackages
+{
+    /// <summary>Leiaute NFS-e Nacional 1.02 (NT 009 SE/CGNFS-e): DPS, NFSe, pedRegEvento, evento e CNC.</summary>
+    public const string Leiaute = "PL_v1.02";
+}
 /// <summary>
 /// Carrega, compila e mantém em cache os <see cref="XmlSchemaSet"/> a partir dos XSDs embutidos.
 /// </summary>
 internal static partial class XmlSchemaCatalog
 {
     private const string Scheme = "embedded";
-    private const string Root = "XSD/NFe/";
+    internal const string Root = "XSD/NFe/";
+    internal const string RootNfse = "XSD/NFSe/";
 
     private static readonly Assembly Asm = typeof(XmlSchemaCatalog).Assembly;
     private static readonly EmbeddedResolver Resolver = new();
@@ -48,8 +58,8 @@ internal static partial class XmlSchemaCatalog
     /// <summary>
     /// Conjunto compilado com os arquivos informados do pacote (e, opcionalmente, um XSD adicional em texto).
     /// </summary>
-    public static XmlSchemaSet Get(string key, string package, string[] files, string? extraXsd = null) =>
-        Cache.GetOrAdd(key, _ => new Lazy<XmlSchemaSet>(() => Build(package, files, extraXsd))).Value;
+    public static XmlSchemaSet Get(string key, string package, string[] files, string? extraXsd = null, string root = Root) =>
+        Cache.GetOrAdd(key, _ => new Lazy<XmlSchemaSet>(() => Build(root, package, files, extraXsd))).Value;
 
     /// <summary>
     /// Conjunto de schemas do detEvento de um evento (ex.: <c>110111</c>), ou <c>null</c> se não houver XSD embutido.
@@ -64,21 +74,21 @@ internal static partial class XmlSchemaCatalog
         return Get($"evt:{package}/{file}", package, [file]);
     }
 
-    private static XmlSchemaSet Build(string package, string[] files, string? extraXsd)
+    private static XmlSchemaSet Build(string root, string package, string[] files, string? extraXsd)
     {
         var set = new XmlSchemaSet { XmlResolver = Resolver };
         var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
         foreach (var file in files)
         {
-            var uri = $"{Scheme}:///{Root}{package}/{file}";
-            using var stream = Open($"{Root}{package}/{file}");
+            var uri = $"{Scheme}:///{root}{package}/{file}";
+            using var stream = Open($"{root}{package}/{file}");
             using var reader = XmlReader.Create(stream, settings, uri);
             set.Add(null, reader);
         }
 
         if (extraXsd is not null)
         {
-            using var reader = XmlReader.Create(new StringReader(extraXsd), settings, $"{Scheme}:///{Root}{package}/_extra.xsd");
+            using var reader = XmlReader.Create(new StringReader(extraXsd), settings, $"{Scheme}:///{root}{package}/_extra.xsd");
             set.Add(null, reader);
         }
 

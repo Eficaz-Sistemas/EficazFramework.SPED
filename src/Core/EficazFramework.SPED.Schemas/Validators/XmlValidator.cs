@@ -111,13 +111,46 @@ public sealed class XmlValidator
         return this;
     }
 
+
+    #region NFS-e Nacional (leiaute 1.02)
+
+    /// <summary>NFS-e Nacional 1.02: elemento <c>NFSe</c> (NFS-e gerada pela Sefin/ADN).</summary>
+    public XmlValidator ForNfse() => NfseNacional();
+
+    /// <summary>NFS-e Nacional 1.02: elemento <c>DPS</c> (Declaração de Prestação de Serviços).</summary>
+    public XmlValidator ForDps() => NfseNacional();
+
+    /// <summary>NFS-e Nacional 1.02: elemento <c>pedRegEvento</c> (pedido de registro de evento).</summary>
+    public XmlValidator ForPedidoRegistroEvento() => NfseNacional();
+
+    /// <summary>NFS-e Nacional 1.02: elemento <c>evento</c> (evento registrado).</summary>
+    public XmlValidator ForEventoNfse() => NfseNacional();
+
+    /// <summary>NFS-e Nacional: Cadastro Nacional de Contribuintes (<c>CNC</c>).</summary>
+    public XmlValidator ForCnc()
+    {
+        _schemas = XmlSchemaCatalog.Get("nfse-cnc", NFSeSchemaPackages.Leiaute, ["CNC_v1.00.xsd"], null, XmlSchemaCatalog.RootNfse);
+        _validateEventDetails = false;
+        return this;
+    }
+
+    // DPS, NFSe, pedRegEvento e evento compartilham namespace e tipos: um único conjunto compilado atende a todos.
+    private XmlValidator NfseNacional()
+    {
+        _schemas = XmlSchemaCatalog.Get("nfse", NFSeSchemaPackages.Leiaute,
+            ["DPS_v1.02.xsd", "NFSe_v1.02.xsd", "pedRegEvento_v1.02.xsd", "evento_v1.02.xsd"], null, XmlSchemaCatalog.RootNfse);
+        _validateEventDetails = false;
+        return this;
+    }
+
+    #endregion
     #endregion
 
     #region Opções
 
     /// <summary>
     /// Aceita documentos ainda sem assinatura (rascunho antes de assinar): insere uma assinatura fictícia
-    /// estruturalmente válida em <c>NFe</c>, <c>evento</c> e <c>inutNFe</c> que não tenham <c>Signature</c>.
+    /// estruturalmente válida em <c>NFe</c>, <c>evento</c>, <c>inutNFe</c>, <c>NFSe</c>, <c>DPS</c> e <c>pedRegEvento</c> que não tenham <c>Signature</c>.
     /// </summary>
     public XmlValidator AllowUnsigned(bool allow = true)
     {
@@ -321,6 +354,9 @@ public sealed class XmlValidator
         ["infNFe"] = "NFe",
         ["infEvento"] = "evento",
         ["infInut"] = "inutNFe",
+        ["infNFSe"] = "NFSe",
+        ["infDPS"] = "DPS",
+        ["infPedReg"] = "pedRegEvento",
     };
 
     private static void InserirAssinaturasFicticias(XDocument doc)
