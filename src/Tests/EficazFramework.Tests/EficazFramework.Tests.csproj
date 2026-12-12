@@ -24,7 +24,7 @@
     <None Remove="Resources\Samples\IbsCbs\014.xml" />
   </ItemGroup>
 
-    </Content>
+  <ItemGroup>
     <Content Include="Resources\Samples\IbsCbs\014.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
