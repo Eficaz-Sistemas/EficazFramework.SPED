@@ -124,7 +124,7 @@ O arquivo [Classes.cs](../../../src/Core/EficazFramework.SPED/Services/NFSe/Naci
 
 2. **Endpoints Base:**
    - Produção (1.02): `https://sefin.nfse.gov.br/v2/` (ADN: `https://adn.nfse.gov.br/v2/`); constantes em `NfseNacionalService.Enderecos` (1.01 `/SefinNacional/` só para consulta de notas antigas)
-   - Homologação (1.02, **a confirmar** na documentação da Produção Restrita): `https://sefin.producaorestrita.nfse.gov.br/v2/` (ADN: `https://adn.producaorestrita.nfse.gov.br/v2/`)
+   - Homologação (Produção Restrita, só 1.02; página "APIs - Prod. Restrita e Produção" do portal): `https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/` (ADN: `https://adn.producaorestrita.nfse.gov.br/`)
 
 3. **Serialização e Naming Policy:**
    - JSON com `camelCase` (`JsonNamingPolicy.CamelCase`).

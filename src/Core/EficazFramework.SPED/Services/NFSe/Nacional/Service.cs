@@ -38,16 +38,16 @@ public partial class NfseNacionalService : RestServiceBase
         public const string SefinProducao = "https://sefin.nfse.gov.br/v2/";
         /// <summary>ADN 1.02 - Produção.</summary>
         public const string AdnProducao = "https://adn.nfse.gov.br/v2/";
-        /// <summary>Sefin Nacional 1.02 - Homologação (Produção Restrita). Confirmar na documentação da Produção Restrita.</summary>
-        public const string SefinHomologacao = "https://sefin.producaorestrita.nfse.gov.br/v2/";
-        /// <summary>ADN 1.02 - Homologação (Produção Restrita). Confirmar na documentação da Produção Restrita.</summary>
-        public const string AdnHomologacao = "https://adn.producaorestrita.nfse.gov.br/v2/";
+        /// <summary>Sefin Nacional 1.02 - Homologação (Produção Restrita). A Produção Restrita opera somente o leiaute 1.02 (sem prefixo /v2/).</summary>
+        public const string SefinHomologacao = "https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/";
+        /// <summary>ADN 1.02 - Homologação (Produção Restrita). A Produção Restrita opera somente o leiaute 1.02 (sem prefixo /v2/).</summary>
+        public const string AdnHomologacao = "https://adn.producaorestrita.nfse.gov.br/";
 
         /// <summary>Sefin Nacional 1.01 - Produção (somente consulta; sem emissão).</summary>
         public const string SefinProducaoV101 = "https://sefin.nfse.gov.br/SefinNacional/";
         /// <summary>ADN 1.01 - Produção (somente consulta).</summary>
         public const string AdnProducaoV101 = "https://adn.nfse.gov.br/";
-        /// <summary>Sefin Nacional 1.01 - Homologação (somente consulta).</summary>
+        /// <summary>Sefin Nacional - endereço anterior da Homologação (somente consulta).</summary>
         public const string SefinHomologacaoV101 = "https://sefin.producaorestrita.nfse.gov.br/SefinNacional/";
         /// <summary>ADN 1.01 - Homologação (somente consulta).</summary>
         public const string AdnHomologacaoV101 = "https://adn.producaorestrita.nfse.gov.br/";

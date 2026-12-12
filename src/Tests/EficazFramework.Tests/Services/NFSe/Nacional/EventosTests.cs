@@ -108,7 +108,7 @@ public class EventosTests : BaseNFseTests
         var retorno = await service.CancelarNfseAsync(Chave, MotivoCancelamentoNfse.ErroNaEmissao, Motivo,
             Schemas.NFSe.Nacional.Ambiente.Homologacao, CnpjAutor);
 
-        handler.Url.Should().Be($"https://sefin.producaorestrita.nfse.gov.br/v2/nfse/{Chave}/eventos");
+        handler.Url.Should().Be($"https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/nfse/{Chave}/eventos");
         handler.Metodo.Should().Be(HttpMethod.Post);
 
         using var corpo = JsonDocument.Parse(handler.Corpo!);
