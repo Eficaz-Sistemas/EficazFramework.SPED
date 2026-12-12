@@ -7,6 +7,9 @@ public static partial class Operations
     /// <summary>Namespace dos leiautes da NFS-e Nacional (DPS, NFSe, pedRegEvento, evento).</summary>
     private const string NamespaceNFSeNacional = "http://www.sped.fazenda.gov.br/nfse";
 
+    /// <summary>Namespace dos leiautes da NFe-ABI.</summary>
+    private const string NamespaceNFeABI = "http://www.portalfiscal.inf.br/nfeabi";
+
     /// <summary>
     /// Efetua a leitura e parsing de um documento <see cref="IXmlSpedDocument"/>
     /// </summary>
@@ -53,6 +56,9 @@ public static partial class Operations
         {
             IXmlSpedDocument? resultobj = (xdoc.Root?.Name.LocalName ?? "") switch
             {
+                "NFeABI" when xdoc.Root?.Name.NamespaceName == NamespaceNFeABI => await Schemas.NFeABI.NFeABI.LoadFromAsync(fixedstream, false),
+                "nfeabiProc" when xdoc.Root?.Name.NamespaceName == NamespaceNFeABI => await Schemas.NFeABI.ProcessoNFeABI.LoadFromAsync(fixedstream, false),
+                "procEventoNFeABI" when xdoc.Root?.Name.NamespaceName == NamespaceNFeABI => await Schemas.NFeABI.ProcessoEventoNFeABI.LoadFromAsync(fixedstream, false),
                 "procNFe" => await Schemas.NFe.ProcessoNFeBase.LoadFromAsync(fixedstream, false),
                 "nfeProc" => await Schemas.NFe.ProcessoNFe.LoadFromAsync(fixedstream, false),
                 "NFe" => await Schemas.NFe.NFe.LoadFromAsync(fixedstream, false),
