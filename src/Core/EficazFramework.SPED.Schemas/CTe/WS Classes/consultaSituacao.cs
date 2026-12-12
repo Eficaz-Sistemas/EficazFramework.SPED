@@ -864,7 +864,7 @@ public partial class TEventoInfEvento
     [XmlElement("dhEvento")]
     public string dhEventoXml
     {
-        get => dhEvento?.ToString("yyyy-MM-ddTHH:mm:sszzz");
+        get => DfeFormat.DataHoraComFuso(dhEvento);
         set => dhEvento = string.IsNullOrEmpty(value) ? null : DateTimeOffset.Parse(value).DateTime;
     }
 

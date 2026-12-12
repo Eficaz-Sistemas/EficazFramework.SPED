@@ -59,4 +59,22 @@ public static class DfeFormat
     /// </summary>
     public static string? DateTimeOffset(DateTimeOffset? value) =>
         value?.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture);
+
+    /// <summary>
+    /// Data e hora com fuso (TDateTimeUTC) a partir de um DateTime: <c>yyyy-MM-ddTHH:mm:sszzz</c>, sempre em cultura invariante.
+    /// Valores sem fuso (Kind Unspecified, p.ex. de seletor de data) são tratados como horário local; valores UTC são convertidos
+    /// para o horário local, de modo que o offset gravado corresponde sempre à hora escrita.
+    /// </summary>
+    public static string? DataHoraComFuso(DateTime? value)
+    {
+        if (value is not { } data)
+            return null;
+        data = data.Kind switch
+        {
+            DateTimeKind.Utc => data.ToLocalTime(),
+            DateTimeKind.Unspecified => DateTime.SpecifyKind(data, DateTimeKind.Local),
+            _ => data
+        };
+        return data.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture);
+    }
 }
