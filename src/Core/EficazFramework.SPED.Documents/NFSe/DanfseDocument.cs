@@ -187,7 +187,7 @@ public sealed class DanfseDocument : IDocument
                 Linha(col, 3,
                     Celula.Identificacao("EMITENTE DA NFS-e", DescricaoTipoEmitente(Dps?.TipoEmitente), destaque: true),
                     Celula.Identificacao("SITUAÇÃO DA NFS-e", Truncar(DescricaoSituacao(Info?.CodigoSituacao), 37)),
-                    Celula.Identificacao("FINALIDADE", Truncar(DescricaoFinalidade(IbsCbsDps?.finNFSe), 37)));
+                    Celula.Identificacao("FINALIDADE", Truncar(DescricaoFinalidade(Dps?.finNFSe), 37)));
             });
 
             row.RelativeItem(1).Padding(3).Column(qr =>
@@ -253,11 +253,11 @@ public sealed class DanfseDocument : IDocument
 
     private void ComposeDestinatario(IContainer c)
     {
-        var dest = IbsCbsDps?.dest;
+        var dest = Dps?.dest;
         var toma = Dps?.Tomador;
         if (dest == null)
         {
-            BlocoSuprimido(c, IbsCbsDps?.indDest == "0" || toma != null
+            BlocoSuprimido(c, Dps?.indDest == "0" || toma != null
                 ? "O DESTINATÁRIO É O PRÓPRIO TOMADOR/ADQUIRENTE DA OPERAÇÃO"
                 : "DESTINATÁRIO DA OPERAÇÃO NÃO IDENTIFICADO NA NFS-e");
             return;
@@ -375,7 +375,7 @@ public sealed class DanfseDocument : IDocument
         var regimeEspecial = Prest?.RegimeTributario?.RegimeEspecial;
 
         var calculoBm = valores?.vCalcBM ?? ParseDecimal(trib.BM?.vRedBCBM);
-        var deducoes = valores?.vCalcDR ?? ValoresDps?.vDedRed?.vDR;
+        var deducoes = valores?.vCalcAjusteBCISSQN ?? ValoresDps?.vAjusteBC?.vAjusteBCISSQN;
         var descontoIncond = ValoresDps?.vDescCondIncond?.vDescIncond;
 
         Bloco(c, col =>
@@ -446,7 +446,7 @@ public sealed class DanfseDocument : IDocument
     // =========================================================================
     private void ComposeTributacaoIbsCbs(IContainer c)
     {
-        var sitClas = IbsCbsDps?.valores?.trib?.gIBSCBS;
+        var sitClas = IbsCbsDps?.valores?.trib; // v1.02: CST e cClassTrib ficam em trib
         var valores = IbsCbsNfse?.valores;
         var tot = IbsCbsNfse?.totCIBS;
 
@@ -463,7 +463,7 @@ public sealed class DanfseDocument : IDocument
         if (IbsCbsNfse != null)
         {
             exclusoes = (ValoresDps?.vDescCondIncond?.vDescIncond ?? 0m)
-                + (valores?.vCalcReeRepRes ?? 0m)
+                + (valores?.vCalcAjusteBCIBSCBS ?? 0m)
                 + (Info?.Valores?.IssqnValor ?? 0m)
                 + (TribFed?.piscofins?.vPis ?? 0m)
                 + (TribFed?.piscofins?.vCofins ?? 0m);
@@ -827,7 +827,7 @@ public sealed class DanfseDocument : IDocument
     }
 
     // =========================================================================
-    // Descrições dos códigos (leiaute DPS/NFS-e v1.01)
+    // Descrições dos códigos (leiaute DPS/NFS-e v1.02)
     // =========================================================================
     private static string? DescricaoAmbienteGerador(AmbienteGerador? amb) => amb switch
     {

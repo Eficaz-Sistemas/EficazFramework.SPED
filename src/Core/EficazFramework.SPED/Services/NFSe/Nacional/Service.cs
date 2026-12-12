@@ -28,19 +28,45 @@ public partial class NfseNacionalService : RestServiceBase
     public NfseNacionalService(HttpMessageHandler handler) : base(handler) { }
 
     /// <summary>
+    /// Endereços da API da NFS-e Nacional por versão do leiaute. A Sefin Nacional/ADN operam em paralelo os leiautes
+    /// 1.01 (<c>/SefinNacional/</c>, <c>adn.nfse.gov.br</c>) e 1.02 (NT 009, <c>/v2/</c>). Emissão e registro de eventos
+    /// usam sempre a 1.02; os endereços 1.01 ficam apenas para consulta de documentos antigos.
+    /// </summary>
+    public static class Enderecos
+    {
+        /// <summary>Sefin Nacional 1.02 - Produção.</summary>
+        public const string SefinProducao = "https://sefin.nfse.gov.br/v2/";
+        /// <summary>ADN 1.02 - Produção.</summary>
+        public const string AdnProducao = "https://adn.nfse.gov.br/v2/";
+        /// <summary>Sefin Nacional 1.02 - Homologação (Produção Restrita). Confirmar na documentação da Produção Restrita.</summary>
+        public const string SefinHomologacao = "https://sefin.producaorestrita.nfse.gov.br/v2/";
+        /// <summary>ADN 1.02 - Homologação (Produção Restrita). Confirmar na documentação da Produção Restrita.</summary>
+        public const string AdnHomologacao = "https://adn.producaorestrita.nfse.gov.br/v2/";
+
+        /// <summary>Sefin Nacional 1.01 - Produção (somente consulta; sem emissão).</summary>
+        public const string SefinProducaoV101 = "https://sefin.nfse.gov.br/SefinNacional/";
+        /// <summary>ADN 1.01 - Produção (somente consulta).</summary>
+        public const string AdnProducaoV101 = "https://adn.nfse.gov.br/";
+        /// <summary>Sefin Nacional 1.01 - Homologação (somente consulta).</summary>
+        public const string SefinHomologacaoV101 = "https://sefin.producaorestrita.nfse.gov.br/SefinNacional/";
+        /// <summary>ADN 1.01 - Homologação (somente consulta).</summary>
+        public const string AdnHomologacaoV101 = "https://adn.producaorestrita.nfse.gov.br/";
+    }
+
+    /// <summary>
     /// URL base para o ambiente de Produção do ADN.
     /// </summary>
-    public Uri UrlProducao { get; set; } = new("https://sefin.nfse.gov.br/SefinNacional/");
+    public Uri UrlProducao { get; set; } = new(Enderecos.SefinProducao);
 
 
-    public Uri UrlDistribuicaoProducao { get; set; } = new("https://adn.nfse.gov.br/");
+    public Uri UrlDistribuicaoProducao { get; set; } = new(Enderecos.AdnProducao);
 
     /// <summary>
     /// URL base para o ambiente de Homologação / Produção Restrita do ADN.
     /// </summary>
-    public Uri UrlHomologacao { get; set; } = new("https://sefin.producaorestrita.nfse.gov.br/SefinNacional/");
+    public Uri UrlHomologacao { get; set; } = new(Enderecos.SefinHomologacao);
 
-    public Uri UrlDistribuicaoHomologacao { get; set; } = new("https://adn.producaorestrita.nfse.gov.br/");
+    public Uri UrlDistribuicaoHomologacao { get; set; } = new(Enderecos.AdnHomologacao);
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -82,6 +108,28 @@ public partial class NfseNacionalService : RestServiceBase
     }
 
     /// <summary>
+    /// Quando <c>true</c> (padrão), a DPS e o pedido de registro de evento são validados contra o XSD oficial (leiaute 1.02)
+    /// antes de assinar e chamar o WebService; XML fora do schema lança <see cref="System.Xml.Schema.XmlSchemaValidationException"/>
+    /// e nada é enviado.
+    /// </summary>
+    public bool ValidarXsdAntesDoEnvio { get; set; } = true;
+
+    /// <summary>Valida (e normaliza) o XML ainda sem assinatura contra o XSD da NFS-e Nacional 1.02.</summary>
+    /// <exception cref="System.Xml.Schema.XmlSchemaValidationException">XML fora do schema oficial.</exception>
+    protected string ValidaXmlAntesDoEnvio(string xml, Func<Validators.XmlValidator, Validators.XmlValidator> perfil)
+    {
+        if (!ValidarXsdAntesDoEnvio)
+            return xml;
+        // ainda sem Signature: a assinatura é aplicada logo após a validação
+        var validator = perfil(Validators.XmlValidator.Create()).AllowUnsigned();
+        xml = validator.Normalize(xml);
+        var resultado = validator.Validate(xml);
+        if (!resultado.IsValid)
+            throw new System.Xml.Schema.XmlSchemaValidationException($"XML fora do schema oficial; nada foi enviado ao WebService:{Environment.NewLine}{resultado}");
+        return xml;
+    }
+
+    /// <summary>
     /// Assina digitalmente a Declaração de Prestação de Serviço (DPS) com o certificado digital ICP-Brasil
     /// utilizando o padrão XMLDSig RSA-SHA256 e EnvelopedSignatureTransform.
     /// </summary>
@@ -95,7 +143,7 @@ public partial class NfseNacionalService : RestServiceBase
         if (!ValidaCertificado())
             throw new ArgumentNullException(nameof(Certificado), "Certificado digital não selecionado para assinatura da DPS.");
 
-        var xml = dps.Serialize();
+        var xml = ValidaXmlAntesDoEnvio(dps.Serialize(), v => v.ForDps());
         var xmlDoc = new XmlDocument { PreserveWhitespace = false };
         xmlDoc.LoadXml(xml);
 

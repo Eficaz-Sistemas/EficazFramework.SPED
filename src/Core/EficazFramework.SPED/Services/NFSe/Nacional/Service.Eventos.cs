@@ -35,7 +35,7 @@ public partial class NfseNacionalService
             throw new ArgumentNullException(nameof(Certificado), "Certificado digital não selecionado para assinatura do pedido de registro de evento.");
 
         var xmlDoc = new XmlDocument { PreserveWhitespace = false };
-        xmlDoc.LoadXml(pedido.Serialize());
+        xmlDoc.LoadXml(ValidaXmlAntesDoEnvio(pedido.Serialize(), v => v.ForPedidoRegistroEvento()));
 
         Certificado.SignXml(xmlDoc, "pedRegEvento", "infPedReg", signAsSHA256: true, emptyURI: false);
         return xmlDoc;
@@ -44,7 +44,7 @@ public partial class NfseNacionalService
     /// <summary>
     /// Cancela a NFS-e (evento e101101): monta o pedido, assina e registra (POST /nfse/{chaveAcesso}/eventos).
     /// </summary>
-    /// <param name="chaveAcesso">Chave de acesso da NFS-e (50 dígitos).</param>
+    /// <param name="chaveAcesso">Chave de acesso da NFS-e (50 caracteres).</param>
     /// <param name="motivo">Código da justificativa (1 - Erro na emissão; 2 - Serviço não prestado; 9 - Outros).</param>
     /// <param name="descricaoMotivo">Descrição do motivo (15 a 255 caracteres).</param>
     /// <param name="ambiente">Ambiente de destino. Padrão canônico de segurança: HOMOLOGAÇÃO.</param>
@@ -77,7 +77,7 @@ public partial class NfseNacionalService
     /// Registra um evento na NFS-e (POST /nfse/{chaveAcesso}/eventos). O pedido é assinado aqui
     /// (<see cref="AssinarPedidoEvento"/>) se ainda não tiver assinatura.
     /// </summary>
-    /// <param name="chaveAcesso">Chave de acesso da NFS-e (50 dígitos).</param>
+    /// <param name="chaveAcesso">Chave de acesso da NFS-e (50 caracteres).</param>
     /// <param name="pedido">Pedido de registro de evento.</param>
     /// <param name="ambiente">Ambiente de destino. Padrão canônico de segurança: HOMOLOGAÇÃO.</param>
     /// <param name="ct">Token de cancelamento.</param>
@@ -107,7 +107,7 @@ public partial class NfseNacionalService
     /// <summary>
     /// Registra um evento na NFS-e (POST /nfse/{chaveAcesso}/eventos) a partir do XML do pedido já assinado.
     /// </summary>
-    /// <param name="chaveAcesso">Chave de acesso da NFS-e (50 dígitos).</param>
+    /// <param name="chaveAcesso">Chave de acesso da NFS-e (50 caracteres).</param>
     /// <param name="pedidoAssinado">XML do <c>pedRegEvento</c> assinado (ex.: retorno de <see cref="AssinarPedidoEvento"/>).</param>
     /// <param name="ambiente">Ambiente de destino. Padrão canônico de segurança: HOMOLOGAÇÃO.</param>
     /// <param name="ct">Token de cancelamento.</param>
@@ -163,7 +163,7 @@ public partial class NfseNacionalService
     /// Consulta os eventos da NFS-e (GET /nfse/{chaveAcesso}/eventos, opcionalmente por tipo e nº sequencial).
     /// Use <see cref="RetornoConsultaEventos.NfseCancelada"/> para saber se a nota foi cancelada.
     /// </summary>
-    /// <param name="chaveAcesso">Chave de acesso da NFS-e (50 dígitos).</param>
+    /// <param name="chaveAcesso">Chave de acesso da NFS-e (50 caracteres).</param>
     /// <param name="ambiente">Ambiente de destino. Padrão canônico de segurança: HOMOLOGAÇÃO.</param>
     /// <param name="tipo">Filtra por tipo de evento (GET .../eventos/{tipoEvento}).</param>
     /// <param name="numeroSequencial">Com <paramref name="tipo"/>, um evento específico (GET .../eventos/{tipoEvento}/{numSeqEvento}).</param>
@@ -234,12 +234,12 @@ public partial class NfseNacionalService
         return retorno;
     }
 
-    /// <summary>Chave de acesso com 50 dígitos.</summary>
-    /// <exception cref="ArgumentException">Chave ausente ou com tamanho diferente de 50 dígitos.</exception>
+    /// <summary>Chave de acesso (TSChaveNFSe, 50 caracteres).</summary>
+    /// <exception cref="ArgumentException">Chave ausente ou com formato diferente de TSChaveNFSe.</exception>
     private static string ChaveValida(string chaveAcesso)
     {
-        if (string.IsNullOrWhiteSpace(chaveAcesso) || chaveAcesso.Length != 50 || !chaveAcesso.All(char.IsDigit))
-            throw new ArgumentException("A chave de acesso da NFS-e deve ter 50 dígitos.", nameof(chaveAcesso));
+        if (string.IsNullOrWhiteSpace(chaveAcesso) || !EventosNfseNacional.ChaveNfse.IsMatch(chaveAcesso))
+            throw new ArgumentException("A chave de acesso da NFS-e deve ter 50 caracteres (formato TSChaveNFSe).", nameof(chaveAcesso));
         return chaveAcesso;
     }
 
