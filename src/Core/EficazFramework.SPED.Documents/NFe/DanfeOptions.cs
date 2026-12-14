@@ -18,6 +18,13 @@ public class DanfeOptions
     public bool MostrarMarcaDagua { get; set; } = false;
 
     /// <summary>
+    /// Texto da marca d'água diagonal (ex.: "CANCELADA"). Quando informado, tem prioridade sobre a marca "SEM VALOR FISCAL" e é exibido
+    /// mesmo com <see cref="MostrarMarcaDagua"/> desligado. O DANFE não sabe se a NF-e foi cancelada (o XML autorizado não traz o evento):
+    /// quem gera o documento informa a situação conhecida.
+    /// </summary>
+    public string? TextoMarcaDagua { get; set; }
+
+    /// <summary>
     /// Quando true, imprime o canhoto de recebimento no topo da primeira folha (facultativo na NT 2026.010).
     /// </summary>
     public bool ExibirCanhoto { get; set; } = false;

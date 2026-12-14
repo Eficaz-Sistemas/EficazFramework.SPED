@@ -174,6 +174,65 @@ public class DocumentTests : BaseTest
         letras.Should().Contain("CANCELADA");
     }
 
+    /// <summary>Letras do PDF; com <paramref name="grandes"/>, só as da marca d'água (corpo grande), para não confundir com o texto do cabeçalho.</summary>
+    private static string Letras(byte[] pdf, bool grandes = false)
+    {
+        using var pdfDoc = UglyToad.PdfPig.PdfDocument.Open(pdf);
+        return string.Concat(pdfDoc.GetPages().SelectMany(p => p.Letters).Where(l => !grandes || l.PointSize >= 30).Select(l => l.Value)).Replace(" ", string.Empty);
+    }
+
+    private static void DefinirAmbiente(ProcessoNFe nfe, Schemas.NFe.Ambiente ambiente)
+    {
+        nfe.NFe!.InformacoesNFe!.IdentificacaoOperacao!.Ambiente = ambiente;
+        if (nfe.ProtocoloAutorizacao?.InformacoesProtocolo is { } protocolo)
+            protocolo.Ambiente = ambiente;
+    }
+
+    [Test]
+    public async Task GerarDanfe_Producao_SemMarcaDagua()
+    {
+        var nfe = await ObterNFeAsync("001.xml");
+        DefinirAmbiente(nfe, Schemas.NFe.Ambiente.Producao);
+
+        Letras(nfe.GerarDanfe()).Should().NotContain("SEMVALORFISCAL").And.NotContain("CANCELADA");
+    }
+
+    [Test]
+    public async Task GerarDanfe_Homologacao_NoLote_TemMarcaDagua()
+    {
+        var nfe = await ObterNFeAsync("001.xml");
+        DefinirAmbiente(nfe, Schemas.NFe.Ambiente.Homologacao);
+
+        // pelo lote (como o Painel DF-e), sem passar pelo GerarDanfe: a marca de homologação tem de ser automática
+        byte[] pdf = new SpedDocumentBatch().Add(nfe).GerarPdf();
+
+        Letras(pdf).Should().Contain("SEMVALORFISCAL");
+    }
+
+    [Test]
+    public async Task GerarDanfe_TextoMarcaDagua_Cancelada_TemPrioridadeSobreHomologacao()
+    {
+        var nfe = await ObterNFeAsync("001.xml");
+        DefinirAmbiente(nfe, Schemas.NFe.Ambiente.Homologacao);
+
+        byte[] pdf = new SpedDocumentBatch().Add(nfe, new DanfeOptions { TextoMarcaDagua = "CANCELADA" }).GerarPdf();
+
+        Letras(pdf).Should().Contain("CANCELADA").And.NotContain("SEMVALORFISCAL");
+    }
+
+    [Test]
+    public async Task GerarDanfse_Homologacao_TemMarcaDagua_ECanceladaTemPrioridade()
+    {
+        var nfse = await ObterNFSeAsync();
+        nfse.InfNFSe!.DPS!.InfDPS!.Ambiente = Schemas.NFSe.Nacional.Ambiente.Homologacao;
+
+        Letras(nfse.GerarDanfse(), grandes: true).Should().Contain("SEMVALIDADEJURÍDICA");
+        Letras(nfse.GerarDanfse(new DanfseOptions { Situacao = SituacaoDanfse.Cancelada }), grandes: true).Should().Contain("CANCELADA").And.NotContain("SEMVALIDADEJURÍDICA");
+
+        nfse.InfNFSe!.DPS!.InfDPS!.Ambiente = Schemas.NFSe.Nacional.Ambiente.Producao;
+        Letras(nfse.GerarDanfse(), grandes: true).Should().NotContain("SEMVALIDADEJURÍDICA");
+    }
+
     [Test]
     public void GerarDanfseNacional_XmlVazio_DeveLancar()
     {
