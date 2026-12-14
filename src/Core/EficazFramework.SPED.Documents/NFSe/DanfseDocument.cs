@@ -89,15 +89,22 @@ public sealed class DanfseDocument : IDocument
             page.PageColor(Colors.White);
             page.DefaultTextStyle(x => x.FontFamily(Fonte).FontSize(FonteValor).FontColor(Colors.Black));
 
-            if (_options.Situacao != SituacaoDanfse.Normal)
+            // cancelada / substituída têm prioridade; sem elas, a NFS-e de homologação (sem validade jurídica) também leva marca d'água
+            if (_options.Situacao != SituacaoDanfse.Normal || Dps?.Ambiente == Ambiente.Homologacao)
             {
+                (string texto, int tamanho) = _options.Situacao switch
+                {
+                    SituacaoDanfse.Cancelada => ("CANCELADA", 72),
+                    SituacaoDanfse.Substituida => ("SUBSTITUÍDA", 72),
+                    _ => ("SEM VALIDADE JURÍDICA", 48)
+                };
                 page.Foreground()
                     .AlignCenter()
                     .AlignMiddle()
                     .Rotate(-45)
-                    .Text(_options.Situacao == SituacaoDanfse.Cancelada ? "CANCELADA" : "SUBSTITUÍDA")
+                    .Text(texto)
                     .FontFamily(Fonte)
-                    .FontSize(72)
+                    .FontSize(tamanho)
                     .FontColor(CinzaMarcaDagua);
             }
 

@@ -55,6 +55,15 @@ public sealed class DanfeDocument : IDocument
     private bool IsLandscape => Ide.TipoImpressao == TipoImpressao.Paisagem;
     private bool IsSimplificado => Ide.TipoImpressao == TipoImpressao.Simplificado;
 
+    /// <summary>
+    /// Texto da marca d'água: o informado em <see cref="DanfeOptions.TextoMarcaDagua"/> (ex.: "CANCELADA"); senão "SEM VALOR FISCAL" quando pedida
+    /// em <see cref="DanfeOptions.MostrarMarcaDagua"/> ou quando a NF-e (ou o protocolo) é de homologação, inclusive no lote (<see cref="SpedDocumentBatch"/>).
+    /// </summary>
+    private string? TextoMarcaDagua =>
+        !string.IsNullOrWhiteSpace(_options.TextoMarcaDagua) ? _options.TextoMarcaDagua.Trim()
+        : _options.MostrarMarcaDagua || Prot?.Ambiente == Ambiente.Homologacao || Ide.Ambiente == Ambiente.Homologacao ? "SEM VALOR FISCAL"
+        : null;
+
     static DanfeDocument()
     {
         QuestPDF.Settings.License = LicenseType.Community;
@@ -90,10 +99,10 @@ public sealed class DanfeDocument : IDocument
             page.PageColor(Colors.White);
             page.DefaultTextStyle(x => x.FontFamily("Lato").FontSize(FonteValor).FontColor(Colors.Black));
 
-            if (_options.MostrarMarcaDagua)
+            if (TextoMarcaDagua is { } marcaDagua)
             {
                 page.Background().AlignCenter().AlignMiddle().Rotate(-45)
-                    .Text("SEM VALOR FISCAL").FontSize(72).Bold().FontColor(CorMarcaDagua);
+                    .Text(marcaDagua).FontSize(72).Bold().FontColor(CorMarcaDagua);
             }
 
             if (IsLandscape)
