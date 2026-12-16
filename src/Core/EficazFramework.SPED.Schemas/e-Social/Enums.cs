@@ -70,6 +70,8 @@ public enum PersonalidadeJuridica
     CNPJ = 1,
     [System.Xml.Serialization.XmlEnum("2")]
     CPF = 2,
+    [System.Xml.Serialization.XmlEnum("3")]
+    CAEPF = 3,
     [System.Xml.Serialization.XmlEnum("4")]
     CNO = 4
 }
@@ -1346,7 +1348,11 @@ public enum TipoRendimentoPensaoAlimenticia
 
     [XmlEnum("18")]
     [Description("RRA")]
-    RRA = 18
+    RRA = 18,
+
+    [XmlEnum("79")]
+    [Description("Rendimento isento ou não tributável")]
+    IsentoOuNaoTributavel = 79
 }
 
 public enum IndicadorIncidenciaFGTS

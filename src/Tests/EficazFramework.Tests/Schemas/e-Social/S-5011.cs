@@ -18,6 +18,18 @@ public class S5011Test : BaseESocialTest<S5011>
     }
 
     [Test]
+    public async Task Read_v_S_01_03_00_Caepf()
+    {
+        XmlDocument doc = new();
+        doc.LoadXml(Resources.Samples.eSocial.S5011_v_S_01_03_00);
+        foreach (XmlNode tpInsc in doc.GetElementsByTagName("tpInsc").Cast<XmlNode>().Where(n => n.ParentNode.LocalName is "ideEstab").ToList())
+            tpInsc.InnerText = "3";
+        var evento = await Evento.ReadAsync(doc.OuterXml);
+        var evt = (S5011)evento;
+        evt.evtCS.infoCS.ideEstab[0].tpInsc.Should().Be(PersonalidadeJuridica.CAEPF);
+    }
+
+    [Test]
     public async Task Read_v_S_01_03_00()
     {
         var evento = await Evento.ReadAsync(Resources.Samples.eSocial.S5011_v_S_01_03_00);

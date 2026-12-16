@@ -922,7 +922,7 @@ public class InfoPeriodoAnterior : ESocialBindableObject
 
 public class IdeAcordoColetivo : ESocialBindableObject
 {
-    private DateTime dtAcConvField;
+    private DateTime? dtAcConvField;
     private TipoAcordoColetivo tpAcConvField;
     private string dscField;
     private string remunSucField;
@@ -933,7 +933,7 @@ public class IdeAcordoColetivo : ESocialBindableObject
     /// licença saúde em acidente de trabalho.
     /// </summary>
     [XmlElement(ElementName = "dtAcConv", DataType = "date")]
-    public DateTime DtAcConv
+    public DateTime? DtAcConv
     {
         get => dtAcConvField;
         set
@@ -942,6 +942,8 @@ public class IdeAcordoColetivo : ESocialBindableObject
             RaisePropertyChanged(nameof(DtAcConv));
         }
     }
+
+    public bool ShouldSerializeDtAcConv() => DtAcConv.HasValue;
 
     [XmlElement(ElementName = "tpAcConv")]
     public TipoAcordoColetivo TpAcConv
@@ -1141,7 +1143,7 @@ public class InfoComplCont : ESocialBindableObject
 {
     private string codCBO;
     private NaturezaAtividade natAtividade;
-    private int qtdDiasTrab;
+    private int? qtdDiasTrab;
 
     [XmlElement(ElementName = "codCBO")]
     public string CodCBO
@@ -1169,7 +1171,7 @@ public class InfoComplCont : ESocialBindableObject
         natAtividade == NaturezaAtividade.Urbano || natAtividade == NaturezaAtividade.Rural;
 
     [XmlElement(ElementName = "qtdDiasTrab")]
-    public int QtdDiasTrab
+    public int? QtdDiasTrab
     {
         get => qtdDiasTrab;
         set
@@ -1178,4 +1180,6 @@ public class InfoComplCont : ESocialBindableObject
             RaisePropertyChanged(nameof(QtdDiasTrab));
         }
     }
+
+    public bool ShouldSerializeQtdDiasTrab() => QtdDiasTrab.HasValue;
 }
