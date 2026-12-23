@@ -3,6 +3,7 @@
 public class S1200Test : BaseESocialTest<S1200>
 {
     private int _testNumber = 0;
+    private bool _omiteOpcionais;
 
     [Test]
     [TestCase(Versao.v_S_01_02_00)]
@@ -11,12 +12,45 @@ public class S1200Test : BaseESocialTest<S1200>
     {
         _testNumber = 0;
         _versao = versao;
+        _omiteOpcionais = false;
         ValidationSchemaNamespace = $"http://www.esocial.gov.br/schema/evt/evtRemun/{versao}";
         ValidationSchema = versao switch
         {
             Versao.v_S_01_03_00 => Resources.Schemas.eSocial.S1200_v_S_01_03_00,
             _ => Resources.Schemas.eSocial.S1200_v_S_01_02_00
         };
+
+        S1200 evento = new();
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+        string xml = evento.Write();
+        xml.Should().Contain("<dtAcConv>");
+        xml.Should().Contain("<qtdDiasTrab>");
+
+        await TestaEvento();
+    }
+
+    [Test]
+    [TestCase(Versao.v_S_01_02_00)]
+    [TestCase(Versao.v_S_01_03_00)]
+    public async Task Valida_SemOpcionais(Versao versao)
+    {
+        _versao = versao;
+        _omiteOpcionais = true;
+        ValidationSchemaNamespace = $"http://www.esocial.gov.br/schema/evt/evtRemun/{versao}";
+        ValidationSchema = versao switch
+        {
+            Versao.v_S_01_03_00 => Resources.Schemas.eSocial.S1200_v_S_01_03_00,
+            _ => Resources.Schemas.eSocial.S1200_v_S_01_02_00
+        };
+
+        S1200 evento = new();
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+        string xml = evento.Write();
+        xml.Should().NotContain("dtAcConv");
+        xml.Should().NotContain("qtdDiasTrab");
+
         await TestaEvento();
     }
 
@@ -78,8 +112,8 @@ public class S1200Test : BaseESocialTest<S1200>
                         [
                             new()
                             {
-                                TpInsc = PersonalidadeJuridica.CNPJ,
-                                NrInsc = CnpjCpf,
+                                TpInsc = _versao == Versao.v_S_01_03_00 ? PersonalidadeJuridica.CAEPF : PersonalidadeJuridica.CNPJ,
+                                NrInsc = _versao == Versao.v_S_01_03_00 ? "12345678901234" : CnpjCpf,
                                 CodLotacao = "1",
                                 RemunPerApur =
                                 [
@@ -149,7 +183,7 @@ public class S1200Test : BaseESocialTest<S1200>
                         [
                             new()
                             {
-                                DtAcConv = new DateTime(2025, 1, 15),
+                                DtAcConv = _omiteOpcionais ? null : new DateTime(2025, 1, 15),
                                 TpAcConv = TipoAcordoColetivo.AcordoColetivoTrabalho,
                                 Descricao = "Reajuste retroativo conforme ACT 2025",
                                 RemunSuc = "N",
@@ -162,8 +196,8 @@ public class S1200Test : BaseESocialTest<S1200>
                                         [
                                             new()
                                             {
-                                                TpInsc = PersonalidadeJuridica.CNPJ,
-                                                NrInsc = CnpjCpf,
+                                                TpInsc = _versao == Versao.v_S_01_03_00 ? PersonalidadeJuridica.CAEPF : PersonalidadeJuridica.CNPJ,
+                                                NrInsc = _versao == Versao.v_S_01_03_00 ? "12345678901234" : CnpjCpf,
                                                 CodLotacao = "1",
                                                 RemunPerAnt =
                                                 [
@@ -193,7 +227,8 @@ public class S1200Test : BaseESocialTest<S1200>
                     {
                         // NatAtividade propositalmente não preenchido: campo opcional,
                         // não deve ser emitido nem causar falha de serialização.
-                        CodCBO = "123456"
+                        CodCBO = "123456",
+                        QtdDiasTrab = _omiteOpcionais ? null : 10
                     }
                 }
             ]
@@ -318,6 +353,7 @@ public class S1200Test : BaseESocialTest<S1200>
 
         // infoComplCont: natAtividade não preenchido não deve gerar erro nem valor divergente
         dmdevRRA.InfoComplCont.CodCBO.Should().Be(dmdevRRAPopulada.InfoComplCont.CodCBO);
+        dmdevRRA.InfoComplCont.QtdDiasTrab.Should().Be(dmdevRRAPopulada.InfoComplCont.QtdDiasTrab);
         dmdevRRA.InfoComplCont.NatAtividade.Should().Be(dmdevRRAPopulada.InfoComplCont.NatAtividade);
     }
 

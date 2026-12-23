@@ -18,6 +18,20 @@ public class S5003Test : BaseESocialTest<S5003>
     }
 
     [Test]
+    public async Task Read_v_S_01_03_00_Caepf()
+    {
+        XmlDocument doc = new();
+        doc.LoadXml(Resources.Samples.eSocial.S5003_v_S_01_03_00);
+        foreach (XmlNode tpInsc in doc.GetElementsByTagName("tpInsc").Cast<XmlNode>().Where(n => n.ParentNode.LocalName is "ideEstab" or "ideLotacao").ToList())
+            tpInsc.InnerText = "3";
+        var evento = await Evento.ReadAsync(doc.OuterXml);
+        var evt = (S5003)evento;
+        var estab = evt.evtBasesFGTS.infoFGTS.ideEstab[0];
+        estab.tpInsc.Should().Be(PersonalidadeJuridica.CAEPF);
+        estab.ideLotacao[0].tpInsc.Should().Be(PersonalidadeJuridica.CAEPF);
+    }
+
+    [Test]
     public async Task Read_v_S_01_03_00()
     {
         var evento = await Evento.ReadAsync(Resources.Samples.eSocial.S5003_v_S_01_03_00);
