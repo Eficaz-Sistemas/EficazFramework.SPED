@@ -174,6 +174,16 @@ public class DocumentTests : BaseTest
         letras.Should().Contain("CANCELADA");
     }
 
+    [Test]
+    public async Task GerarDanfseNacional_ChaveComLetras_DeveSairCompleta()
+    {
+        const string chave = "3516200221957491600018300000000000012612000016XQB3";
+        var nfse = await ObterNFSeAsync();
+        nfse.InfNFSe!.Id = "NFS" + chave;
+
+        Letras(nfse.GerarDanfse()).Should().Contain(chave);
+    }
+
     /// <summary>Letras do PDF; com <paramref name="grandes"/>, só as da marca d'água (corpo grande), para não confundir com o texto do cabeçalho.</summary>
     private static string Letras(byte[] pdf, bool grandes = false)
     {
