@@ -156,8 +156,8 @@ public class S2210Test : BaseESocialTest<S2210>
                     codPostal = "12345",
                     ideLocalAcid = new S2210IdeLocalAcid()
                     {
-                        tpInsc = PersonalidadeJuridica.CNPJ,
-                        nrInsc = "12345678000123"
+                        tpInsc = _versao == Versao.v_S_01_03_00 ? PersonalidadeJuridica.CAEPF : PersonalidadeJuridica.CNPJ,
+                        nrInsc = _versao == Versao.v_S_01_03_00 ? "12345678901234" : "12345678000123"
                     }
                 },
                 parteAtingida = new S2210ParteAtingida()

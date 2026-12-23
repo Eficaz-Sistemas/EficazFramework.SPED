@@ -20,7 +20,7 @@ public class AutorizacaoTests : BaseNFeTests
         result.Ambiente.Should().Be(Schemas.NFe.Ambiente.Homologacao);
         result.RetornoCodigo.Should().Be("104");
         result.ProtocoloRecebimento.Should().NotBeNull();
-        result.ProtocoloRecebimento.InformacoesProtocolo.StatusNFeCodigo.Should().BeOneOf("203", "230", "231", "233"); //Emitente não cadastrado para emissão de NFe
+        result.ProtocoloRecebimento.InformacoesProtocolo.StatusNFeCodigo.Should().BeOneOf("203", "230", "231", "233", "539"); // 203/230/231/233: emitente não cadastrado para emissão de NFe; 539: duplicidade de NF-e (mesma NF-e reenviada)
     }
 
 
