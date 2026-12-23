@@ -701,14 +701,19 @@ public sealed class DanfseDocument : IDocument
     // Formatação
     // =========================================================================
 
-    /// <summary>Chave de acesso (50 dígitos) a partir do Id do infNFSe ("NFS" + chave).</summary>
+    /// <summary>
+    /// Chave de acesso (50 posições) a partir do Id do infNFSe ("NFS" + chave). A chave tem letras nas posições do CNPJ e no código
+    /// aleatório antes do dígito verificador, por isso só o prefixo é retirado.
+    /// </summary>
     private string? ChaveAcesso()
     {
-        var id = Info?.Id;
-        if (string.IsNullOrWhiteSpace(id))
+        var id = Info?.Id?.Trim();
+        if (string.IsNullOrEmpty(id))
             return null;
-        var digitos = SomenteDigitos(id);
-        return digitos.Length > 0 ? digitos : null;
+        if (id.StartsWith("NFS", StringComparison.OrdinalIgnoreCase))
+            id = id[3..];
+        var chave = new string(id.Where(char.IsAsciiLetterOrDigit).ToArray());
+        return chave.Length > 0 ? chave : null;
     }
 
     private int? AnoCompetencia() =>
