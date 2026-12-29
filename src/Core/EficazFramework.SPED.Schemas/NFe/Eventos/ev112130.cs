@@ -8,7 +8,8 @@ namespace EficazFramework.SPED.Schemas.NFe;
 [XmlType("ev112130", Namespace = "http://www.portalfiscal.inf.br/nfe")]
 public class ev112130 : IbsCbsEventoBase
 {
-    public Perecimento? gPerecimento { get; set; }
+    [XmlElement("gPerecimento")]
+    public List<Perecimento> Perecimentos { get; set; } = [];
 }
 
 /// <summary>
@@ -25,14 +26,28 @@ public class Perecimento
     /// <summary>
     /// Valor do IBS na Nota de Fornecimento correspondente à quantidade que foi objeto de roubo, perda, furto ou perecimento.
     /// </summary>
-    [XmlElement("vIBS")]
+    [XmlIgnore]
     public decimal VIBS { get; set; }
+
+    [XmlElement("vIBS")]
+    public string VIBS_XML
+    {
+        get => DfeFormat.Decimal(VIBS, 2, 2)!;
+        set => VIBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Valor da CBS na Nota de Fornecimento correspondente à quantidade que foi objeto de roubo, perda, furto ou perecimento.
     /// </summary>
-    [XmlElement("vCBS")]
+    [XmlIgnore]
     public decimal VCBS { get; set; }
+
+    [XmlElement("vCBS")]
+    public string VCBS_XML
+    {
+        get => DfeFormat.Decimal(VCBS, 2, 2)!;
+        set => VCBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     [XmlElement("gControleEstoque")]
     public PerecimentoControleEstoque ControleEstoque { get; set; } = null!;
@@ -43,8 +58,15 @@ public class PerecimentoControleEstoque
     /// <summary>
     /// Informar a quantidade que foi objeto de roubo, perda, furto ou perecimento
     /// </summary>
-    [XmlElement("qPerecimento")]
+    [XmlIgnore]
     public decimal QPerecimento { get; set; }
+
+    [XmlElement("qPerecimento")]
+    public string QPerecimento_XML
+    {
+        get => DfeFormat.Decimal(QPerecimento, 4, 4)!;
+        set => QPerecimento = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Informar a unidade relativa ao campo qPerecimento
@@ -55,13 +77,27 @@ public class PerecimentoControleEstoque
     /// <summary>
     /// Valor do crédito IBS referente às aquisições a ser estornado correspondente à quantidade que foi objeto de roubo, perda, furto ou perecimento
     /// </summary>
-    [XmlElement("vIBS")]
+    [XmlIgnore]
     public decimal VIBS { get; set; }
+
+    [XmlElement("vIBS")]
+    public string VIBS_XML
+    {
+        get => DfeFormat.Decimal(VIBS, 2, 2)!;
+        set => VIBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Valor do crédito CBS referente às aquisições a ser estornado correspondente à quantidade que foi objeto de roubo, perda, furto ou perecimento
     /// </summary>
-    [XmlElement("vCBS")]
+    [XmlIgnore]
     public decimal VCBS { get; set; }
+
+    [XmlElement("vCBS")]
+    public string VCBS_XML
+    {
+        get => DfeFormat.Decimal(VCBS, 2, 2)!;
+        set => VCBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 }
 

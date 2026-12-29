@@ -860,7 +860,9 @@ public partial class InformacaoEvento : IXmlSerializable
             CodigoEvento.FornecimentoNaoRealizadoPagamentoAntecipado => typeof(ev112140),
             CodigoEvento.AtualizacaoDataPrevisaoEntrega => typeof(ev112150),
             CodigoEvento.SolicitacaoApropriacaoCreditoPresumido => typeof(ev211110),
+#pragma warning disable CS0618 // leitura de XML anterior à eliminação do evento
             CodigoEvento.DestinacaoItemConsumoPessoal => typeof(ev211120),
+#pragma warning restore CS0618
             CodigoEvento.PerecimentoPerdaRouboFurtoTransporteAdquirente => typeof(ev211124),
             CodigoEvento.AceiteDebitoApuracaoNotaCredito => typeof(ev211128),
             CodigoEvento.ImobilizacaoItem => typeof(ev211130),

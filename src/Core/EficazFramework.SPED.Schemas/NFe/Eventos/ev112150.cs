@@ -11,9 +11,14 @@ public class ev112150 : IbsCbsEventoBase
     /// <summary>
     /// Data da previsão de entrega ou disponibilização do bem.
     /// </summary>
-    [System.Xml.Serialization.XmlElement("dPrevEntrega")]
+    [XmlIgnore]
     public DateTime? DataPrevisaoEntrega { get; set; }
 
-    public bool ShouldSerializeDataPrevisaoEntrega() => DataPrevisaoEntrega.HasValue;
+    [XmlElement("dPrevEntrega")]
+    public string? DataPrevisaoEntrega_XML
+    {
+        get => DfeFormat.Date(DataPrevisaoEntrega);
+        set => DataPrevisaoEntrega = DfeFormat.ParseDate(value);
+    }
 }
 
