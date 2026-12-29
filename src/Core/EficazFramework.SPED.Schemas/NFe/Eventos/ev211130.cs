@@ -20,14 +20,28 @@ public class Imobilizacao
     /// <summary>
     /// Valor do IBS relativo à imobilização
     /// </summary>
-    [XmlElement("vIBS")]
+    [XmlIgnore]
     public decimal ValorIBS { get; set; }
+
+    [XmlElement("vIBS")]
+    public string ValorIBS_XML
+    {
+        get => DfeFormat.Decimal(ValorIBS, 2, 2)!;
+        set => ValorIBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Valor da CBS relativo à imobilização
     /// </summary>
-    [XmlElement("vCBS")]
+    [XmlIgnore]
     public decimal ValorCBS { get; set; }
+
+    [XmlElement("vCBS")]
+    public string ValorCBS_XML
+    {
+        get => DfeFormat.Decimal(ValorCBS, 2, 2)!;
+        set => ValorCBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Controle de estoque do item imobilizado
@@ -47,8 +61,15 @@ public class ControleEstoqueImobilizacao
     /// <summary>
     /// Informar a quantidade do item a ser imobilizado
     /// </summary>
-    [XmlElement("qImobilizado")]
+    [XmlIgnore]
     public decimal QuantidadeImobilizado { get; set; }
+
+    [XmlElement("qImobilizado")]
+    public string QuantidadeImobilizado_XML
+    {
+        get => DfeFormat.Decimal(QuantidadeImobilizado, 4, 4)!;
+        set => QuantidadeImobilizado = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Informar a unidade relativa ao campo qImobilizado

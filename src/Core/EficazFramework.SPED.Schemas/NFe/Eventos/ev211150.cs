@@ -21,14 +21,28 @@ public class CreditosApropriar
     /// <summary>
     /// Valor da solicitação de crédito a ser apropriado de IBS
     /// </summary>
-    [XmlElement("vCredIBS")]
+    [XmlIgnore]
     public decimal ValorCreditoIBS { get; set; }
+
+    [XmlElement("vCredIBS")]
+    public string ValorCreditoIBS_XML
+    {
+        get => DfeFormat.Decimal(ValorCreditoIBS, 2, 2)!;
+        set => ValorCreditoIBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Valor da solicitação de crédito a ser apropriado de CBS
     /// </summary>
-    [XmlElement("vCredCBS")]
+    [XmlIgnore]
     public decimal ValorCreditoCBS { get; set; }
+
+    [XmlElement("vCredCBS")]
+    public string ValorCreditoCBS_XML
+    {
+        get => DfeFormat.Decimal(ValorCreditoCBS, 2, 2)!;
+        set => ValorCreditoCBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Corresponde ao atributo “nItem” do elemento “det” da NF-e de importação

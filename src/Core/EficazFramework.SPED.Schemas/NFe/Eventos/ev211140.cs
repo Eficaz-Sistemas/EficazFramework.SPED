@@ -21,14 +21,28 @@ public class ConsumoCombustivel
     /// <summary>
     /// Valor do IBS relativo ao consumo de combustível na nota de aquisição
     /// </summary>
-    [XmlElement("vIBS")]
+    [XmlIgnore]
     public decimal ValorIBS { get; set; }
+
+    [XmlElement("vIBS")]
+    public string ValorIBS_XML
+    {
+        get => DfeFormat.Decimal(ValorIBS, 2, 2)!;
+        set => ValorIBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Valor da CBS relativo ao consumo de combustível na nota de aquisição
     /// </summary>
-    [XmlElement("vCBS")]
+    [XmlIgnore]
     public decimal ValorCBS { get; set; }
+
+    [XmlElement("vCBS")]
+    public string ValorCBS_XML
+    {
+        get => DfeFormat.Decimal(ValorCBS, 2, 2)!;
+        set => ValorCBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Informações de controle de estoque
@@ -48,8 +62,15 @@ public class ControleEstoqueCombustivel
     /// <summary>
     /// Informar a quantidade de consumo do item
     /// </summary>
-    [XmlElement("qComb")]
+    [XmlIgnore]
     public decimal QuantidadeCombustivel { get; set; }
+
+    [XmlElement("qComb")]
+    public string QuantidadeCombustivel_XML
+    {
+        get => DfeFormat.Decimal(QuantidadeCombustivel, 4, 4)!;
+        set => QuantidadeCombustivel = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Informar a unidade relativa ao campo qComb

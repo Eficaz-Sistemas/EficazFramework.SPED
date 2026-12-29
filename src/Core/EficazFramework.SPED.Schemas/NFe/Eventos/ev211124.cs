@@ -20,14 +20,28 @@ public class PerecimentoAdq
     /// <summary>
     /// Valor do IBS na nota de aquisição correspondente à quantidade destinada a uso e consumo pessoal
     /// </summary>
-    [XmlElement("vIBS")]
+    [XmlIgnore]
     public decimal VIBS { get; set; }
+
+    [XmlElement("vIBS")]
+    public string VIBS_XML
+    {
+        get => DfeFormat.Decimal(VIBS, 2, 2)!;
+        set => VIBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Valor da CBS na nota de aquisição correspondente à quantidade destinada a uso e consumo pessoal
     /// </summary>
-    [XmlElement("vCBS")]
+    [XmlIgnore]
     public decimal VCBS { get; set; }
+
+    [XmlElement("vCBS")]
+    public string VCBS_XML
+    {
+        get => DfeFormat.Decimal(VCBS, 2, 2)!;
+        set => VCBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     [XmlElement("gControleEstoque")]
     public PerecimentoControleEstoqueAdq ControleEstoque { get; set; } = new();
@@ -44,8 +58,15 @@ public class PerecimentoControleEstoqueAdq
     /// <summary>
     /// Informar a quantidade que foi objeto de roubo, perda, furto ou perecimento
     /// </summary>
-    [XmlElement("qPerecimento")]
+    [XmlIgnore]
     public decimal QPerecimento { get; set; }
+
+    [XmlElement("qPerecimento")]
+    public string QPerecimento_XML
+    {
+        get => DfeFormat.Decimal(QPerecimento, 4, 4)!;
+        set => QPerecimento = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Informar a unidade relativa ao campo qPerecimento
