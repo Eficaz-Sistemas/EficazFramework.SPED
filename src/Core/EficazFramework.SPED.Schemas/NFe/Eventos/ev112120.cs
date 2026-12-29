@@ -8,7 +8,8 @@ namespace EficazFramework.SPED.Schemas.NFe;
 [XmlType("ev112120", Namespace = "http://www.portalfiscal.inf.br/nfe")]
 public class ev112120 : IbsCbsEventoBase
 {
-    public ConsumoImob? gConsumo { get; set; }
+    [XmlElement("gConsumo")]
+    public List<ConsumoImob> Consumos { get; set; } = [];
 }
 
 /// <summary>

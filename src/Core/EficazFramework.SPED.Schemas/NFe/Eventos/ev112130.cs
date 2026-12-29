@@ -8,7 +8,8 @@ namespace EficazFramework.SPED.Schemas.NFe;
 [XmlType("ev112130", Namespace = "http://www.portalfiscal.inf.br/nfe")]
 public class ev112130 : IbsCbsEventoBase
 {
-    public Perecimento? gPerecimento { get; set; }
+    [XmlElement("gPerecimento")]
+    public List<Perecimento> Perecimentos { get; set; } = [];
 }
 
 /// <summary>

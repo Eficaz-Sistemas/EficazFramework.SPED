@@ -51,9 +51,9 @@ public class EventosReformaTests
             new TestCaseData(codigo, autor, descricao, detalhe).SetName($"{{m}}({(int)codigo})");
 
         yield return Caso(CodigoEvento.ImportacaoALCZFMNaoConvertidaIsencao, "1", "Importação em ALC/ZFM não convertida em isenção",
-            () => new ev112120 { gConsumo = new() { NItem = "1", VIBS = 10.5m, VCBS = 3, ControleEstoque = new() { Qtde = 1.5m, Unidade = "UN" } } });
+            () => new ev112120 { Consumos = [new() { NItem = "1", VIBS = 10.5m, VCBS = 3, ControleEstoque = new() { Qtde = 1.5m, Unidade = "UN" } }, new() { NItem = "2", VIBS = 1, VCBS = 1, ControleEstoque = new() { Qtde = 1, Unidade = "UN" } }] });
         yield return Caso(CodigoEvento.PerecimentoPerdaRouboFurtoTransporteFornecedor, "1", "Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor",
-            () => new ev112130 { gPerecimento = new() { NItem = "1", VIBS = 10.5m, VCBS = 0, ControleEstoque = new() { QPerecimento = 2, UPerecimento = "UN", VIBS = 10.5m, VCBS = 3 } } });
+            () => new ev112130 { Perecimentos = [new() { NItem = "1", VIBS = 10.5m, VCBS = 0, ControleEstoque = new() { QPerecimento = 2, UPerecimento = "UN", VIBS = 10.5m, VCBS = 3 } }, new() { NItem = "2", VIBS = 1, VCBS = 1, ControleEstoque = new() { QPerecimento = 1, UPerecimento = "UN", VIBS = 1, VCBS = 1 } }] });
         yield return Caso(CodigoEvento.FornecimentoNaoRealizadoPagamentoAntecipado, "1", "Fornecimento não realizado com pagamento antecipado",
             () => new ev112140 { ItensNaoFornecidos = [new() { NItem = "1", VIBS = 10.5m, VCBS = 3, ControleEstoque = new() { QNaoFornecida = 1.25m, UNaoFornecida = "UN" } }] });
         yield return Caso(CodigoEvento.AtualizacaoDataPrevisaoEntrega, "1", "Atualização da Data de Previsão de Entrega",
