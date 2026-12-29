@@ -6,6 +6,7 @@ namespace EficazFramework.SPED.Schemas.NFe;
 /// Informações do Evento de Destinação de item para consumo pessoal
 /// </summary>
 [XmlType("ev211120", Namespace = "http://www.portalfiscal.inf.br/nfe")]
+[Obsolete("O evento 211120 foi eliminado pela NT 2025.002-RTC v1.40: não envie. A classe serve para ler XML antigo.")]
 public class ev211120 : IbsCbsEventoBase
 {
     /// <summary>
@@ -29,14 +30,28 @@ public class Consumo
     /// <summary>
     /// Valor do IBS na nota de aquisição correspondente à quantidade destinada a uso e consumo pessoal
     /// </summary>
-    [XmlElement("vIBS")]
+    [XmlIgnore]
     public decimal VIBS { get; set; }
+
+    [XmlElement("vIBS")]
+    public string VIBS_XML
+    {
+        get => DfeFormat.Decimal(VIBS, 2, 2)!;
+        set => VIBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Valor da CBS na nota de aquisição correspondente à quantidade destinada a uso e consumo pessoal
     /// </summary>
-    [XmlElement("vCBS")]
+    [XmlIgnore]
     public decimal VCBS { get; set; }
+
+    [XmlElement("vCBS")]
+    public string VCBS_XML
+    {
+        get => DfeFormat.Decimal(VCBS, 2, 2)!;
+        set => VCBS = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Controle de estoque para consumo pessoal
@@ -59,8 +74,15 @@ public class ControleEstoqueConsumo
     /// <summary>
     /// Informar a quantidade para consumo de pessoa física
     /// </summary>
-    [XmlElement("qConsumo")]
+    [XmlIgnore]
     public decimal QConsumo { get; set; }
+
+    [XmlElement("qConsumo")]
+    public string QConsumo_XML
+    {
+        get => DfeFormat.Decimal(QConsumo, 4, 4)!;
+        set => QConsumo = DfeFormat.ParseDecimal(value) ?? 0;
+    }
 
     /// <summary>
     /// Informar a unidade relativa ao campo gConsumo
