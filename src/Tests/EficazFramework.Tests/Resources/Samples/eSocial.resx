@@ -2029,4 +2029,194 @@
 &lt;/eSocial&gt;</value>
     <comment>S-2190, versão S-01.03.00</comment>
   </data>
+  <data name="S1070_v_S_01_03_00" xml:space="preserve">
+    <value>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;eSocial xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.esocial.gov.br/schema/evt/evtTabProcesso/v_S_01_03_00"&gt;
+  &lt;evtTabProcesso Id="ID1347855150000002026122915461200003"&gt;
+    &lt;ideEvento&gt;
+      &lt;tpAmb&gt;2&lt;/tpAmb&gt;
+      &lt;procEmi&gt;1&lt;/procEmi&gt;
+      &lt;verProc&gt;EficazFramework&lt;/verProc&gt;
+    &lt;/ideEvento&gt;
+    &lt;ideEmpregador&gt;
+      &lt;tpInsc&gt;1&lt;/tpInsc&gt;
+      &lt;nrInsc&gt;34785515&lt;/nrInsc&gt;
+    &lt;/ideEmpregador&gt;
+    &lt;infoProcesso&gt;
+      &lt;inclusao&gt;
+        &lt;ideProcesso&gt;
+          &lt;tpProc&gt;4&lt;/tpProc&gt;
+          &lt;nrProc&gt;12345678901234567890&lt;/nrProc&gt;
+          &lt;iniValid&gt;2025-01&lt;/iniValid&gt;
+          &lt;fimValid&gt;2025-12&lt;/fimValid&gt;
+        &lt;/ideProcesso&gt;
+        &lt;dadosProc&gt;
+          &lt;indAutoria&gt;1&lt;/indAutoria&gt;
+          &lt;indMatProc&gt;1&lt;/indMatProc&gt;
+          &lt;observacao&gt;Processo de teste&lt;/observacao&gt;
+          &lt;dadosProcJud&gt;
+            &lt;ufVara&gt;SP&lt;/ufVara&gt;
+            &lt;codMunic&gt;3550308&lt;/codMunic&gt;
+            &lt;idVara&gt;12&lt;/idVara&gt;
+          &lt;/dadosProcJud&gt;
+          &lt;infoSusp&gt;
+            &lt;codSusp&gt;12345678901234&lt;/codSusp&gt;
+            &lt;indSusp&gt;01&lt;/indSusp&gt;
+            &lt;dtDecisao&gt;2025-01-15&lt;/dtDecisao&gt;
+            &lt;indDeposito&gt;N&lt;/indDeposito&gt;
+          &lt;/infoSusp&gt;
+        &lt;/dadosProc&gt;
+      &lt;/inclusao&gt;
+    &lt;/infoProcesso&gt;
+  &lt;/evtTabProcesso&gt;
+&lt;/eSocial&gt;</value>
+  </data>
+  <data name="S3500_v_S_01_03_00" xml:space="preserve">
+    <value>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;eSocial xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.esocial.gov.br/schema/evt/evtExcProcTrab/v_S_01_03_00"&gt;
+  &lt;evtExcProcTrab Id="ID1347855150000002026122915461200013"&gt;
+    &lt;ideEvento&gt;
+      &lt;tpAmb&gt;2&lt;/tpAmb&gt;
+      &lt;procEmi&gt;1&lt;/procEmi&gt;
+      &lt;verProc&gt;EficazFramework&lt;/verProc&gt;
+    &lt;/ideEvento&gt;
+    &lt;ideEmpregador&gt;
+      &lt;tpInsc&gt;1&lt;/tpInsc&gt;
+      &lt;nrInsc&gt;34785515&lt;/nrInsc&gt;
+    &lt;/ideEmpregador&gt;
+    &lt;infoExclusao&gt;
+      &lt;tpEvento&gt;S-2500&lt;/tpEvento&gt;
+      &lt;nrRecEvt&gt;1.1.0000000000000000000&lt;/nrRecEvt&gt;
+      &lt;ideProcTrab&gt;
+        &lt;nrProcTrab&gt;12345678901234567890&lt;/nrProcTrab&gt;
+        &lt;cpfTrab&gt;12345678901&lt;/cpfTrab&gt;
+        &lt;ideSeqProc&gt;1&lt;/ideSeqProc&gt;
+      &lt;/ideProcTrab&gt;
+    &lt;/infoExclusao&gt;
+  &lt;/evtExcProcTrab&gt;
+&lt;/eSocial&gt;</value>
+  </data>
+  <data name="S2221_v_S_01_03_00" xml:space="preserve">
+    <value>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;eSocial xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.esocial.gov.br/schema/evt/evtToxic/v_S_01_03_00"&gt;
+  &lt;evtToxic Id="ID1347855150000002026122915461200009"&gt;
+    &lt;ideEvento&gt;
+      &lt;indRetif&gt;1&lt;/indRetif&gt;
+      &lt;tpAmb&gt;2&lt;/tpAmb&gt;
+      &lt;procEmi&gt;1&lt;/procEmi&gt;
+      &lt;verProc&gt;EficazFramework&lt;/verProc&gt;
+    &lt;/ideEvento&gt;
+    &lt;ideEmpregador&gt;
+      &lt;tpInsc&gt;1&lt;/tpInsc&gt;
+      &lt;nrInsc&gt;34785515&lt;/nrInsc&gt;
+    &lt;/ideEmpregador&gt;
+    &lt;ideVinculo&gt;
+      &lt;cpfTrab&gt;12345678901&lt;/cpfTrab&gt;
+      &lt;matricula&gt;MAT123&lt;/matricula&gt;
+    &lt;/ideVinculo&gt;
+    &lt;toxicologico&gt;
+      &lt;dtExame&gt;2025-02-10&lt;/dtExame&gt;
+      &lt;cnpjLab&gt;34785515000166&lt;/cnpjLab&gt;
+      &lt;codSeqExame&gt;AB123456789&lt;/codSeqExame&gt;
+      &lt;nmMed&gt;Medico de Teste&lt;/nmMed&gt;
+      &lt;nrCRM&gt;123456&lt;/nrCRM&gt;
+      &lt;ufCRM&gt;SP&lt;/ufCRM&gt;
+    &lt;/toxicologico&gt;
+  &lt;/evtToxic&gt;
+&lt;/eSocial&gt;</value>
+  </data>
+  <data name="S2555_v_S_01_03_00" xml:space="preserve">
+    <value>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;eSocial xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.esocial.gov.br/schema/evt/evtConsolidContProc/v_S_01_03_00"&gt;
+  &lt;evtConsolidContProc Id="ID1347855150000002026122915461200012"&gt;
+    &lt;ideEvento&gt;
+      &lt;tpAmb&gt;2&lt;/tpAmb&gt;
+      &lt;procEmi&gt;1&lt;/procEmi&gt;
+      &lt;verProc&gt;EficazFramework&lt;/verProc&gt;
+    &lt;/ideEvento&gt;
+    &lt;ideEmpregador&gt;
+      &lt;tpInsc&gt;1&lt;/tpInsc&gt;
+      &lt;nrInsc&gt;34785515&lt;/nrInsc&gt;
+    &lt;/ideEmpregador&gt;
+    &lt;ideProc&gt;
+      &lt;nrProcTrab&gt;12345678901234567890&lt;/nrProcTrab&gt;
+      &lt;perApurPgto&gt;2025-02&lt;/perApurPgto&gt;
+    &lt;/ideProc&gt;
+  &lt;/evtConsolidContProc&gt;
+&lt;/eSocial&gt;</value>
+  </data>
+  <data name="S5501_v_S_01_03_00" xml:space="preserve">
+    <value>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;eSocial xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.esocial.gov.br/schema/evt/evtTribProcTrab/v_S_01_03_00"&gt;
+  &lt;evtTribProcTrab Id="ID1347855150000002026122915461200018"&gt;
+    &lt;ideEvento&gt;
+      &lt;nrRecArqBase&gt;1.1.0000000000000000000&lt;/nrRecArqBase&gt;
+    &lt;/ideEvento&gt;
+    &lt;ideEmpregador&gt;
+      &lt;tpInsc&gt;1&lt;/tpInsc&gt;
+      &lt;nrInsc&gt;34785515&lt;/nrInsc&gt;
+    &lt;/ideEmpregador&gt;
+    &lt;ideProc&gt;
+      &lt;nrProcTrab&gt;12345678901234567890&lt;/nrProcTrab&gt;
+      &lt;perApur&gt;2025-02&lt;/perApur&gt;
+      &lt;infoTributos&gt;
+        &lt;perRef&gt;2024-12&lt;/perRef&gt;
+        &lt;infoCRContrib&gt;
+          &lt;tpCR&gt;113851&lt;/tpCR&gt;
+          &lt;vrCR&gt;200.00&lt;/vrCR&gt;
+        &lt;/infoCRContrib&gt;
+      &lt;/infoTributos&gt;
+      &lt;infoCRIRRF&gt;
+        &lt;tpCR&gt;056152&lt;/tpCR&gt;
+        &lt;vrCR&gt;100.00&lt;/vrCR&gt;
+      &lt;/infoCRIRRF&gt;
+    &lt;/ideProc&gt;
+  &lt;/evtTribProcTrab&gt;
+&lt;/eSocial&gt;</value>
+  </data>
+  <data name="S5503_v_S_01_03_00" xml:space="preserve">
+    <value>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;eSocial xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.esocial.gov.br/schema/evt/evtFGTSProcTrab/v_S_01_03_00"&gt;
+  &lt;evtFGTSProcTrab Id="ID1347855150000002026122915461200021"&gt;
+    &lt;ideEvento&gt;
+      &lt;nrRecArqBase&gt;1.1.0000000000000000000&lt;/nrRecArqBase&gt;
+      &lt;perApur&gt;2025-02&lt;/perApur&gt;
+    &lt;/ideEvento&gt;
+    &lt;ideEmpregador&gt;
+      &lt;tpInsc&gt;1&lt;/tpInsc&gt;
+      &lt;nrInsc&gt;34785515&lt;/nrInsc&gt;
+    &lt;/ideEmpregador&gt;
+    &lt;ideProc&gt;
+      &lt;origem&gt;1&lt;/origem&gt;
+      &lt;nrProcTrab&gt;12345678901234567890&lt;/nrProcTrab&gt;
+    &lt;/ideProc&gt;
+    &lt;ideTrabalhador&gt;
+      &lt;cpfTrab&gt;12345678901&lt;/cpfTrab&gt;
+    &lt;/ideTrabalhador&gt;
+    &lt;infoTrabFGTS&gt;
+      &lt;matricula&gt;MAT123&lt;/matricula&gt;
+      &lt;codCateg&gt;101&lt;/codCateg&gt;
+      &lt;categOrig&gt;101&lt;/categOrig&gt;
+      &lt;infoFGTSProcTrab&gt;
+        &lt;totalFGTS&gt;80.00&lt;/totalFGTS&gt;
+        &lt;ideEstab&gt;
+          &lt;tpInsc&gt;1&lt;/tpInsc&gt;
+          &lt;nrInsc&gt;34785515000166&lt;/nrInsc&gt;
+          &lt;basePerRef&gt;
+            &lt;perRef&gt;2024-12&lt;/perRef&gt;
+            &lt;codCateg&gt;101&lt;/codCateg&gt;
+            &lt;tpValorProcTrab&gt;71&lt;/tpValorProcTrab&gt;
+            &lt;remFGTSProcTrab&gt;1000.00&lt;/remFGTSProcTrab&gt;
+            &lt;dpsFGTSProcTrab&gt;80.00&lt;/dpsFGTSProcTrab&gt;
+            &lt;remFGTSSefip&gt;900.00&lt;/remFGTSSefip&gt;
+            &lt;dpsFGTSSefip&gt;72.00&lt;/dpsFGTSSefip&gt;
+            &lt;remFGTSDecAnt&gt;800.00&lt;/remFGTSDecAnt&gt;
+            &lt;dpsFGTSDecAnt&gt;64.00&lt;/dpsFGTSDecAnt&gt;
+          &lt;/basePerRef&gt;
+        &lt;/ideEstab&gt;
+      &lt;/infoFGTSProcTrab&gt;
+    &lt;/infoTrabFGTS&gt;
+  &lt;/evtFGTSProcTrab&gt;
+&lt;/eSocial&gt;</value>
+  </data>
 </root>

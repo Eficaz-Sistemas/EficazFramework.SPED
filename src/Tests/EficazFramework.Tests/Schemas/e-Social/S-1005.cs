@@ -3,6 +3,31 @@ namespace EficazFramework.SPED.Schemas.eSocial;
 public class S1005Test : BaseESocialTest<S1005>
 {
     private int _testNumber = 0;
+    private TipoCAEPF _tpCaepf = TipoCAEPF.ContribIndividual;
+
+    [SetUp]
+    public void RestauraTpCaepf() => _tpCaepf = TipoCAEPF.ContribIndividual;
+
+    [Test]
+    [TestCase(TipoCAEPF.ProdRural, "2")]
+    [TestCase(TipoCAEPF.SegEspecial, "3")]
+    public async Task ValidaTipoCaepf(TipoCAEPF tipo, string codigo)
+    {
+        _tpCaepf = tipo;
+        var evento = new S1005();
+        _versao = Versao.v_S_01_03_00;
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+
+        var xml = evento.Write();
+        xml.Should().Contain($"<tpCaepf>{codigo}</tpCaepf>");
+        var lido = (S1005)(await Evento.ReadAsync(xml));
+        ((S1005Inclusao)lido.evtTabEstab.infoEstab.Item).dadosEstab.infoCaepf.tpCaepf.Should().Be(tipo);
+
+        ValidationSchemaNamespace = $"http://www.esocial.gov.br/schema/evt/evtTabEstab/{_versao}";
+        ValidationSchema = Resources.Schemas.eSocial.S1005_v_S_01_03_00;
+        await TestaEvento();
+    }
 
     [Test]
     [TestCase(Versao.v_S_01_02_00)]
@@ -57,6 +82,7 @@ public class S1005Test : BaseESocialTest<S1005>
         {
             case 0:
                 PreencheCamposInclusao(evento, CnpjCpf);
+                ((S1005Inclusao)evento.evtTabEstab.infoEstab.Item).dadosEstab.infoCaepf.tpCaepf = _tpCaepf;
                 break;
             case 1:
                 PreencheCamposAlteracao(evento, CnpjCpf);

@@ -277,7 +277,7 @@ public enum TipoCAEPF
     ContribIndividual = 1,
     [System.Xml.Serialization.XmlEnum("2")]
     ProdRural = 2,
-    [System.Xml.Serialization.XmlEnum("2")]
+    [System.Xml.Serialization.XmlEnum("3")]
     SegEspecial = 3
 }
 
