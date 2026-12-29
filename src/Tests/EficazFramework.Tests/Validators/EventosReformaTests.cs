@@ -58,11 +58,13 @@ public class EventosReformaTests
             () => new ev112140 { ItensNaoFornecidos = [new() { NItem = "1", VIBS = 10.5m, VCBS = 3, ControleEstoque = new() { QNaoFornecida = 1.25m, UNaoFornecida = "UN" } }] });
         yield return Caso(CodigoEvento.AtualizacaoDataPrevisaoEntrega, "1", "Atualização da Data de Previsão de Entrega",
             () => new ev112150 { DataPrevisaoEntrega = new DateTime(2027, 3, 15) });
+#pragma warning disable CS0618 // eliminado pela NT, mas o XML antigo continua legível
         yield return Caso(CodigoEvento.DestinacaoItemConsumoPessoal, "2", "Destinação de item para consumo pessoal",
             () => new ev211120
             {
                 Consumo = [new() { NItem = 1, VIBS = 10.5m, VCBS = 3, ControleEstoque = new() { QConsumo = 1.5m, UConsumo = "UN" }, DFeReferenciado = new() { ChaveAcesso = Chave, NItem = 1 } }]
             });
+#pragma warning restore CS0618
         yield return Caso(CodigoEvento.PerecimentoPerdaRouboFurtoTransporteAdquirente, "2", "Perecimento, perda, roubo ou furto durante o transporte contratado pelo adquirente",
             () => new ev211124 { Perecimento = [new() { NItem = 1, VIBS = 10.5m, VCBS = 3, ControleEstoque = new() { QPerecimento = 1.5m, UPerecimento = "UN" } }] });
         yield return Caso(CodigoEvento.ImobilizacaoItem, "2", "Imobilização de Item",

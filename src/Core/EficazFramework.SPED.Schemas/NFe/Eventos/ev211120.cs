@@ -6,6 +6,7 @@ namespace EficazFramework.SPED.Schemas.NFe;
 /// Informações do Evento de Destinação de item para consumo pessoal
 /// </summary>
 [XmlType("ev211120", Namespace = "http://www.portalfiscal.inf.br/nfe")]
+[Obsolete("O evento 211120 foi eliminado pela NT 2025.002-RTC v1.40: não envie. A classe serve para ler XML antigo.")]
 public class ev211120 : IbsCbsEventoBase
 {
     /// <summary>
