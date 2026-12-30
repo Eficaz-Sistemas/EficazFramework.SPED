@@ -41,6 +41,7 @@ public class S1210Test : BaseESocialTest<S1210>
         evento.GeraEventoID();
         var xml = evento.Write();
         xml.Should().NotContain("<indGuia>");
+        xml.Split("<dedSusp>")[1].Split("</dedSusp>")[0].Should().NotContain("<vlrPatrocFunp>");
         await TestaEvento();
     }
 
@@ -54,6 +55,7 @@ public class S1210Test : BaseESocialTest<S1210>
 
         var xml = evento.Write();
         xml.Should().Contain("<indGuia>1</indGuia>");
+        xml.Should().Contain("<vlrPatrocFunp>12.34</vlrPatrocFunp>");
     }
 
     [Test]
@@ -251,6 +253,7 @@ public class S1210Test : BaseESocialTest<S1210>
                                                         tpDed = "7",
                                                         vlrDedSusp = 67.89m,
                                                         cnpjEntidPC = "12456789000100",
+                                                        vlrPatrocFunp = _omiteOpcionais ? null : 12.34m,
                                                         benefPen = 
                                                         [
                                                             new S1210BenefPen()
@@ -436,6 +439,7 @@ public class S1210Test : BaseESocialTest<S1210>
         dsXml.tpDed.Should().Be(dsPopulado.tpDed);
         dsXml.vlrDedSusp.Should().Be(dsPopulado.vlrDedSusp);
         dsXml.cnpjEntidPC.Should().Be(dsPopulado.cnpjEntidPC);
+        dsXml.vlrPatrocFunp.Should().Be(dsPopulado.vlrPatrocFunp);
 
         // benefPen
         dsXml.benefPen.Should().HaveCount(1);

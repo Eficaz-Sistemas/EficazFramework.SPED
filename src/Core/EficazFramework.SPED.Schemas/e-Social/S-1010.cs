@@ -438,9 +438,36 @@ public partial class S1010DadosRubrica : ESocialBindableObject
 }
 
 /// <exclude />
-public partial class S1010ProcessoCP : ProcessoAdmOuJud
+public partial class S1010ProcessoCP : ESocialBindableObject
 {
+    private sbyte tpProcField = -1;
+    private string nrProcField = null!;
     private DescisaoSentencaCP extDecisaoField = DescisaoSentencaCP.CPP;
+    private string codSuspField = null!;
+
+    public sbyte tpProc
+    {
+        get => tpProcField;
+        set
+        {
+            tpProcField = value;
+            RaisePropertyChanged(nameof(tpProc));
+        }
+    }
+
+    public bool ShouldSerializetpProc()
+        => tpProc >= 0;
+
+    public string nrProc
+    {
+        get => nrProcField;
+        set
+        {
+            nrProcField = value;
+            RaisePropertyChanged(nameof(nrProc));
+        }
+    }
+
     public DescisaoSentencaCP extDecisao
     {
         get => extDecisaoField;
@@ -448,6 +475,17 @@ public partial class S1010ProcessoCP : ProcessoAdmOuJud
         {
             extDecisaoField = value;
             RaisePropertyChanged(nameof(extDecisao));
+        }
+    }
+
+    [XmlElement(DataType = "integer")]
+    public string codSusp
+    {
+        get => codSuspField;
+        set
+        {
+            codSuspField = value;
+            RaisePropertyChanged(nameof(codSusp));
         }
     }
 }

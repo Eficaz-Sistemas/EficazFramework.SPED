@@ -252,24 +252,12 @@ public partial class S2299EvtDeslig : ESocialBindableObject
 /// <exclude />
 public partial class S2299IdeEvento : ESocialBindableObject
 {
-    private IndicadorGuia? indGuiaField;
     private IndicadorRetificacao indRetifField = IndicadorRetificacao.Original;
     private string nrReciboField;
+    private IndicadorGuia? indGuiaField;
     private Ambiente tpAmbField = Ambiente.Producao;
     private EmissorEvento procEmiField = EmissorEvento.AppEmpregador;
     private string verProcField;
-
-    public IndicadorGuia? indGuia
-    {
-        get => indGuiaField;
-        set
-        {
-            indGuiaField = value;
-            RaisePropertyChanged(nameof(indGuia));
-        }
-    }
-
-    public bool ShouldSerializeindGuia() => indGuia.HasValue;
 
     public IndicadorRetificacao indRetif
     {
@@ -290,6 +278,18 @@ public partial class S2299IdeEvento : ESocialBindableObject
             RaisePropertyChanged(nameof(nrRecibo));
         }
     }
+
+    public IndicadorGuia? indGuia
+    {
+        get => indGuiaField;
+        set
+        {
+            indGuiaField = value;
+            RaisePropertyChanged(nameof(indGuia));
+        }
+    }
+
+    public bool ShouldSerializeindGuia() => indGuia.HasValue;
 
     public Ambiente tpAmb
     {

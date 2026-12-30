@@ -40,7 +40,7 @@ namespace EficazFramework.SPED.Schemas.eSocial;
 ///                  indOpcCPSpecified = true,
 ///                  indPorte = SimNaoString.Sim,
 ///                  indOptRegEletron = SimNaoByte.Nao,
-///                  indTribFolhaPisCofins = SimNaoString.Nao,
+///                  indTribFolhaPisPasep = SimNaoString.Nao,
 ///                  dadosIsencao = new S1000DadosIsencao()
 ///                  {
 ///                      ideMinLei = "MTE",
@@ -284,7 +284,7 @@ public partial class S1000InfoCadastro : ESocialBindableObject
     private SimNaoByte indOptRegEletronField = SimNaoByte.Nao;
     private string cnpjEFTField;
     private DateTime? dtTrans11096Field;
-    private SimNaoString indTribFolhaPisCofinsField = SimNaoString.Nao;
+    private SimNaoString indTribFolhaPisPasepField = SimNaoString.Nao;
     private S1000DadosIsencao dadosIsencaoField;
     private S1000InfoOrgInternacional infoOrgInternacionalField;
 
@@ -423,18 +423,18 @@ public partial class S1000InfoCadastro : ESocialBindableObject
     public bool ShouldSerializedtTrans11096()
         => dtTrans11096.HasValue;
 
-    public SimNaoString indTribFolhaPisCofins
+    public SimNaoString indTribFolhaPisPasep
     {
-        get => indTribFolhaPisCofinsField;
+        get => indTribFolhaPisPasepField;
         set
         {
-            indTribFolhaPisCofinsField = value;
-            RaisePropertyChanged(nameof(indTribFolhaPisCofins));
+            indTribFolhaPisPasepField = value;
+            RaisePropertyChanged(nameof(indTribFolhaPisPasep));
         }
     }
 
-    public bool ShouldSerializeindTribFolhaPisCofins()
-        => indTribFolhaPisCofins == SimNaoString.Sim;
+    public bool ShouldSerializeindTribFolhaPisPasep()
+        => indTribFolhaPisPasep == SimNaoString.Sim;
 
     public S1000DadosIsencao dadosIsencao
     {

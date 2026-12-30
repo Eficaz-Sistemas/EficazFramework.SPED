@@ -108,6 +108,7 @@ public class S2299Test : BaseESocialTest<S2299>
         var xml = evento.Write();
         xml.Should().NotContain("<hrsTrab>");
         xml.Should().NotContain("<indCPFDesvinc>");
+        xml.Should().NotContain("<indGuia>");
     }
 
     [Test]
@@ -116,9 +117,12 @@ public class S2299Test : BaseESocialTest<S2299>
         _versao = Versao.v_S_01_03_00;
         var evento = new S2299();
         PreencheCampos(evento);
+        evento.evtDeslig.ideEvento.nrRecibo = "1.1.0000000000000000001";
         evento.GeraEventoID();
 
         var xml = evento.Write();
+        xml.IndexOf("<nrRecibo>").Should().BeLessThan(xml.IndexOf("<indGuia>"));
+        xml.IndexOf("<indGuia>").Should().BeLessThan(xml.IndexOf("<tpAmb>"));
         xml.Should().Contain("<hrsTrab>0830</hrsTrab>");
         xml.Should().Contain("<indCPFDesvinc>9</indCPFDesvinc>");
         xml.IndexOf("<dia>").Should().BeLessThan(xml.IndexOf("<hrsTrab>"));
@@ -137,7 +141,8 @@ public class S2299Test : BaseESocialTest<S2299>
                 tpAmb = Ambiente.ProducaoRestrita_DadosReais,
                 procEmi = EmissorEvento.AppEmpregador,
                 verProc = "1.0",
-                indRetif = IndicadorRetificacao.Original
+                indRetif = IndicadorRetificacao.Original,
+                indGuia = _versao == Versao.v_S_01_03_00 ? IndicadorGuia.DAE : null
             },
             ideEmpregador = new Empregador()
             {

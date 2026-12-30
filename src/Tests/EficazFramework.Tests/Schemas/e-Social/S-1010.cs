@@ -141,6 +141,16 @@ public class S1010Test : BaseESocialTest<S1010>
                         codIncIRRF = "11",
                         codIncFGTS = "00",
                         codIncCPRP = "00",
+                        ideProcessoCP = new List<S1010ProcessoCP>
+                        {
+                            new()
+                            {
+                                tpProc = 1,
+                                nrProc = "12345678901234567890",
+                                extDecisao = DescisaoSentencaCP.CPP,
+                                codSusp = "1"
+                            }
+                        },
                         // codIncPisPasep e ideProcessoPisPasep: novas tags introduzidas na versão S-1.3 (NT 06/2026)
                         codIncPisPasep = versao == Versao.v_S_01_03_00 ? "91" : null,
                         ideProcessoPisPasep = versao == Versao.v_S_01_03_00
@@ -183,6 +193,14 @@ public class S1010Test : BaseESocialTest<S1010>
         itemXml.dadosRubrica.codIncCPRP.Should().Be(itemPopulado.dadosRubrica.codIncCPRP);
         itemXml.dadosRubrica.codIncPisPasep.Should().Be(itemPopulado.dadosRubrica.codIncPisPasep);
         itemXml.dadosRubrica.tetoRemun.Should().Be(itemPopulado.dadosRubrica.tetoRemun);
+
+        // ideProcessoCP
+        var cpXml = itemXml.dadosRubrica.ideProcessoCP.Should().ContainSingle().Subject;
+        var cpPopulado = itemPopulado.dadosRubrica.ideProcessoCP[0];
+        cpXml.tpProc.Should().Be(cpPopulado.tpProc);
+        cpXml.nrProc.Should().Be(cpPopulado.nrProc);
+        cpXml.extDecisao.Should().Be(cpPopulado.extDecisao);
+        cpXml.codSusp.Should().Be(cpPopulado.codSusp);
 
         // ideProcessoPisPasep
         // Nota: o XmlSerializer sempre materializa uma List<T> vazia (nunca null) ao desserializar
