@@ -183,7 +183,7 @@ public class S1000Test : BaseESocialTest<S1000>
                         indOpcCPSpecified = true,
                         indPorte = SimNaoString.Sim,
                         indOptRegEletron = SimNaoByte.Nao,
-                        indTribFolhaPisCofins = SimNaoString.Nao,
+                        indTribFolhaPisPasep = evento.Versao == Versao.v_S_01_03_00 ? SimNaoString.Sim : SimNaoString.Nao,
                         dadosIsencao = new S1000DadosIsencao()
                         {
                             ideMinLei = "MTE",
@@ -218,7 +218,7 @@ public class S1000Test : BaseESocialTest<S1000>
         itemXml.infoCadastro.indOpcCP.Should().Be(itemPopulado.infoCadastro.indOpcCP);
         itemXml.infoCadastro.indPorte.Should().Be(itemPopulado.infoCadastro.indPorte);
         itemXml.infoCadastro.indOptRegEletron.Should().Be(itemPopulado.infoCadastro.indOptRegEletron);
-        itemXml.infoCadastro.indTribFolhaPisCofins.Should().Be(itemPopulado.infoCadastro.indTribFolhaPisCofins);
+        itemXml.infoCadastro.indTribFolhaPisPasep.Should().Be(itemPopulado.infoCadastro.indTribFolhaPisPasep);
         itemXml.infoCadastro.dadosIsencao.ideMinLei.Should().Be(itemPopulado.infoCadastro.dadosIsencao.ideMinLei);
         itemXml.infoCadastro.dadosIsencao.nrCertif.Should().Be(itemPopulado.infoCadastro.dadosIsencao.nrCertif);
         itemXml.infoCadastro.dadosIsencao.dtEmisCertif.Should().BeSameDateAs(itemPopulado.infoCadastro.dadosIsencao.dtEmisCertif);
@@ -264,7 +264,7 @@ public class S1000Test : BaseESocialTest<S1000>
                         indOpcCPSpecified = true,
                         indPorte = SimNaoString.Sim,
                         indOptRegEletron = SimNaoByte.Nao,
-                        indTribFolhaPisCofins = SimNaoString.Nao,
+                        indTribFolhaPisPasep = SimNaoString.Nao,
                         dadosIsencao = new S1000DadosIsencao()
                         {
                             ideMinLei = "MTE",
@@ -303,7 +303,7 @@ public class S1000Test : BaseESocialTest<S1000>
         itemXml.infoCadastro.indOpcCP.Should().Be(itemPopulado.infoCadastro.indOpcCP);
         itemXml.infoCadastro.indPorte.Should().Be(itemPopulado.infoCadastro.indPorte);
         itemXml.infoCadastro.indOptRegEletron.Should().Be(itemPopulado.infoCadastro.indOptRegEletron);
-        itemXml.infoCadastro.indTribFolhaPisCofins.Should().Be(itemPopulado.infoCadastro.indTribFolhaPisCofins);
+        itemXml.infoCadastro.indTribFolhaPisPasep.Should().Be(itemPopulado.infoCadastro.indTribFolhaPisPasep);
         itemXml.infoCadastro.dadosIsencao.ideMinLei.Should().Be(itemPopulado.infoCadastro.dadosIsencao.ideMinLei);
         itemXml.infoCadastro.dadosIsencao.nrCertif.Should().Be(itemPopulado.infoCadastro.dadosIsencao.nrCertif);
         itemXml.infoCadastro.dadosIsencao.dtEmisCertif.Should().BeSameDateAs(itemPopulado.infoCadastro.dadosIsencao.dtEmisCertif);

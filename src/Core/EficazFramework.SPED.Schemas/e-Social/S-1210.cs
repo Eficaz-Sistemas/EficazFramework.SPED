@@ -1180,6 +1180,7 @@ public partial class S1210DedSusp : ESocialBindableObject
     private string tpDedField;
     private decimal? vlrDedSuspField;
     private string cnpjEntidPCField;
+    private decimal? vlrPatrocFunpField;
     private List<S1210BenefPen> benefPenField;
 
     [XmlElement("indTpDeducao")]
@@ -1215,6 +1216,19 @@ public partial class S1210DedSusp : ESocialBindableObject
             RaisePropertyChanged(nameof(cnpjEntidPC));
         }
     }
+
+    public decimal? vlrPatrocFunp
+    {
+        get => vlrPatrocFunpField;
+        set
+        {
+            vlrPatrocFunpField = value;
+            RaisePropertyChanged(nameof(vlrPatrocFunp));
+        }
+    }
+
+    public bool ShouldSerializevlrPatrocFunp()
+        => vlrPatrocFunp.HasValue;
 
     [XmlElement("benefPen")]
     public List<S1210BenefPen> benefPen
