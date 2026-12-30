@@ -120,6 +120,23 @@ public class S1260Test : BaseESocialTest<S1260>
         procJud.vrSenarSusp.Should().Be(5.00m);
     }
 
+    [Test]
+    public async Task IndGuiaOpcional()
+    {
+        _versao = Versao.v_S_01_03_00;
+        var evento = new S1260();
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+
+        var semGuia = evento.Write();
+        semGuia.Should().NotContain("<indGuia>");
+        var lido = (S1260)(await Evento.ReadAsync(semGuia));
+        lido.evtComProd.ideEvento.indGuia.Should().BeNull();
+
+        evento.evtComProd.ideEvento.indGuia = IndicadorGuia.DAE;
+        evento.Write().Should().Contain("<indGuia>1</indGuia>");
+    }
+
     public override void PreencheCampos(S1260 evento)
     {
         evento.Versao = _versao;

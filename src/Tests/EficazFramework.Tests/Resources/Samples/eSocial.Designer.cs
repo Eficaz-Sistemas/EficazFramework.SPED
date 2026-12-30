@@ -588,5 +588,59 @@ namespace EficazFramework.SPED.Resources.Samples {
                 return ResourceManager.GetString("S5013_v_S_01_03_00", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a S1070_v_S_01_03_00.
+        /// </summary>
+        internal static string S1070_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S1070_v_S_01_03_00", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a S3500_v_S_01_03_00.
+        /// </summary>
+        internal static string S3500_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S3500_v_S_01_03_00", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a S2221_v_S_01_03_00.
+        /// </summary>
+        internal static string S2221_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S2221_v_S_01_03_00", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a S2555_v_S_01_03_00.
+        /// </summary>
+        internal static string S2555_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S2555_v_S_01_03_00", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a S5501_v_S_01_03_00.
+        /// </summary>
+        internal static string S5501_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S5501_v_S_01_03_00", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a S5503_v_S_01_03_00.
+        /// </summary>
+        internal static string S5503_v_S_01_03_00 {
+            get {
+                return ResourceManager.GetString("S5503_v_S_01_03_00", resourceCulture);
+            }
+        }
     }
 }

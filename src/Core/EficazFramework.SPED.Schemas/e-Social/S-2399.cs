@@ -605,7 +605,7 @@ public partial class S2399VerbasResc : ESocialBindableObject
 public partial class S2399DmDev : ESocialBindableObject
 {
     private string ideDmDevField;
-    private SimNaoString indRRAField;
+    private SimNaoString? indRRAField;
     private string notAFTField;
     private S2399InfoRRA infoRRAField;
     private List<S2399IdeEstabLot> ideEstabLotField;
@@ -620,7 +620,7 @@ public partial class S2399DmDev : ESocialBindableObject
         }
     }
 
-    public SimNaoString indRRA
+    public SimNaoString? indRRA
     {
         get => indRRAField;
         set
@@ -630,7 +630,7 @@ public partial class S2399DmDev : ESocialBindableObject
         }
     }
 
-    public bool ShouldSerializeindRRA() => indRRA != null;
+    public bool ShouldSerializeindRRA() => indRRA.HasValue;
 
     public string notAFT
     {
