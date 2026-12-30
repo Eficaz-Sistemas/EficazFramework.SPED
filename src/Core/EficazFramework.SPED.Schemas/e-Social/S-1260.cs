@@ -465,7 +465,7 @@ public partial class S1260IdentificacaoEvento : ESocialBindableObject
     private IndicadorRetificacao indRetifField = IndicadorRetificacao.Original;
     private string nrReciboField;
     private string perApurField;
-    private IndicadorGuia indGuiaField = IndicadorGuia.DAE;
+    private IndicadorGuia? indGuiaField;
     private Ambiente tpAmbField = Ambiente.Producao;
     private EmissorEvento procEmiField = EmissorEvento.AppEmpregador;
     private string verProcField;
@@ -500,7 +500,7 @@ public partial class S1260IdentificacaoEvento : ESocialBindableObject
         }
     }
 
-    public IndicadorGuia indGuia
+    public IndicadorGuia? indGuia
     {
         get => indGuiaField;
         set
@@ -509,6 +509,8 @@ public partial class S1260IdentificacaoEvento : ESocialBindableObject
             RaisePropertyChanged(nameof(indGuia));
         }
     }
+
+    public bool ShouldSerializeindGuia() => indGuia.HasValue;
 
     public Ambiente tpAmb
     {

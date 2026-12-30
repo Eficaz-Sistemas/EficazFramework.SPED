@@ -8,6 +8,7 @@ public class GrupoLoteEventosTests
     public void DefineGrupo_EventosDeTabela_Grupo1()
     {
         ESocialServices.DefineGrupo(new S1000()).Should().Be(1);
+        ESocialServices.DefineGrupo(new S1070()).Should().Be(1);
     }
 
     [Test]
@@ -29,5 +30,8 @@ public class GrupoLoteEventosTests
         ESocialServices.DefineGrupo(new S2399()).Should().Be(2);
         ESocialServices.DefineGrupo(new S2500()).Should().Be(2);
         ESocialServices.DefineGrupo(new S2501()).Should().Be(2);
+        ESocialServices.DefineGrupo(new S2221()).Should().Be(2);
+        ESocialServices.DefineGrupo(new S2555()).Should().Be(2);
+        ESocialServices.DefineGrupo(new S3500()).Should().Be(2);
     }
 }

@@ -7,6 +7,11 @@ namespace EficazFramework.SPED.Schemas.eSocial;
 
 public class S2399Test : BaseESocialTest<S2399>
 {
+    private bool _semRra;
+
+    [SetUp]
+    public void RestauraRra() => _semRra = false;
+
     [Test]
     [TestCase(Versao.v_S_01_02_00)]
     [TestCase(Versao.v_S_01_03_00)]
@@ -148,6 +153,27 @@ public class S2399Test : BaseESocialTest<S2399>
         xml.IndexOf("<novoCPF>").Should().BeLessThan(xml.IndexOf("<indCPFDesvinc>"));
     }
 
+    [Test]
+    public async Task IndRraOpcional()
+    {
+        _semRra = true;
+        _versao = Versao.v_S_01_03_00;
+        var evento = new S2399();
+        PreencheCampos(evento);
+        evento.GeraEventoID();
+        evento.Write().Should().NotContain("<indRRA>");
+
+        ValidationSchemaNamespace = $"http://www.esocial.gov.br/schema/evt/evtTSVTermino/{_versao}";
+        ValidationSchema = Resources.Schemas.eSocial.S2399_v_S_01_03_00;
+        await TestaEvento();
+
+        _semRra = false;
+        var comRra = new S2399();
+        PreencheCampos(comRra);
+        comRra.GeraEventoID();
+        comRra.Write().Should().Contain("<indRRA>S</indRRA>");
+    }
+
     public override void PreencheCampos(S2399 evento)
     {
         evento.Versao = _versao;
@@ -199,9 +225,9 @@ public class S2399Test : BaseESocialTest<S2399>
                         new S2399DmDev
                         {
                             ideDmDev = "DM123",
-                            indRRA = SimNaoString.Sim,
+                            indRRA = _semRra ? null : SimNaoString.Sim,
                             notAFT = _versao == Versao.v_S_01_03_00 ? "A1B2C3D4E" : null,
-                            infoRRA = new S2399InfoRRA
+                            infoRRA = _semRra ? null : new S2399InfoRRA
                             {
                                 tpProcRRA = TipoProcesso.Administrativo,
                                 nrProcRRA = "123456789012345678901",

@@ -61,6 +61,7 @@ public abstract class Evento : ESocialBindableObject, IXmlSignableDocument
             "evtTabEstab" => typeof(S1005),
             "evtTabRubrica" => typeof(S1010),
             "evtTabLotacao" => typeof(S1020),
+            "evtTabProcesso" => typeof(S1070),
             "evtRemun" => typeof(S1200),
             "evtPgtos" => typeof(S1210),
             "evtComProd" => typeof(S1260),
@@ -74,6 +75,7 @@ public abstract class Evento : ESocialBindableObject, IXmlSignableDocument
             "evtAltContratual" => typeof(S2206),
             "evtCAT" => typeof(S2210),
             "evtMonit" => typeof(S2220),
+            "evtToxic" => typeof(S2221),
             "evtAfastTemp" => typeof(S2230),
             "evtCessao" => typeof(S2231),
             "evtExpRisco" => typeof(S2240),
@@ -84,13 +86,17 @@ public abstract class Evento : ESocialBindableObject, IXmlSignableDocument
             "evtTSVTermino" => typeof(S2399),
             "evtProcTrab" => typeof(S2500),
             "evtContProc" => typeof(S2501),
+            "evtConsolidContProc" => typeof(S2555),
             "evtExclusao" => typeof(S3000),
+            "evtExcProcTrab" => typeof(S3500),
             "evtBasesTrab" => typeof(S5001),
             "evtIrrfBenef" => typeof(S5002),
             "evtBasesFGTS" => typeof(S5003),
             "evtCS" => typeof(S5011),
             "evtIrrf" => typeof(S5012),
             "evtFGTS" => typeof(S5013),
+            "evtTribProcTrab" => typeof(S5501),
+            "evtFGTSProcTrab" => typeof(S5503),
             _ => typeof(Evento)
         };
         return new (targetType, new XmlRootAttribute(Evento.root) { Namespace = $"http://www.esocial.gov.br/schema/evt/{evt}/{v}", IsNullable = false });
